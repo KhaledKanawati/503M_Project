@@ -1,0 +1,49 @@
+flowchart LR
+  E1["E1 Visitor and buyer browser"]
+  E2["E2 Seller browser"]
+  E3["E3 Admin and Finance client"]
+  E4["E4 Local operator"]
+  E5["E5 Update origin"]
+  P1(["P1 Nginx edge and media proxy"])
+  P2(["P2 Marketplace"])
+  P3(["P3 Payment simulator"])
+  P4(["P4 Image broker"])
+  P5(["P5 Disposable image parser"])
+  P6(["P6 ClamAV daemon"])
+  P7(["P7 Audit collector"])
+  P8(["P8 Offline maintenance tools"])
+  P9(["P9 Definition updater"])
+  D1[("D1 Marketplace database")]
+  D2[("D2 Gateway database")]
+  D3[("D3 Audit files")]
+  D4[("D4 Private runtime key files")]
+  D5[("D5 Scanner definitions")]
+  D6[("D6 Encrypted backup archive")]
+  E1 -->|"F01 Storefront HTTPS"| P1
+  E2 -->|"F02 Seller HTTPS"| P1
+  E3 -->|"F03 Staff HTTPS"| P1
+  P1 -->|"F04 Verified upstream HTTPS"| P2
+  P2 -->|"F05 Bound SQL transactions"| D1
+  P2 -->|"F06 Pinned HTTPS and HMAC"| P3
+  P3 -->|"F07 Bound SQL transaction"| D2
+  E1 -->|"F08 Media HTTPS on localhost"| P1
+  P1 -->|"F09 Verified media upstream HTTPS"| P2
+  P2 -->|"F10 Pinned HTTPS and internal MAC"| P4
+  P4 -->|"F11 Bounded process pipes"| P5
+  P4 -->|"F12 Loopback INSTREAM"| P6
+  D5 -->|"F13 Local definition reads"| P6
+  P2 -->|"F14 Pinned HTTPS and internal MAC"| P4
+  P2 -->|"F15 Pinned HTTPS and internal MAC"| P7
+  P3 -->|"F16 Pinned HTTPS and internal MAC"| P7
+  P7 -->|"F17 Private local filesystem"| D3
+  D4 -->|"F18 Private startup file reads"| P2
+  E4 -->|"F19 Local command prompts"| P8
+  P8 -->|"F20 Offline database operations"| D1
+  P8 -->|"F21 Offline database operations"| D2
+  P8 -->|"F22 Private DPAPI and TLS files"| D4
+  P8 -->|"F23 Authenticated encrypted archive"| D6
+  E4 -->|"F24 Local update invocation"| P9
+  P9 -->|"F25 Verified HTTPS downloads"| E5
+  P9 -->|"F26 Verified local file writes"| D5
+  %% F18 applies to relevant startup reads by P1 P2 P3 P4 and P7.
+  %% Diagrams and flow table identify the logical trust boundaries; ordinary processes share one operator identity.

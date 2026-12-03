@@ -1,0 +1,852 @@
+{
+  "date": "2026-12-01",
+  "elements": [
+    [
+      "E1",
+      "External entity",
+      "Visitor and buyer browser",
+      "User-controlled browsing, credentials, cart and delivery requests."
+    ],
+    [
+      "E2",
+      "External entity",
+      "Seller browser",
+      "User-controlled product/photo and fulfillment requests; seller also retains Buyer."
+    ],
+    [
+      "E3",
+      "External entity",
+      "Admin and Finance client",
+      "Separate terminal/Postman clients; stored role and staff MFA remain server-enforced."
+    ],
+    [
+      "E4",
+      "External entity",
+      "Local operator",
+      "Trusted person running launch, recovery, updates, backups and certificate trust."
+    ],
+    [
+      "E5",
+      "External entity",
+      "Update origin",
+      "External official update/mirror servers; downloaded artifacts need verification."
+    ],
+    [
+      "P1",
+      "Process",
+      "Nginx edge and media proxy",
+      "HTTPS storefront and cookie-free media virtual host; private upstream credential."
+    ],
+    [
+      "P2",
+      "Process",
+      "Marketplace",
+      "Authentication, central policy, pricing, transactions, catalog, media and periodic rescans."
+    ],
+    [
+      "P3",
+      "Process",
+      "Payment simulator",
+      "Separate authenticated charge service with persistent idempotency."
+    ],
+    [
+      "P4",
+      "Process",
+      "Image broker",
+      "Authenticated decode/rescan operations and raw/rebuilt malware scanning."
+    ],
+    [
+      "P5",
+      "Process",
+      "Disposable image parser",
+      "Untrusted decoding inside a preassigned Windows job; returns rebuilt JPEG."
+    ],
+    [
+      "P6",
+      "Process",
+      "ClamAV daemon",
+      "Bounded loopback INSTREAM scanning with signature freshness checks."
+    ],
+    [
+      "P7",
+      "Process",
+      "Audit collector",
+      "Allowlisted events, signed hash chain/head, bounded history and local alerts."
+    ],
+    [
+      "P8",
+      "Process",
+      "Offline maintenance tools",
+      "Trusted operator entry points for migration, key/factor recovery and backup/restore."
+    ],
+    [
+      "P9",
+      "Process",
+      "Definition updater",
+      "Operator-invoked verified setup and FreshClam signature update process."
+    ],
+    [
+      "D1",
+      "Data store",
+      "Marketplace database",
+      "Accounts, sessions/MFA, encrypted PII, products/photo BLOBs, orders, payments, coupons, rates and audit outbox."
+    ],
+    [
+      "D2",
+      "Data store",
+      "Gateway database",
+      "Charges, amounts, decisions, request fingerprints and idempotency keys."
+    ],
+    [
+      "D3",
+      "Data store",
+      "Audit files",
+      "Signed segments, head and local alert; stdout is also available for the demonstration."
+    ],
+    [
+      "D4",
+      "Data store",
+      "Private runtime key files",
+      "DPAPI-wrapped application secrets and private-ACL TLS material; versioned recovery keys."
+    ],
+    [
+      "D5",
+      "Data store",
+      "Scanner definitions",
+      "Official signed definition files maintained by the updater."
+    ],
+    [
+      "D6",
+      "Data store",
+      "Encrypted backup archive",
+      "Authenticated encrypted portable backup; passphrase kept separately."
+    ]
+  ],
+  "flows": [
+    [
+      "F01",
+      "E1 ↔ P1",
+      "Storefront HTTPS",
+      "Search, account inputs, session cookie/CSRF, cart, shipping and buyer order results."
+    ],
+    [
+      "F02",
+      "E2 ↔ P1",
+      "Seller HTTPS",
+      "Product fields, JPEG/PNG bytes, CSRF, own orders and tracking."
+    ],
+    [
+      "F03",
+      "E3 ↔ P1",
+      "Staff HTTPS",
+      "Password, private enrollment ticket, MFA/recovery, bootstrap and role-specific JSON."
+    ],
+    [
+      "F04",
+      "P1 ↔ P2",
+      "Verified upstream HTTPS",
+      "Proxy credential and overwritten client address; strict API inputs and output projections."
+    ],
+    [
+      "F05",
+      "P2 ↔ D1",
+      "Bound SQL transactions",
+      "Application state, encrypted PII/photo BLOBs, durable rate counters and success-event outbox."
+    ],
+    [
+      "F06",
+      "P2 ↔ P3",
+      "Pinned HTTPS and HMAC",
+      "Test label, integer cents, USD, idempotency key and digest-bound signed charge decision."
+    ],
+    [
+      "F07",
+      "P3 ↔ D2",
+      "Bound SQL transaction",
+      "Persistent unique charge and immutable replay binding."
+    ],
+    [
+      "F08",
+      "E1 or E2 ↔ P1",
+      "Media HTTPS on localhost",
+      "Signed image URL and JPEG response; browser sends no marketplace cookie."
+    ],
+    [
+      "F09",
+      "P1 ↔ P2",
+      "Verified media upstream HTTPS",
+      "Timed signed product/session scope; strip Cookie/Authorization and Set-Cookie."
+    ],
+    [
+      "F10",
+      "P2 ↔ P4",
+      "Pinned HTTPS and internal MAC",
+      "Authorized bounded upload bytes and MIME; rewritten JPEG or generic rejection."
+    ],
+    [
+      "F11",
+      "P4 ↔ P5",
+      "Bounded process pipes",
+      "Raw raster in; rebuilt JPEG out. Memory, CPU, process count and wall-time job limits."
+    ],
+    [
+      "F12",
+      "P4 ↔ P6",
+      "Loopback INSTREAM",
+      "Scan raw, rebuilt or stored image bytes and require an exact clean verdict."
+    ],
+    [
+      "F13",
+      "P6 ← D5",
+      "Local definition reads",
+      "Scanner engine loads signed databases; health reply supplies version and age."
+    ],
+    [
+      "F14",
+      "P2 ↔ P4",
+      "Pinned HTTPS and internal MAC",
+      "Periodic stored-photo rescan; replacement-safe withdrawal of detected bytes."
+    ],
+    [
+      "F15",
+      "P2 → P7",
+      "Pinned HTTPS and internal MAC",
+      "Authorization, identity and business events; stable success-event delivery IDs."
+    ],
+    [
+      "F16",
+      "P3 → P7",
+      "Pinned HTTPS and internal MAC",
+      "Gateway authorization and charge events with correlation IDs."
+    ],
+    [
+      "F17",
+      "P7 ↔ D3",
+      "Private local filesystem",
+      "Collector sequence/time, Ed25519 signatures, hash chain/head and durable receipts."
+    ],
+    [
+      "F18",
+      "P1 P2 P3 P4 P7 ← D4",
+      "Private startup file reads",
+      "Only the relevant TLS/MAC/encryption/signing material; current operator remains trusted."
+    ],
+    [
+      "F19",
+      "E4 ↔ P8",
+      "Local command prompts",
+      "Offline recovery/backup commands and secrets entered privately."
+    ],
+    [
+      "F20",
+      "P8 ↔ D1",
+      "Offline database operations",
+      "PII/lookup rotation, account recovery, database backup or fresh restore."
+    ],
+    [
+      "F21",
+      "P8 ↔ D2",
+      "Offline database operations",
+      "Gateway backup/restore, with SQLite API or bounded PostgreSQL tools."
+    ],
+    [
+      "F22",
+      "P8 ↔ D4",
+      "Private DPAPI and TLS files",
+      "Retained key versions, rotated service trust and local rewrapping on restore."
+    ],
+    [
+      "F23",
+      "P8 ↔ D6",
+      "Authenticated encrypted archive",
+      "Bounded allowlisted backup data; verify before success and reject existing restore targets."
+    ],
+    [
+      "F24",
+      "E4 → P9",
+      "Local update invocation",
+      "Explicit operator action to install/update the scanner definitions."
+    ],
+    [
+      "F25",
+      "P9 ↔ E5",
+      "Verified HTTPS downloads",
+      "Engine/definition update bytes and provenance; no client-controlled URL fetching."
+    ],
+    [
+      "F26",
+      "P9 → D5",
+      "Verified local file writes",
+      "Signed scanner definition updates; operator maintains freshness."
+    ]
+  ],
+  "tests": [
+    [
+      "V01",
+      "test_accounts.py",
+      "test_auth_cookie_fixation_expiry_logout_and_forgery"
+    ],
+    [
+      "V02",
+      "test_accounts.py",
+      "test_bootstrap_gate_role_separation_and_suspension"
+    ],
+    [
+      "V03",
+      "test_catalog.py",
+      "test_p1_and_p2_draft_ownership_and_publish_fail_closed"
+    ],
+    [
+      "V04",
+      "test_checkout.py",
+      "test_order_state_machine_and_all_order_views_are_scoped"
+    ],
+    [
+      "V05",
+      "test_slide_access.py",
+      "test_slide_csrf_cross_site_form_and_sibling_origin"
+    ],
+    [
+      "V06",
+      "test_slide_inputs.py",
+      "test_slide_sql_payload_remains_search_text"
+    ],
+    [
+      "V07",
+      "test_slide_inputs.py",
+      "test_slide_command_payload_cannot_spawn_process"
+    ],
+    [
+      "V08",
+      "test_slide_inputs.py",
+      "test_slide_ssrf_payload_cannot_trigger_dns_or_egress"
+    ],
+    [
+      "V09",
+      "test_surface.py",
+      "test_xss_remains_json_text_and_client_has_safe_dom_sinks"
+    ],
+    [
+      "V10",
+      "test_checkout.py",
+      "test_checkout_attack_payloads_never_charge"
+    ],
+    [
+      "V11",
+      "test_checkout.py",
+      "test_coupon_scope_expiry_once_per_buyer_and_cap"
+    ],
+    [
+      "V12",
+      "test_checkout.py",
+      "test_parallel_checkout_serializes_stock_coupon_and_idempotency"
+    ],
+    [
+      "V13",
+      "test_checkout.py",
+      "test_decline_does_not_consume_then_signed_approval_and_no_reuse"
+    ],
+    [
+      "V14",
+      "test_gateway.py",
+      "test_gateway_reply_bound_to_amount_currency_key_request_and_decision"
+    ],
+    [
+      "V15",
+      "test_gateway.py",
+      "test_gateway_idempotency_concurrent_replay_and_payload_binding"
+    ],
+    [
+      "V16",
+      "test_photos.py",
+      "test_slide_upload_payloads_against_real_photo_endpoint"
+    ],
+    [
+      "V17",
+      "test_photos.py",
+      "test_photo_decompression_bomb_and_animation_are_rejected"
+    ],
+    [
+      "V18",
+      "test_operational_security.py",
+      "test_windows_job_enforces_limits_before_untrusted_work"
+    ],
+    [
+      "V19",
+      "test_secure_stack.py",
+      "test_full_upload_scan_media_and_staff_mfa_through_https"
+    ],
+    [
+      "V20",
+      "test_media.py",
+      "test_signed_media_expiry_publication_owner_and_session_binding"
+    ],
+    [
+      "V21",
+      "test_media.py",
+      "test_media_rejects_signature_encoding_aliases_and_changed_signature"
+    ],
+    [
+      "V22",
+      "test_nginx.py",
+      "test_nginx_private_backends_reject_bypass_and_spoofed_proxy_headers"
+    ],
+    [
+      "V23",
+      "test_nginx.py",
+      "test_nginx_rejects_untrusted_upstream_certificate"
+    ],
+    [
+      "V24",
+      "test_operational_security.py",
+      "test_internal_authentication_rejects_replay_body_changes_and_expiry"
+    ],
+    [
+      "V25",
+      "test_mfa.py",
+      "test_known_password_cannot_enroll_without_private_operator_ticket"
+    ],
+    [
+      "V26",
+      "test_mfa.py",
+      "test_replayed_totp_and_recovery_codes_are_rejected"
+    ],
+    [
+      "V27",
+      "test_audit_delivery.py",
+      "test_committed_event_survives_delivery_outage_and_replays_with_stable_id"
+    ],
+    [
+      "V28",
+      "test_operational_security.py",
+      "test_signed_audit_detects_edits_tail_truncation_and_restarts"
+    ],
+    [
+      "V29",
+      "test_operational_security.py",
+      "test_versioned_keys_bind_version_field_and_record"
+    ],
+    [
+      "V30",
+      "test_operational_security.py",
+      "test_encrypted_backup_is_portable_authenticated_and_never_overwrites"
+    ],
+    [
+      "V31",
+      "test_maintenance.py",
+      "test_operator_recovery_resets_password_revokes_sessions_and_requires_new_staff_mfa"
+    ],
+    [
+      "V32",
+      "test_postgres_live.py",
+      "test_pg_runtime_roles_cannot_manage_schema_read_server_files_or_other_data"
+    ],
+    [
+      "V33",
+      "test_slide_flows.py",
+      "test_slide_automated_checkout_burst_respects_account_limit"
+    ],
+    [
+      "V34",
+      "test_slide_flows.py",
+      "test_slide_interrupted_commit_rolls_back_then_replays_same_charge"
+    ],
+    [
+      "V35",
+      "test_surface.py",
+      "test_complete_openapi_inventory_and_policy_bindings"
+    ],
+    [
+      "V36",
+      "test_nginx.py",
+      "test_nginx_tls_versions_and_slow_request_timeout"
+    ],
+    [
+      "V37",
+      "test_accounts.py",
+      "test_at_rest_keys_are_separate_and_material_is_not_plaintext"
+    ],
+    [
+      "V38",
+      "test_audit_fixes.py",
+      "test_sod_policy_denies_admin_self_suspension_and_allows_others"
+    ],
+    [
+      "V39",
+      "test_audit_fixes.py",
+      "test_admin_can_find_account_by_email_and_others_cannot; test_admin_account_lookup_reaches_signed_collector_without_private_fields"
+    ],
+    [
+      "V40",
+      "test_audit_fixes.py",
+      "test_leaked_or_padded_passwords_are_rejected; test_reasonable_passphrases_are_accepted"
+    ],
+    [
+      "V41",
+      "test_audit_fixes.py",
+      "test_order_list_names_the_item_and_store; test_seed_has_two_finance_officers_and_two_verified_stores"
+    ]
+  ],
+  "threat_fields": [
+    "id",
+    "name",
+    "stride",
+    "flows",
+    "abuse",
+    "controls_and_source",
+    "tests",
+    "acceptance",
+    "remaining_risk",
+    "priority"
+  ],
+  "threats": [
+    [
+      "T01",
+      "Account and session impersonation",
+      "S E",
+      "F01 F02 F03 F04",
+      "A bot guesses credentials or replays a fixed/stolen cookie to act as another user.",
+      "G09–G15: Argon2id, opaque digest-stored cookies, rotation/expiry/revocation, generic failures and staff MFA. market/accounts.py; mfa.py.",
+      "V01 V25 V26",
+      "A fixed/forged/expired/revoked cookie fails; a staff password alone never grants a staff session.",
+      "A stolen live bearer cookie remains useful until revoked/expired; compromised endpoints are outside app protection.",
+      "Medium"
+    ],
+    [
+      "T02",
+      "Cross site request forgery",
+      "S T",
+      "F01 F02 F03 F04",
+      "A third-party or sibling-site page makes an authenticated browser submit a protected write.",
+      "G16–G18: session-bound CSRF, Origin/Fetch Metadata, JSON writes and cookie flags. market/accounts.py; policy.py; http.py.",
+      "V05",
+      "Missing/foreign tokens and disallowed Origin or Fetch Metadata do not mutate protected state.",
+      "XSS defeats many browser trust assumptions; CSRF controls need the safe DOM/CSP controls too.",
+      "Low"
+    ],
+    [
+      "T03",
+      "Object and role escalation",
+      "E I",
+      "F02 F03 F04 F05",
+      "A buyer or seller reads a foreign object, publishes a foreign draft or invokes another role’s API.",
+      "G01–G08: bound central policy, stored roles, P1 ownership/P2 verification, bootstrap and suspension. market/policy.py; policy.json.",
+      "V02 V03 V04",
+      "Foreign objects stay hidden, unverified publication fails and Admin/Finance cannot use each other’s privileges.",
+      "Policy/configuration changes require renewed allow/deny coverage and code review.",
+      "Low"
+    ],
+    [
+      "T04",
+      "Order workflow bypass",
+      "T E",
+      "F01 F02 F04 F05",
+      "A buyer confirms before shipping or a seller ships a Failed, foreign or already-shipped order.",
+      "G03 G06: stored owner/state checked within guarded writes. market/orders.py; policy.py.",
+      "V04",
+      "Only owning seller Paid→Shipped and owning buyer Shipped→Delivered succeed; repeated/skipped steps fail.",
+      "No refunds/cancellation or real delivery verification are provided.",
+      "Low"
+    ],
+    [
+      "T05",
+      "Underpayment and invalid baskets",
+      "T",
+      "F01 F04 F05 F06",
+      "A buyer submits fake prices/totals/status, negative or fractional quantities, mixed sellers or self-purchase.",
+      "G05 G20–G24: allowlists, true integers, bound SQL and current server prices. market/checkout.py; coupons.py; http.py.",
+      "V10 V13",
+      "Invalid baskets never charge; client totals do not become authoritative; declines leave stock/coupons unchanged.",
+      "Payment decisions are simulated labels, not real-card authorization.",
+      "Low"
+    ],
+    [
+      "T06",
+      "Stock and coupon race",
+      "T D",
+      "F04 F05 F06",
+      "Concurrent buyers spend the final stock or coupon use twice, or a buyer redeems an expired/used code.",
+      "G25–G27: serialized business checks, guarded updates and unique redemption constraints. market/checkout.py; db.py; market.sql.",
+      "V11 V12",
+      "Exactly one competing checkout consumes the last unit/use; integer half-up discounts never exceed subtotal.",
+      "One SQLite writer limits throughput; rate limits do not guarantee fair allocation across identities.",
+      "Low"
+    ],
+    [
+      "T07",
+      "Forged payment decision",
+      "S T R",
+      "F06 F07",
+      "A client or on-path actor injects Approved or swaps amount/currency to mark an unpaid order Paid.",
+      "G28 G38: pinned TLS; request/response purpose, time and HMAC; bind amount, USD, key and request digest. market/payment.py; gateway.py.",
+      "V14 V23",
+      "Wrong signature, purpose, freshness, amount, currency or digest cannot create a Paid order.",
+      "The two services still commit independently; see T22.",
+      "Low"
+    ],
+    [
+      "T08",
+      "Duplicate charge or changed retry",
+      "T",
+      "F04 F05 F06 F07",
+      "A buyer resubmits checkout or uses one charge/key with a different order body.",
+      "G27–G28: buyer/key uniqueness, keyed original-input fingerprint and gateway replay persistence. market/checkout.py; gateway.py.",
+      "V12 V15",
+      "Identical retries return one order/charge; changed inputs under that key conflict; charge ID backs at most one order.",
+      "Matching retry recovery is narrower than a reconciliation process after an abandoned request.",
+      "Low"
+    ],
+    [
+      "T09",
+      "Injection and private file disclosure",
+      "T I E",
+      "F01 F02 F04 F05",
+      "An attacker uses SQL, shell, script, URL or traversal strings to execute code or read private data.",
+      "G17 G20–G23 G40: parameter binding, fixed query choices/assets, safe DOM and no arbitrary fetch/shell sink. market/catalog.py; web.py; assets/app.js.",
+      "V06 V07 V08 V09",
+      "Payloads stay literal or are rejected; process/DNS interception sees no user-triggered shell/egress; browser execution marker stays false.",
+      "Unavailable OAuth/LLM/webhook/device features are absence probes, not complete protocol exploit tests.",
+      "Low"
+    ],
+    [
+      "T10",
+      "Sensitive data exposure",
+      "I T",
+      "F05 F07 F18 F20 F22",
+      "A database thief or overbroad staff response exposes contact/shipping data or substitutes ciphertext.",
+      "G29 G48–G50: explicit projections, field/record-bound AES-GCM, separate lookup key and private DPAPI files. market/crypto.py; secret_store.py.",
+      "V29 V37",
+      "Stored PII is encrypted; ciphertext field/record substitution fails; staff responses omit unnecessary customer fields (the Admin account list shows only the email needed to identify an account; phone, name and address stay private).",
+      "An operator with access to both secrets and data can decrypt; field encryption does not replace BitLocker.",
+      "Medium"
+    ],
+    [
+      "T11",
+      "Default credentials and suspension bypass",
+      "S E",
+      "F03 F04 F05",
+      "An attacker retains seed Admin privilege or continues a suspended user’s old session after reactivation.",
+      "G07 G08 G15: first Admin email/password rotation, active-account rechecks and session/pending-proof revocation. market/accounts.py.",
+      "V02 V31",
+      "Bootstrap blocks privileged actions until both fields change; suspension invalidates old sessions immediately and reactivation does not restore them.",
+      "All public demo seed passwords must be replaced for any real use.",
+      "Low"
+    ],
+    [
+      "T12",
+      "Resource exhaustion",
+      "D",
+      "F01 F02 F04 F10 F11 F12",
+      "A bot sends slow/huge requests, login bursts, parser bombs or repeated checkouts to monopolize service.",
+      "G33 G39 G42: byte/time/connection/worker limits, durable rate counters and decoder jobs. market/server.py; process_limits.py; nginx templates.",
+      "V17 V18 V33 V36",
+      "Oversize/slow requests are bounded; hostile parsers cannot exceed job bounds; denied attempts still count.",
+      "OS volume quotas and default-deny service egress are unactivated; distributed bots remain possible.",
+      "Medium"
+    ],
+    [
+      "T13",
+      "Audit deletion or event loss",
+      "R I T",
+      "F15 F16 F17 F05",
+      "A compromised process edits/truncates history, injects secrets or loses an event after business commit.",
+      "G44–G47: field allowlist, signed chain/head and bounded durable success outbox. market/audit_store.py; audit_outbox.py.",
+      "V27 V28",
+      "History edits/tail changes fail validation; committed success events retain stable delivery IDs until receipt.",
+      "Same-operator key access and whole-history rollback need separate identities and an external checkpoint; delivery can duplicate an ID.",
+      "Medium"
+    ],
+    [
+      "T14",
+      "Configuration and supply chain compromise",
+      "S T E",
+      "F04 F13 F18 F24 F25 F26",
+      "A missing policy binding, debug/static route or substituted dependency creates an unguarded entry.",
+      "G01 G40 G54–G55: startup inventory checks, fixed assets, hash locks, verified downloads, SBOM and dated scans. market/app.py; security-check.ps1.",
+      "V35",
+      "Every marketplace/gateway operation is bound and documented; malformed configuration denies; package artifacts match reviewed pins.",
+      "Advisories and provenance checks are dated; no exhaustive SAST or future-vulnerability guarantee.",
+      "Medium"
+    ],
+    [
+      "T15",
+      "Hostile image execution and malware",
+      "T E D",
+      "F02 F10 F11 F12 F13",
+      "A seller uploads disguised executable/polyglot/malware bytes or a raster crafted to exploit/exhaust a decoder.",
+      "G30–G35: owner/CSRF first, JPEG/PNG checks, two ClamAV scans, fresh signatures and reconstruction inside a Windows job. market/upload_security.py; decoder_worker.py.",
+      "V16 V17 V18 V19",
+      "Raw files are never served; unsafe files fail without replacing saved bytes; accepted output is a bounded metadata-free JPEG.",
+      "Unknown decoder/OS flaws remain possible; separate process identity and hard temp-volume quotas are deferred.",
+      "Medium"
+    ],
+    [
+      "T16",
+      "Private image token misuse",
+      "S I T",
+      "F08 F09 F05",
+      "A recipient alters/replays a preview URL to access another product or use an expired/revoked owner session.",
+      "G19 G36: timed signed product/session scope, active publication/owner check and canonical signature encoding. market/media.py; nginx/media.conf.template.",
+      "V20 V21 V19",
+      "Altered signatures, all three Base64 pad-bit aliases, padding, expired links and revoked owner previews receive denial.",
+      "A copied private preview link is a short-lived bearer capability while its owner session remains live.",
+      "Low"
+    ],
+    [
+      "T17",
+      "Proxy or internal service impersonation",
+      "S E T",
+      "F04 F06 F10 F14 F15 F16",
+      "A local caller skips Nginx, spoofs a client address or forges/replays an internal broker request.",
+      "G37 G38 G41: loopback peer, per-launch proxy secret, verified TLS and purpose/time/nonce/body-bound MAC. market/proxy.py; internal.py.",
+      "V22 V23 V24",
+      "Direct/forged proxy calls deny; stale/replayed/changed-body internal calls deny; wrong upstream trust fails closed.",
+      "ClamAV INSTREAM itself is loopback protocol, not TLS/MAC; stronger per-service peer/ACL enforcement needs native activation.",
+      "Medium"
+    ],
+    [
+      "T18",
+      "Backup or recovery corruption",
+      "T I E",
+      "F19 F20 F21 F22 F23",
+      "An attacker changes a backup, chooses a restore path or preserves restored cookies/factors to recover access.",
+      "G50–G52: authenticated bounded archive, allowlisted paths, fresh restore, DPAPI rewrap and credential revocation. market/backups.py; pg_backup.py; manage.py.",
+      "V30 V31",
+      "Wrong password/tamper fail; existing destination is not overwritten; restored sessions/recovery material cannot resume access.",
+      "The operator must keep a separate passphrase and usable external copy; no complete disaster process is automated.",
+      "Medium"
+    ],
+    [
+      "T19",
+      "Scarce goods abuse across identities",
+      "D T",
+      "F01 F04 F05",
+      "A buyer creates many accounts and buys scarce stock while each account stays below rate limits.",
+      "G25 G26 G42 provide stock/coupon integrity and per-account throttles; they do not establish person-level allocation. Decisions D17–D20.",
+      "V33",
+      "Existing tests demonstrate per-account limits and stock integrity only; no test claims one-person lifetime fairness.",
+      "CAPTCHA, verified identity, fair queues and lifetime caps remain unselected product decisions.",
+      "Medium"
+    ],
+    [
+      "T20",
+      "Unbounded privacy retention",
+      "I",
+      "F05 F17 F23",
+      "Long-lived contact, address and audit/backup records increase impact if later accessed outside their intended purpose.",
+      "G29 G44 G48 and bounded active audit files reduce exposure; response scoping is implemented. Decision D31 remains a separate retention/deletion policy.",
+      "Design/activation review only; no passing test is claimed for the missing capability.",
+      "Current fields are access-controlled and encrypted; retention/deletion rights must be defined before broader real use.",
+      "No general user deletion/export or full retention schedule is implemented. This is an open privacy decision.",
+      "Medium"
+    ],
+    [
+      "T21",
+      "Shared Windows identity compromise",
+      "E I T D",
+      "F18 F17 F20 F22",
+      "A compromised local service obtains other services’ key/database access through the shared operator identity.",
+      "Private ACLs, loopback authentication and decoder jobs reduce exposure. Native service accounts/ACL/firewall/volume tools are prepared, not installed.",
+      "Design/activation review only; no passing test is claimed for the missing capability.",
+      "Native service separation is not claimed. Docker boundaries have separate dated evidence. Native activation requires real account, negative-access, egress and disk-limit tests.",
+      "Native administrator-level service activation and BitLocker remain deferred. The separate Docker profile implements service isolation; its host administrator and shared kernel remain trusted.",
+      "High"
+    ],
+    [
+      "T22",
+      "Gateway approval before marketplace crash",
+      "T R",
+      "F05 F06 F07",
+      "The gateway approves, then marketplace commit fails; a changed/abandoned retry leaves a charge without a local order.",
+      "G27 G28 retain gateway idempotency and matching-retry recovery. D34 records the missing full reconciliation mechanism.",
+      "V34",
+      "The test verifies local rollback and an unchanged still-valid retry reusing one charge; changed-cart reconciliation is not claimed.",
+      "A durable reconciliation process or real reversal remains unimplemented. The brief excludes gateway timeout/network failure, not every crash.",
+      "Medium"
+    ],
+    [
+      "T23",
+      "Admin self-lockout and duty bypass",
+      "D E",
+      "F03 F04 F05",
+      "An Admin, or an attacker holding the Admin session, suspends the Admin’s own account. The session is revoked and nobody can verify sellers or reactivate accounts.",
+      "Central ABAC policy SoD (market/policy.py not_self, bound to account_status in market/policy.json) denies any status change whose target is the caller, logs the deny with policy SoD and fails closed.",
+      "V38",
+      "Admin self-suspension and self-reactivation return 403 self_status and the Admin session stays valid; the same Admin can still suspend and reactivate other accounts.",
+      "Offline operator recovery (manage.py reset-account) remains the break-glass path if the only Admin loses its credentials.",
+      "Low"
+    ],
+    [
+      "T24",
+      "Leaked or padded passphrases",
+      "S",
+      "F01 F02 F03",
+      "A user picks a 14+ character password built from a leaked password (padded with digits, repeated or decorated), so a credential-stuffing list succeeds while staying under the rate limits.",
+      "password_value() and weak_password() in market/accounts.py reject a new password whose normalized form or core is in a 29,974-entry normalized local password blocklist (market/common-passwords.txt, zxcvbn, MIT), a repeated short unit, or fewer than four distinct characters. Applies to registration, password change and Admin bootstrap. Argon2id and login limits still apply.",
+      "V40",
+      "Nine padded or leaked samples are rejected; seeded and ordinary passphrases are accepted.",
+      "The local blocklist does not send passwords to an external breach service. Updating the static source and an optional pepper remain separate D15 decisions.",
+      "Low"
+    ]
+  ],
+  "evidence_note": "Current result: final-verification.json and pytest-final.xml. Historical runtime/deployment records retain their original dates.",
+  "docker_update": {
+    "date": "2026-11-25",
+    "verification": "history/docker-verification.json",
+    "threats": "docker-threat-model.json",
+    "note": "Prior records retain their dated native baseline. Docker private-service isolation and one-command Compose are now tested; native OS activation, D31 and full D34 retain their limits."
+  },
+  "authoritative_document": "../../../THREAT_MODEL.docx",
+  "assets": [
+    [
+      "AS01 Identity and privileged capabilities",
+      "Session/MFA integrity, verified-seller publication and distinct Admin/Finance powers."
+    ],
+    [
+      "AS02 Customer confidentiality",
+      "Full name, email, phone, shipping address, private drafts and order history."
+    ],
+    [
+      "AS03 Commerce integrity",
+      "Current prices, integer money, stock, coupon fairness, valid charge decisions and order states."
+    ],
+    [
+      "AS04 Secrets and recovery",
+      "Encryption/lookup/MAC/TLS/signing keys, operator tickets, recovery codes and backups."
+    ],
+    [
+      "AS05 Evidence and availability",
+      "Correlated audit records, bounded processing/storage and a usable store during attack probes."
+    ]
+  ],
+  "assumptions": [
+    [
+      "ASM01 Correct time",
+      "Operator: check UTC clock synchronization before MFA, signature, coupon and expiry demonstrations."
+    ],
+    [
+      "ASM02 Expected local entry",
+      "Operator: run.py configuration and read-only listener inventory confirm loopback binds and intended Nginx entry; direct bypass tests verify rejection."
+    ],
+    [
+      "ASM03 Private current trust",
+      "Operator: inspect runtime ACLs, import the matching public local CA deliberately and verify service pins. Never distribute runtime/private keys."
+    ],
+    [
+      "ASM04 Fresh dependencies and scanner",
+      "Operator/team: update signed definitions, run scanner health checks and rerun advisory/hash-lock checks before use."
+    ],
+    [
+      "ASM05 Recovery is usable",
+      "Operator: verify an encrypted backup and exercise restore into new storage; keep passphrase and backup separately."
+    ],
+    [
+      "ASM06 Audit rollback boundary",
+      "Operator: review signed local alerts and keep a verified external checkpoint/archive; current local history alone does not prevent complete rollback."
+    ],
+    [
+      "ASM07 Deferred host configuration",
+      "Operator: service/ACL/egress/volume controls count as unactivated until effective negative-access and capacity probes pass."
+    ]
+  ]
+}

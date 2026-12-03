@@ -1,0 +1,320 @@
+{
+  "brief": "Project_2026-1.pdf",
+  "brief_pages": 6,
+  "date": "2026-12-01",
+  "team_exception": "Four members approved by instructor, confirmed by the user on 1 December 2026.",
+  "requirements": [
+    {
+      "id": "R01",
+      "brief_page": "1",
+      "requirement": "Team of five or six students",
+      "assessment": "Approved exception: four members, confirmed by the team on 1 December 2026.",
+      "implementation": "SUBMISSION.md; team contribution table",
+      "verification": ""
+    },
+    {
+      "id": "R02",
+      "brief_page": "1",
+      "requirement": "Buyer registration includes name, email, phone and password",
+      "assessment": "Implemented; registration accepts only the four required fields and creates a Buyer.",
+      "implementation": "market/accounts.py; market/market.sql",
+      "verification": "tests/test_accounts.py"
+    },
+    {
+      "id": "R03",
+      "brief_page": "1",
+      "requirement": "Buyer may apply as Seller; remains Unverified and retains Buyer role",
+      "assessment": "Implemented; store name is required and verification is an Admin action.",
+      "implementation": "market/accounts.py; market/policy.py",
+      "verification": "tests/test_catalog.py; tests/test_slide_access.py"
+    },
+    {
+      "id": "R04",
+      "brief_page": "1",
+      "requirement": "Finance accounts are seeded and cannot self-register",
+      "assessment": "Implemented; two Finance Officers are seeded; registration cannot select a staff role.",
+      "implementation": "seed.py; market/accounts.py; market/market.sql",
+      "verification": "tests/test_audit_fixes.py; tests/test_slide_access.py"
+    },
+    {
+      "id": "R05",
+      "brief_page": "1",
+      "requirement": "Default Admin changes both email and password before other privileged work",
+      "assessment": "Implemented; bootstrap gate applies after staff authentication.",
+      "implementation": "market/accounts.py; market/policy.py",
+      "verification": "tests/test_accounts.py; tests/test_mfa.py"
+    },
+    {
+      "id": "R06",
+      "brief_page": "2",
+      "requirement": "Admin verifies sellers",
+      "assessment": "Implemented; only an active, unverified Seller can be verified.",
+      "implementation": "market/accounts.py; market/policy.json",
+      "verification": "tests/test_catalog.py; tests/test_staff.py"
+    },
+    {
+      "id": "R07",
+      "brief_page": "2",
+      "requirement": "Suspend or reactivate accounts and immediately invalidate suspended sessions",
+      "assessment": "Implemented; Admin can identify targets by email; existing sessions are revoked. Self-status changes are denied to prevent Admin lockout.",
+      "implementation": "market/accounts.py; market/policy.py",
+      "verification": "tests/test_accounts.py; tests/test_audit_fixes.py"
+    },
+    {
+      "id": "R08",
+      "brief_page": "2",
+      "requirement": "Separate Admin and Finance duties; staff cannot also be Buyers or Sellers",
+      "assessment": "Implemented; no role-change endpoint; schema and central roles enforce separation.",
+      "implementation": "market/market.sql; market/policy.json; market/policy.py",
+      "verification": "tests/test_slide_access.py; tests/test_audit_fixes.py"
+    },
+    {
+      "id": "R09",
+      "brief_page": "2",
+      "requirement": "Products have name, description, USD price, stock and Draft or Published state",
+      "assessment": "Implemented; input bounds and database checks protect each field.",
+      "implementation": "market/catalog.py; market/market.sql",
+      "verification": "tests/test_catalog.py; tests/test_slide_inputs.py"
+    },
+    {
+      "id": "R10",
+      "brief_page": "2",
+      "requirement": "Visitors browse and search Published products; drafts are private and unbuyable",
+      "assessment": "Implemented; public catalog filters publication and active verified sellers; ownership controls protect drafts.",
+      "implementation": "market/catalog.py; market/checkout.py; market/photos.py",
+      "verification": "tests/test_catalog.py; tests/test_checkout.py"
+    },
+    {
+      "id": "R11",
+      "brief_page": "2",
+      "requirement": "Checkout carries product IDs and quantities from one seller",
+      "assessment": "Implemented; browser basket and server both reject mixed-seller orders.",
+      "implementation": "market/assets/app.js; market/checkout.py",
+      "verification": "tests/test_checkout.py; tests/browser-smoke.cjs"
+    },
+    {
+      "id": "R12",
+      "brief_page": "2",
+      "requirement": "Shipping address, optional coupon, exact test-card label and pre-payment coupon check",
+      "assessment": "Implemented; quote endpoint returns the server-calculated discounted total.",
+      "implementation": "market/checkout.py; market/assets/app.js",
+      "verification": "tests/test_checkout.py; tests/test_slide_flows.py"
+    },
+    {
+      "id": "R13",
+      "brief_page": "2–3",
+      "requirement": "Immediate payment creates Paid or Failed; no pending order state",
+      "assessment": "Implemented; a decline does not consume stock or coupon usage.",
+      "implementation": "market/checkout.py; market/market.sql",
+      "verification": "tests/test_checkout.py; tests/test_live.py"
+    },
+    {
+      "id": "R14",
+      "brief_page": "2, 5",
+      "requirement": "Separate payment gateway service and database with one Charge endpoint",
+      "assessment": "Implemented; gateway exposes POST /charge and stores its independent charge ledger.",
+      "implementation": "market/gateway.py; market/gateway.sql; run.py; compose.yaml",
+      "verification": "tests/test_gateway.py; tests/test_surface.py"
+    },
+    {
+      "id": "R15",
+      "brief_page": "2",
+      "requirement": "TEST-APPROVE approves and TEST-DECLINE declines",
+      "assessment": "Implemented with the exact required labels; other labels are rejected.",
+      "implementation": "market/gateway.py; market/checkout.py",
+      "verification": "tests/test_gateway.py; tests/test_checkout.py"
+    },
+    {
+      "id": "R16",
+      "brief_page": "2–3",
+      "requirement": "Secure the marketplace-to-gateway payment process",
+      "assessment": "Implemented; pinned TLS, purpose-bound HMAC, freshness and request digest protect requests and responses.",
+      "implementation": "market/payment.py; market/gateway.py; market/local.py",
+      "verification": "tests/test_gateway.py; tests/test_live.py"
+    },
+    {
+      "id": "R17",
+      "brief_page": "2–3",
+      "requirement": "Buyers see their own orders; Sellers see and ship their own product orders",
+      "assessment": "Implemented; P1 checks ownership before disclosure or mutation.",
+      "implementation": "market/orders.py; market/policy.py",
+      "verification": "tests/test_checkout.py; tests/test_slide_access.py"
+    },
+    {
+      "id": "R18",
+      "brief_page": "3–4",
+      "requirement": "Only Paid to Shipped with tracking, then Shipped to Delivered by Buyer",
+      "assessment": "Implemented; P4 rejects skipped and repeated transitions.",
+      "implementation": "market/orders.py; market/policy.py; market/market.sql",
+      "verification": "tests/test_checkout.py; tests/test_planner_contention.py"
+    },
+    {
+      "id": "R19",
+      "brief_page": "3",
+      "requirement": "Coupon code, percentage or fixed value, dates, max uses and once per Buyer",
+      "assessment": "Implemented; dates and usage are checked inside the checkout transaction.",
+      "implementation": "market/coupons.py; market/checkout.py; market/market.sql",
+      "verification": "tests/test_checkout.py; tests/test_slide_flows.py"
+    },
+    {
+      "id": "R20",
+      "brief_page": "3",
+      "requirement": "One coupon per order; discount never exceeds the total",
+      "assessment": "Implemented; strict request schema prevents stacking and the discount is capped.",
+      "implementation": "market/checkout.py; market/coupons.py",
+      "verification": "tests/test_checkout.py"
+    },
+    {
+      "id": "R21",
+      "brief_page": "3",
+      "requirement": "Log logins, failed logins, every authorization decision with policy, payments, state changes and Admin operations",
+      "assessment": "Implemented; JSON events reach the signed collector, including filtered Admin account lookup without logging the email.",
+      "implementation": "market/http.py; market/policy.py; market/audit_store.py; market/audit_outbox.py",
+      "verification": "tests/test_accounts.py; tests/test_audit_delivery.py; tests/test_audit_fixes.py"
+    },
+    {
+      "id": "R22",
+      "brief_page": "3",
+      "requirement": "Prices, discounts and totals are calculated on the server",
+      "assessment": "Implemented; client price, total and status fields are rejected.",
+      "implementation": "market/checkout.py",
+      "verification": "tests/test_checkout.py; tests/test_showcase.py"
+    },
+    {
+      "id": "R23",
+      "brief_page": "3",
+      "requirement": "Positive integer quantities within stock; no negative amounts",
+      "assessment": "Implemented; type checks reject booleans, fractions, strings, zero and out-of-range values.",
+      "implementation": "market/checkout.py; market/catalog.py; market/market.sql",
+      "verification": "tests/test_checkout.py; tests/test_slide_inputs.py"
+    },
+    {
+      "id": "R24",
+      "brief_page": "3",
+      "requirement": "Integer cents or Decimal; percentage discounts round half up",
+      "assessment": "Implemented; the $1.05 HALFUP example gives $0.53 discount and $0.52 due.",
+      "implementation": "market/http.py; market/checkout.py; market/coupons.py",
+      "verification": "tests/test_checkout.py; tests/test_showcase.py"
+    },
+    {
+      "id": "R25",
+      "brief_page": "3",
+      "requirement": "Atomic stock and coupon usage only on approval; concurrent final use has one winner",
+      "assessment": "Implemented with write serialization and database constraints on SQLite and optional PostgreSQL.",
+      "implementation": "market/db.py; market/checkout.py; market/postgres.py",
+      "verification": "tests/test_checkout.py; tests/test_planner_contention.py; tests/test_postgres_live.py"
+    },
+    {
+      "id": "R26",
+      "brief_page": "3",
+      "requirement": "Idempotency prevents double charge; one charge ID per order",
+      "assessment": "Implemented; unchanged retry reuses one order and charge; changed input conflicts.",
+      "implementation": "market/checkout.py; market/gateway.py; market/market.sql; market/gateway.sql",
+      "verification": "tests/test_gateway.py; tests/test_checkout.py; tests/test_planner_contention.py"
+    },
+    {
+      "id": "R27",
+      "brief_page": "3",
+      "requirement": "Paid requires a valid gateway signature and matching amount and currency",
+      "assessment": "Implemented; the browser cannot mark an order Paid.",
+      "implementation": "market/payment.py; market/checkout.py",
+      "verification": "tests/test_gateway.py; tests/test_slide_flows.py"
+    },
+    {
+      "id": "R28",
+      "brief_page": "4",
+      "requirement": "Rate limits for login, coupon validation and checkout",
+      "assessment": "Implemented; durable counters and Nginx budgets return 429 and recover after the window.",
+      "implementation": "market/accounts.py; market/checkout.py; market/http.py; nginx/nginx.conf.template",
+      "verification": "tests/test_accounts.py; tests/test_slide_flows.py; tests/test_planner_edge.py"
+    },
+    {
+      "id": "R29",
+      "brief_page": "4–5",
+      "requirement": "RBAC first, then ABAC; default deny, deny overrides and server-derived attributes",
+      "assessment": "Implemented in one central policy module; subject and resource are re-read from the server database.",
+      "implementation": "market/policy.py; market/policy.json",
+      "verification": "tests/test_slide_access.py; tests/test_surface.py"
+    },
+    {
+      "id": "R30",
+      "brief_page": "4–5",
+      "requirement": "P1 ownership, P2 verified publication, P3 no self-dealing, P4 order state",
+      "assessment": "Implemented with allow and deny cases for each policy, including direct API calls.",
+      "implementation": "market/policy.py; market/policy.json",
+      "verification": "tests/test_catalog.py; tests/test_checkout.py; tests/test_slide_access.py"
+    },
+    {
+      "id": "R31",
+      "brief_page": "4–5",
+      "requirement": "Every route calls the central module, including public routes; policy bindings are configurable and fail closed",
+      "assessment": "Implemented; startup rejects unbound routes, malformed policy evaluation denies, and OpenAPI matches the route inventory.",
+      "implementation": "market/app.py; market/policy.py; market/web.py; market/policy.json",
+      "verification": "tests/test_surface.py; tests/test_slide_access.py"
+    },
+    {
+      "id": "R32",
+      "brief_page": "5",
+      "requirement": "Flask backend; original policy, checkout and coupon logic",
+      "assessment": "Implemented in the project modules; supporting libraries are pinned separately.",
+      "implementation": "market/app.py; market/policy.py; market/checkout.py; market/coupons.py; requirements.lock",
+      "verification": "tests/test_surface.py; tests/test_checkout.py"
+    },
+    {
+      "id": "R33",
+      "brief_page": "5–6",
+      "requirement": "Buyer and Seller web frontend; API-only Admin and Finance",
+      "assessment": "Implemented; staff terminal menus call the same protected APIs and are not a staff web dashboard.",
+      "implementation": "market/assets/; staff.py; openapi.json",
+      "verification": "tests/test_staff.py; tests/test_secure_stack.py; tests/browser-smoke.cjs"
+    },
+    {
+      "id": "R34",
+      "brief_page": "5",
+      "requirement": "Whole system starts with one command after one-time setup",
+      "assessment": "Implemented; python docker.py start or docker compose up starts the complete Docker stack; python run.py starts native Windows.",
+      "implementation": "docker.py; compose.yaml; run.py; DOCKER.md; README.md",
+      "verification": "tests/test_docker.py; tests/test_live.py; tests/test_nginx.py"
+    },
+    {
+      "id": "R35",
+      "brief_page": "5",
+      "requirement": "Seed Finance Officers, Buyer, verified and unverified Sellers, products, valid/expired/single-use coupons; README credentials",
+      "assessment": "Implemented; two Finance Officers, two Buyers, two verified stores and one unverified store are supplied.",
+      "implementation": "seed.py; deploy/docker/bootstrap.py; README.md",
+      "verification": "tests/test_audit_fixes.py; tests/test_live.py"
+    },
+    {
+      "id": "R36",
+      "brief_page": "6",
+      "requirement": "Source code and one security document containing threat model with traceability",
+      "assessment": "Delivered; THREAT_MODEL.docx is authoritative, with T01–T24, 26 flows, control references and V01–V41. General report and demo are supplemental.",
+      "implementation": "THREAT_MODEL.docx; evidence/threat-model.json; extra documentation/documents/",
+      "verification": ""
+    },
+    {
+      "id": "R37",
+      "brief_page": "6",
+      "requirement": "OpenAPI documentation for every endpoint",
+      "assessment": "Implemented; 37 marketplace/gateway paths and 60 operations, including HEAD. Private hardening-service contracts are documented separately.",
+      "implementation": "openapi.json; market-square.postman_collection.json",
+      "verification": "tests/test_surface.py"
+    },
+    {
+      "id": "R38",
+      "brief_page": "6",
+      "requirement": "Consider class security measures and state each member contribution",
+      "assessment": "Documented; OWASP 2025 A01–A10, course 2026 LLM N/A row, all 26 STRIDE interactions, attack trees and residual risks; four approved members at 25% each.",
+      "implementation": "THREAT_MODEL.docx sections 0.5–0.9; SUBMISSION.md",
+      "verification": "tests/test_slide_access.py; tests/test_slide_inputs.py; tests/test_slide_flows.py"
+    },
+    {
+      "id": "R39",
+      "brief_page": "6",
+      "requirement": "Independent team work and responsibility for AI-assisted code",
+      "assessment": "The team remains responsible for the submitted implementation and interview. Application policy, checkout and coupon logic are in this project; supporting libraries and the password-data source are credited.",
+      "implementation": "market/policy.py; market/checkout.py; market/coupons.py; THIRD_PARTY_NOTICES.md",
+      "verification": ""
+    }
+  ]
+}

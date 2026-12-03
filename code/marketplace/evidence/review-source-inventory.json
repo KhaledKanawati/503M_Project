@@ -1,0 +1,430 @@
+[
+  {
+    "file": "deploy/__init__.py",
+    "lines": 1
+  },
+  {
+    "file": "deploy/docker/__init__.py",
+    "lines": 1
+  },
+  {
+    "file": "deploy/docker/application.py",
+    "lines": 90
+  },
+  {
+    "file": "deploy/docker/bootstrap.py",
+    "lines": 167
+  },
+  {
+    "file": "deploy/docker/edge.py",
+    "lines": 30
+  },
+  {
+    "file": "deploy/docker/health.py",
+    "lines": 20
+  },
+  {
+    "file": "deploy/docker/maintenance.py",
+    "lines": 185
+  },
+  {
+    "file": "deploy/docker/operator.py",
+    "lines": 37
+  },
+  {
+    "file": "deploy/docker/scanning.py",
+    "lines": 48
+  },
+  {
+    "file": "deploy/docker/topology.py",
+    "lines": 16
+  },
+  {
+    "file": "deploy/docker/verify_boundaries.py",
+    "lines": 88
+  },
+  {
+    "file": "deploy/docker/verify_runtime.py",
+    "lines": 75
+  },
+  {
+    "file": "deploy/docker/verify_stack.py",
+    "lines": 142
+  },
+  {
+    "file": "docker.py",
+    "lines": 202
+  },
+  {
+    "file": "manage.py",
+    "lines": 243
+  },
+  {
+    "file": "market/__init__.py",
+    "lines": 1
+  },
+  {
+    "file": "market/accounts.py",
+    "lines": 343
+  },
+  {
+    "file": "market/app.py",
+    "lines": 74
+  },
+  {
+    "file": "market/assets/app.js",
+    "lines": 602
+  },
+  {
+    "file": "market/assets/index.html",
+    "lines": 238
+  },
+  {
+    "file": "market/assets/styles.css",
+    "lines": 191
+  },
+  {
+    "file": "market/audit_outbox.py",
+    "lines": 38
+  },
+  {
+    "file": "market/audit_store.py",
+    "lines": 165
+  },
+  {
+    "file": "market/backups.py",
+    "lines": 189
+  },
+  {
+    "file": "market/catalog.py",
+    "lines": 177
+  },
+  {
+    "file": "market/checkout.py",
+    "lines": 173
+  },
+  {
+    "file": "market/clamav.py",
+    "lines": 56
+  },
+  {
+    "file": "market/coupons.py",
+    "lines": 85
+  },
+  {
+    "file": "market/crypto.py",
+    "lines": 66
+  },
+  {
+    "file": "market/db.py",
+    "lines": 62
+  },
+  {
+    "file": "market/decoder_service.py",
+    "lines": 60
+  },
+  {
+    "file": "market/decoder_worker.py",
+    "lines": 54
+  },
+  {
+    "file": "market/gateway.py",
+    "lines": 65
+  },
+  {
+    "file": "market/gateway.sql",
+    "lines": 15
+  },
+  {
+    "file": "market/http.py",
+    "lines": 225
+  },
+  {
+    "file": "market/internal.py",
+    "lines": 100
+  },
+  {
+    "file": "market/local.py",
+    "lines": 180
+  },
+  {
+    "file": "market/maintenance.py",
+    "lines": 58
+  },
+  {
+    "file": "market/market.sql",
+    "lines": 139
+  },
+  {
+    "file": "market/media.py",
+    "lines": 58
+  },
+  {
+    "file": "market/mfa.py",
+    "lines": 134
+  },
+  {
+    "file": "market/nginx.py",
+    "lines": 119
+  },
+  {
+    "file": "market/orders.py",
+    "lines": 93
+  },
+  {
+    "file": "market/payment.py",
+    "lines": 117
+  },
+  {
+    "file": "market/peer_identity.py",
+    "lines": 46
+  },
+  {
+    "file": "market/pg_backup.py",
+    "lines": 77
+  },
+  {
+    "file": "market/photos.py",
+    "lines": 64
+  },
+  {
+    "file": "market/policy.py",
+    "lines": 213
+  },
+  {
+    "file": "market/postgres.py",
+    "lines": 65
+  },
+  {
+    "file": "market/process_limits.py",
+    "lines": 65
+  },
+  {
+    "file": "market/proxy.py",
+    "lines": 42
+  },
+  {
+    "file": "market/rescan.py",
+    "lines": 55
+  },
+  {
+    "file": "market/secret_store.py",
+    "lines": 83
+  },
+  {
+    "file": "market/server.py",
+    "lines": 36
+  },
+  {
+    "file": "market/service_network.py",
+    "lines": 20
+  },
+  {
+    "file": "market/upload_security.py",
+    "lines": 174
+  },
+  {
+    "file": "market/web.py",
+    "lines": 35
+  },
+  {
+    "file": "nginx/media.conf.template",
+    "lines": 54
+  },
+  {
+    "file": "nginx/nginx.conf.template",
+    "lines": 108
+  },
+  {
+    "file": "postgres-setup.py",
+    "lines": 117
+  },
+  {
+    "file": "prepare-services.py",
+    "lines": 152
+  },
+  {
+    "file": "run.py",
+    "lines": 168
+  },
+  {
+    "file": "security-check.ps1",
+    "lines": 21
+  },
+  {
+    "file": "security-scan.py",
+    "lines": 45
+  },
+  {
+    "file": "seed.py",
+    "lines": 108
+  },
+  {
+    "file": "service-app.py",
+    "lines": 71
+  },
+  {
+    "file": "service-host.py",
+    "lines": 66
+  },
+  {
+    "file": "setup-clamav.ps1",
+    "lines": 22
+  },
+  {
+    "file": "setup-nginx.ps1",
+    "lines": 20
+  },
+  {
+    "file": "setup-postgres.ps1",
+    "lines": 18
+  },
+  {
+    "file": "setup-services.ps1",
+    "lines": 166
+  },
+  {
+    "file": "staff.py",
+    "lines": 239
+  },
+  {
+    "file": "tests/conftest.py",
+    "lines": 95
+  },
+  {
+    "file": "tests/live_extension.py",
+    "lines": 38
+  },
+  {
+    "file": "tests/live_journey.py",
+    "lines": 377
+  },
+  {
+    "file": "tests/test_accounts.py",
+    "lines": 161
+  },
+  {
+    "file": "tests/test_audit_delivery.py",
+    "lines": 50
+  },
+  {
+    "file": "tests/test_catalog.py",
+    "lines": 107
+  },
+  {
+    "file": "tests/test_checkout.py",
+    "lines": 307
+  },
+  {
+    "file": "tests/test_docker.py",
+    "lines": 346
+  },
+  {
+    "file": "tests/test_docker_api_live.py",
+    "lines": 16
+  },
+  {
+    "file": "tests/test_gateway.py",
+    "lines": 93
+  },
+  {
+    "file": "tests/test_hardening.py",
+    "lines": 32
+  },
+  {
+    "file": "tests/test_live.py",
+    "lines": 169
+  },
+  {
+    "file": "tests/test_maintenance.py",
+    "lines": 85
+  },
+  {
+    "file": "tests/test_media.py",
+    "lines": 63
+  },
+  {
+    "file": "tests/test_mfa.py",
+    "lines": 116
+  },
+  {
+    "file": "tests/test_nginx.py",
+    "lines": 235
+  },
+  {
+    "file": "tests/test_operational_security.py",
+    "lines": 154
+  },
+  {
+    "file": "tests/test_photos.py",
+    "lines": 164
+  },
+  {
+    "file": "tests/test_planner_contention.py",
+    "lines": 121
+  },
+  {
+    "file": "tests/test_planner_contract.py",
+    "lines": 120
+  },
+  {
+    "file": "tests/test_planner_edge.py",
+    "lines": 27
+  },
+  {
+    "file": "tests/test_postgres_live.py",
+    "lines": 192
+  },
+  {
+    "file": "tests/test_proxy.py",
+    "lines": 45
+  },
+  {
+    "file": "tests/test_rescan.py",
+    "lines": 45
+  },
+  {
+    "file": "tests/test_scanner_protocol.py",
+    "lines": 53
+  },
+  {
+    "file": "tests/test_secure_stack.py",
+    "lines": 163
+  },
+  {
+    "file": "tests/test_showcase.py",
+    "lines": 163
+  },
+  {
+    "file": "tests/test_slide_access.py",
+    "lines": 220
+  },
+  {
+    "file": "tests/test_slide_flows.py",
+    "lines": 199
+  },
+  {
+    "file": "tests/test_slide_inputs.py",
+    "lines": 263
+  },
+  {
+    "file": "tests/test_staff.py",
+    "lines": 74
+  },
+  {
+    "file": "tests/test_surface.py",
+    "lines": 147
+  },
+  {
+    "file": "verify-host.ps1",
+    "lines": 30
+  },
+  {
+    "file": "verify-scanner.py",
+    "lines": 32
+  },
+  {
+    "file": "verify-submission.py",
+    "lines": 36
+  }
+]

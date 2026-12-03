@@ -1,0 +1,2368 @@
+{
+  "date": "2026-11-20",
+  "features": [
+    {
+      "id": "F01",
+      "group": "Shopping",
+      "name": "Storefront",
+      "behavior": "Browse published products from active sellers; show shop name, photo, description, USD price and stock.",
+      "screenshots": [
+        "01-storefront"
+      ],
+      "source": "catalog.py; assets/app.js",
+      "evidence": "test_catalog.py"
+    },
+    {
+      "id": "F02",
+      "group": "Shopping",
+      "name": "Search",
+      "behavior": "Search product names and descriptions with literal wildcard handling. Empty results have a clear message.",
+      "screenshots": [
+        "02-filters",
+        "25-no-results"
+      ],
+      "source": "catalog.py; assets/app.js",
+      "evidence": "test_catalog.py; test_slide_inputs.py"
+    },
+    {
+      "id": "F03",
+      "group": "Shopping",
+      "name": "Combined filters",
+      "behavior": "Combine an exact seller name, in-stock availability and search; clear all filters in one action.",
+      "screenshots": [
+        "02-filters"
+      ],
+      "source": "catalog.py; assets/app.js",
+      "evidence": "test_catalog.py"
+    },
+    {
+      "id": "F04",
+      "group": "Shopping",
+      "name": "Sorting",
+      "behavior": "Featured ID order, price ascending, price descending and case-insensitive name order use fixed SQL choices.",
+      "screenshots": [
+        "02-filters"
+      ],
+      "source": "catalog.py",
+      "evidence": "test_catalog.py"
+    },
+    {
+      "id": "F05",
+      "group": "Shopping",
+      "name": "Pagination",
+      "behavior": "Catalog, seller products, buyer/seller orders, Admin accounts and Finance payments use 25-record pages with bounded page numbers.",
+      "screenshots": [
+        "01-storefront"
+      ],
+      "source": "http.py; catalog.py; orders.py; accounts.py; coupons.py",
+      "evidence": "test_catalog.py; test_surface.py"
+    },
+    {
+      "id": "F06",
+      "group": "Shopping",
+      "name": "Product details",
+      "behavior": "Open a product by its photo or View details button; display full description, stock, price and safe photo.",
+      "screenshots": [
+        "03-product-details"
+      ],
+      "source": "catalog.py; assets/app.js",
+      "evidence": "browser-smoke.cjs"
+    },
+    {
+      "id": "F07",
+      "group": "Shopping",
+      "name": "Stock and empty states",
+      "behavior": "Show in-stock counts or Sold out; disable adding sold-out products; show no-results and photo-unavailable placeholders.",
+      "screenshots": [
+        "25-no-results"
+      ],
+      "source": "assets/app.js",
+      "evidence": "test_catalog.py; browser-smoke.cjs"
+    },
+    {
+      "id": "F08",
+      "group": "Shopping",
+      "name": "Responsive layout",
+      "behavior": "Desktop cards, mobile layout, labelled navigation, modal close actions, examples, status messages and image alt text.",
+      "screenshots": [
+        "01-storefront",
+        "23-mobile"
+      ],
+      "source": "assets/index.html; assets/styles.css; assets/app.js",
+      "evidence": "browser-smoke.cjs"
+    },
+    {
+      "id": "F09",
+      "group": "Accounts",
+      "name": "Buyer registration",
+      "behavior": "Collect full name, normalized email, phone and password; always create a buyer, with a generic accepted response.",
+      "screenshots": [
+        "05-registration"
+      ],
+      "source": "accounts.py",
+      "evidence": "test_accounts.py"
+    },
+    {
+      "id": "F10",
+      "group": "Accounts",
+      "name": "Login and profile",
+      "behavior": "Use email/password; return own identity, roles, seller state, store name and Admin bootstrap flag.",
+      "screenshots": [
+        "04-sign-in",
+        "06-account"
+      ],
+      "source": "accounts.py",
+      "evidence": "test_accounts.py; test_live.py"
+    },
+    {
+      "id": "F11",
+      "group": "Accounts",
+      "name": "Session and CSRF setup",
+      "behavior": "Issue an anonymous cookie/CSRF token, then rotate on login. Maintain server-side expiry and role/account rechecks.",
+      "screenshots": [
+        "04-sign-in"
+      ],
+      "source": "accounts.py",
+      "evidence": "test_accounts.py; test_surface.py"
+    },
+    {
+      "id": "F12",
+      "group": "Accounts",
+      "name": "Logout and revocation",
+      "behavior": "Sign out and revoke the opaque session; clear browser cart. Password changes and suspensions invalidate sessions.",
+      "screenshots": [
+        "06-account"
+      ],
+      "source": "accounts.py; assets/app.js",
+      "evidence": "test_accounts.py; test_slide_access.py"
+    },
+    {
+      "id": "F13",
+      "group": "Accounts",
+      "name": "Password change",
+      "behavior": "Require current password and a different valid new passphrase. Browser buyer settings and staff terminal both call the guarded API.",
+      "screenshots": [
+        "08-password"
+      ],
+      "source": "accounts.py; staff.py",
+      "evidence": "test_accounts.py; test_staff.py"
+    },
+    {
+      "id": "F14",
+      "group": "Accounts",
+      "name": "Seller application",
+      "behavior": "A buyer chooses a store name and becomes an unverified seller. An existing application cannot be repeated.",
+      "screenshots": [
+        "07-seller-application",
+        "19-unverified"
+      ],
+      "source": "accounts.py",
+      "evidence": "test_accounts.py; test_slide_flows.py"
+    },
+    {
+      "id": "F15",
+      "group": "Accounts",
+      "name": "Separated account panels",
+      "behavior": "Identity summary, seller application and password change use distinct panels. Staff are directed to the terminal.",
+      "screenshots": [
+        "06-account",
+        "07-seller-application",
+        "08-password"
+      ],
+      "source": "assets/index.html; assets/app.js",
+      "evidence": "browser-smoke.cjs"
+    },
+    {
+      "id": "F16",
+      "group": "Staff identity",
+      "name": "Mandatory staff MFA",
+      "behavior": "Admin and Finance passwords create anonymous pending challenges; TOTP or a one-use recovery code is required before staff access.",
+      "screenshots": [
+        "20-enrollment-ticket",
+        "21-authenticator"
+      ],
+      "source": "mfa.py; accounts.py",
+      "evidence": "test_mfa.py; test_staff.py"
+    },
+    {
+      "id": "F17",
+      "group": "Staff identity",
+      "name": "Private enrollment ticket",
+      "behavior": "Local operator issues a one-use ticket; only its digest is in the database. Redeeming it discloses an encrypted pending authenticator secret over HTTPS.",
+      "screenshots": [
+        "20-enrollment-ticket"
+      ],
+      "source": "mfa.py; seed.py; manage.py",
+      "evidence": "test_mfa.py"
+    },
+    {
+      "id": "F18",
+      "group": "Staff identity",
+      "name": "Authenticator enrollment",
+      "behavior": "Confirm a time-based code before saving the encrypted MFA secret. Each accepted TOTP time step is rejected on replay.",
+      "screenshots": [
+        "21-authenticator"
+      ],
+      "source": "mfa.py",
+      "evidence": "test_mfa.py"
+    },
+    {
+      "id": "F19",
+      "group": "Staff identity",
+      "name": "Recovery codes",
+      "behavior": "Show ten random one-use codes once, store their digests, accept an unused code and consume it transactionally.",
+      "screenshots": [
+        "22-recovery"
+      ],
+      "source": "mfa.py; staff.py",
+      "evidence": "test_mfa.py"
+    },
+    {
+      "id": "F20",
+      "group": "Staff identity",
+      "name": "Operator account recovery",
+      "behavior": "Offline reset replaces the password, revokes sessions and pending challenges, removes old MFA and issues a fresh staff enrollment ticket.",
+      "screenshots": [],
+      "source": "manage.py",
+      "evidence": "test_maintenance.py"
+    },
+    {
+      "id": "F21",
+      "group": "Seller",
+      "name": "Own product list and detail",
+      "behavior": "Seller desk lists only owned products; detail API returns editable fields and an authorized preview URL.",
+      "screenshots": [
+        "09-seller-desk"
+      ],
+      "source": "catalog.py; assets/app.js",
+      "evidence": "test_catalog.py"
+    },
+    {
+      "id": "F22",
+      "group": "Seller",
+      "name": "Create draft",
+      "behavior": "Choose name, plain description, decimal price and integer stock. Ownership comes from the session; new status is Draft.",
+      "screenshots": [
+        "10-new-product"
+      ],
+      "source": "catalog.py",
+      "evidence": "test_catalog.py; test_slide_access.py"
+    },
+    {
+      "id": "F23",
+      "group": "Seller",
+      "name": "Edit listing and stock",
+      "behavior": "Update only allowed product fields; keep ownership/status server-controlled. Zero stock is allowed and hides the add-to-cart action.",
+      "screenshots": [
+        "11-edit-photo"
+      ],
+      "source": "catalog.py",
+      "evidence": "test_catalog.py"
+    },
+    {
+      "id": "F24",
+      "group": "Seller",
+      "name": "Publish and unpublish",
+      "behavior": "Only verified owners publish; owners can withdraw publication. Repeat transitions are rejected.",
+      "screenshots": [
+        "12-published-product",
+        "19-unverified"
+      ],
+      "source": "catalog.py; policy.py",
+      "evidence": "test_catalog.py; test_slide_access.py"
+    },
+    {
+      "id": "F25",
+      "group": "Seller",
+      "name": "Optional creation photo",
+      "behavior": "The product creation form prompts for a JPEG/PNG photo. The browser saves the product then submits the photo separately.",
+      "screenshots": [
+        "10-new-product"
+      ],
+      "source": "assets/index.html; assets/app.js",
+      "evidence": "browser-smoke.cjs"
+    },
+    {
+      "id": "F26",
+      "group": "Seller",
+      "name": "Replace or remove photo",
+      "behavior": "One saved photo per product; replace through the scan/rebuild pipeline or delete via a separate CSRF-protected action. Failed replacements preserve the old photo.",
+      "screenshots": [
+        "11-edit-photo"
+      ],
+      "source": "photos.py; upload_security.py",
+      "evidence": "test_photos.py; browser-smoke.cjs"
+    },
+    {
+      "id": "F27",
+      "group": "Seller",
+      "name": "Unverified drafts",
+      "behavior": "Unverified sellers create/edit drafts and see a verification notice; they cannot publish until Admin verification.",
+      "screenshots": [
+        "19-unverified"
+      ],
+      "source": "catalog.py; policy.py; assets/app.js",
+      "evidence": "test_catalog.py"
+    },
+    {
+      "id": "F28",
+      "group": "Media",
+      "name": "Public photo reads",
+      "behavior": "Published products belonging to active sellers receive signed media links; returned data is fixed image/jpeg.",
+      "screenshots": [
+        "03-product-details"
+      ],
+      "source": "media.py; photos.py; nginx/media.conf.template",
+      "evidence": "test_media.py; test_secure_stack.py"
+    },
+    {
+      "id": "F29",
+      "group": "Media",
+      "name": "Private draft preview",
+      "behavior": "Preview tokens bind a product to the current owner session and expire after 60 seconds. Logout/expiry/suspension removes access.",
+      "screenshots": [
+        "11-edit-photo"
+      ],
+      "source": "media.py",
+      "evidence": "test_media.py"
+    },
+    {
+      "id": "F30",
+      "group": "Cart",
+      "name": "Add and open drawer",
+      "behavior": "Guests can prepare a cart; the header shows quantity. The drawer is separate from catalog browsing and prompts guests to sign in before ordering.",
+      "screenshots": [
+        "13-cart",
+        "24-empty-cart"
+      ],
+      "source": "assets/app.js",
+      "evidence": "browser-smoke.cjs"
+    },
+    {
+      "id": "F31",
+      "group": "Cart",
+      "name": "Quantity and removal",
+      "behavior": "Change integer quantities within displayed stock; remove lines; cap distinct products at 20. Cart is held in page memory, not persisted across reloads.",
+      "screenshots": [
+        "13-cart"
+      ],
+      "source": "assets/app.js; checkout.py",
+      "evidence": "test_checkout.py; browser-smoke.cjs"
+    },
+    {
+      "id": "F32",
+      "group": "Cart",
+      "name": "Single-seller basket",
+      "behavior": "The browser warns about mixing stores. The API independently verifies a single seller using stored seller IDs.",
+      "screenshots": [
+        "13-cart"
+      ],
+      "source": "assets/app.js; checkout.py",
+      "evidence": "test_checkout.py"
+    },
+    {
+      "id": "F33",
+      "group": "Checkout",
+      "name": "Coupon quote",
+      "behavior": "Submit product IDs and quantities, optionally a coupon; server calculates subtotal, discount and final total from current data.",
+      "screenshots": [
+        "13-cart"
+      ],
+      "source": "checkout.py; coupons.py",
+      "evidence": "test_checkout.py"
+    },
+    {
+      "id": "F34",
+      "group": "Checkout",
+      "name": "Shipping input and test card",
+      "behavior": "Collect a bounded shipping address and one of TEST-APPROVE/TEST-DECLINE. No real card number is collected or processed.",
+      "screenshots": [
+        "13-cart"
+      ],
+      "source": "checkout.py; payment.py",
+      "evidence": "test_checkout.py; test_gateway.py"
+    },
+    {
+      "id": "F35",
+      "group": "Checkout",
+      "name": "Approved payment",
+      "behavior": "Verify the signed gateway reply, create a Paid order/payment, decrement stock and redeem the coupon in the marketplace transaction.",
+      "screenshots": [
+        "15-orders"
+      ],
+      "source": "checkout.py; gateway.py",
+      "evidence": "test_live.py; test_showcase.py"
+    },
+    {
+      "id": "F36",
+      "group": "Checkout",
+      "name": "Declined payment",
+      "behavior": "Record a Failed order and Declined payment while preserving stock and coupon availability. Keep the cart available for a new attempt.",
+      "screenshots": [
+        "14-declined",
+        "15-orders"
+      ],
+      "source": "checkout.py; assets/app.js",
+      "evidence": "test_checkout.py; browser-smoke.cjs"
+    },
+    {
+      "id": "F37",
+      "group": "Checkout",
+      "name": "Idempotent retry",
+      "behavior": "Identical buyer-scoped retries return the same order; changed inputs under an old key conflict. Gateway charge IDs cannot be reused for a different order.",
+      "screenshots": [],
+      "source": "checkout.py; gateway.py; market.sql",
+      "evidence": "test_checkout.py; test_gateway.py"
+    },
+    {
+      "id": "F38",
+      "group": "Checkout",
+      "name": "Money and coupon rules",
+      "behavior": "Integer cents, percentage basis points, half-up rounding, fixed discount capped at subtotal, UTC inclusive dates, global usage caps and one redemption per buyer.",
+      "screenshots": [
+        "13-cart"
+      ],
+      "source": "coupons.py; http.py; market.sql",
+      "evidence": "test_checkout.py; test_slide_flows.py"
+    },
+    {
+      "id": "F39",
+      "group": "Checkout",
+      "name": "Concurrent purchase control",
+      "behavior": "Serialize writes before stock/coupon checks and enforce constraints so competing purchases cannot oversell the final stock or coupon use.",
+      "screenshots": [],
+      "source": "db.py; postgres.py; checkout.py",
+      "evidence": "test_checkout.py; test_postgres_live.py"
+    },
+    {
+      "id": "F40",
+      "group": "Orders",
+      "name": "Buyer history and detail",
+      "behavior": "List only the buyer\u2019s orders and show state, lines, totals, shipping and tracking in details. Failed and successful attempts remain distinct.",
+      "screenshots": [
+        "15-orders",
+        "18-delivered"
+      ],
+      "source": "orders.py",
+      "evidence": "test_checkout.py; browser-smoke.cjs"
+    },
+    {
+      "id": "F41",
+      "group": "Orders",
+      "name": "Seller incoming orders",
+      "behavior": "List only orders belonging to that seller; omit coupon codes and omit shipping addresses for Failed orders.",
+      "screenshots": [
+        "16-shipping"
+      ],
+      "source": "orders.py",
+      "evidence": "test_checkout.py"
+    },
+    {
+      "id": "F42",
+      "group": "Orders",
+      "name": "Ship with tracking",
+      "behavior": "Only the owning seller can change Paid to Shipped, with a validated 3\u201364 character tracking number.",
+      "screenshots": [
+        "16-shipping"
+      ],
+      "source": "orders.py; policy.py",
+      "evidence": "test_checkout.py; browser-smoke.cjs"
+    },
+    {
+      "id": "F43",
+      "group": "Orders",
+      "name": "Confirm delivery",
+      "behavior": "Only the owning buyer can change Shipped to Delivered. Early, repeated and out-of-order transitions are rejected.",
+      "screenshots": [
+        "17-delivery",
+        "18-delivered"
+      ],
+      "source": "orders.py; policy.py",
+      "evidence": "test_checkout.py; test_showcase.py"
+    },
+    {
+      "id": "F44",
+      "group": "Admin",
+      "name": "Bootstrap credentials",
+      "behavior": "After staff MFA, seeded Admin must change both default email and password before privileged operations.",
+      "screenshots": [],
+      "source": "accounts.py; staff.py",
+      "evidence": "test_accounts.py; test_staff.py"
+    },
+    {
+      "id": "F45",
+      "group": "Admin",
+      "name": "List accounts",
+      "behavior": "Terminal/API returns paged account IDs, base role, seller status, store and suspension/bootstrap state without customer contact fields.",
+      "screenshots": [],
+      "source": "accounts.py; staff.py",
+      "evidence": "test_accounts.py; test_staff.py"
+    },
+    {
+      "id": "F46",
+      "group": "Admin",
+      "name": "Verify seller",
+      "behavior": "Verify only active, unverified buyer/seller accounts; this unlocks the same seller\u2019s publication capability.",
+      "screenshots": [],
+      "source": "accounts.py; staff.py",
+      "evidence": "test_catalog.py; test_staff.py"
+    },
+    {
+      "id": "F47",
+      "group": "Admin",
+      "name": "Suspend and reactivate",
+      "behavior": "Change stored suspension; revoke sessions and pending challenges when suspended. Reactivation does not restore revoked cookies.",
+      "screenshots": [],
+      "source": "accounts.py; staff.py",
+      "evidence": "test_accounts.py; test_staff.py"
+    },
+    {
+      "id": "F48",
+      "group": "Finance",
+      "name": "Payment ledger",
+      "behavior": "Paged payment/order IDs, amount, USD currency, Approved/Declined decision and time; exclude contact details and shipping addresses.",
+      "screenshots": [],
+      "source": "coupons.py; staff.py",
+      "evidence": "test_checkout.py; test_staff.py"
+    },
+    {
+      "id": "F49",
+      "group": "Finance",
+      "name": "Create coupons",
+      "behavior": "Create a unique normalized code, fixed or percentage value, UTC date range and global usage cap through the terminal/API.",
+      "screenshots": [],
+      "source": "coupons.py; staff.py",
+      "evidence": "test_checkout.py; test_staff.py"
+    },
+    {
+      "id": "F50",
+      "group": "API",
+      "name": "Protected OpenAPI",
+      "behavior": "Import the bundled specification in Postman. Only configured staff can fetch it from the running app; buyers and guests are denied.",
+      "screenshots": [],
+      "source": "web.py; openapi.json",
+      "evidence": "test_surface.py"
+    },
+    {
+      "id": "F51",
+      "group": "API",
+      "name": "Private payment simulator",
+      "behavior": "Only authenticated signed service requests reach /charge; fixed test labels, amounts, currency, digest and idempotency are validated.",
+      "screenshots": [],
+      "source": "gateway.py; payment.py",
+      "evidence": "test_gateway.py; test_live.py"
+    },
+    {
+      "id": "F52",
+      "group": "Operations",
+      "name": "One-command launch and stop",
+      "behavior": "After one-time dependency/proxy/scanner setup, run.py starts the local stack, validates Nginx and shuts it down on Ctrl+C or child failure.",
+      "screenshots": [],
+      "source": "run.py; nginx.py; clamav.py",
+      "evidence": "evidence/verification.json launcher checks"
+    },
+    {
+      "id": "F53",
+      "group": "Operations",
+      "name": "Custom runtime and ports",
+      "behavior": "Choose isolated data/runtime roots, public HTTPS/HTTP/media ports, a private gateway port and an Nginx executable override. Duplicate runtime locks prevent config replacement.",
+      "screenshots": [],
+      "source": "run.py; nginx.py",
+      "evidence": "test_proxy.py; test_nginx.py"
+    },
+    {
+      "id": "F54",
+      "group": "Operations",
+      "name": "Certificates and local trust",
+      "behavior": "Prepare a constrained local CA and server leaves, pin service trust, provide the public Windows import certificate and allow explicit offline rotation.",
+      "screenshots": [],
+      "source": "local.py; maintenance.py",
+      "evidence": "test_staff.py; test_maintenance.py"
+    },
+    {
+      "id": "F55",
+      "group": "Operations",
+      "name": "Photo scanning and rescanning",
+      "behavior": "Scan raw and rebuilt uploads; reject stale/unavailable scanner; rescan stored photos at startup/every 12 hours; withdraw detected unchanged content.",
+      "screenshots": [],
+      "source": "upload_security.py; rescan.py",
+      "evidence": "test_secure_stack.py; test_rescan.py"
+    },
+    {
+      "id": "F56",
+      "group": "Operations",
+      "name": "Signed audit and alerts",
+      "behavior": "Authenticated collector, signed chain/checkpoint, segmented bounded logs, local alerts, verification and bounded durable success-event delivery.",
+      "screenshots": [],
+      "source": "audit_store.py; audit_outbox.py",
+      "evidence": "test_operational_security.py; test_audit_delivery.py"
+    },
+    {
+      "id": "F57",
+      "group": "Operations",
+      "name": "Protected keys and rotation",
+      "behavior": "DPAPI wrapping/private Windows ACLs, legacy secret protection, PII/lookup versions, transactional data migration, HMAC/TLS rotation and retained recovery material.",
+      "screenshots": [],
+      "source": "secret_store.py; crypto.py; manage.py; maintenance.py",
+      "evidence": "test_maintenance.py; test_operational_security.py"
+    },
+    {
+      "id": "F58",
+      "group": "Operations",
+      "name": "Encrypted backup and restore",
+      "behavior": "Password-derived authenticated portable backups, integrity checks, path allowlist, new-directory restore, session/recovery invalidation and PostgreSQL dumps.",
+      "screenshots": [],
+      "source": "backups.py; pg_backup.py; manage.py",
+      "evidence": "test_operational_security.py; test_postgres_live.py"
+    },
+    {
+      "id": "F59",
+      "group": "Optional deployment",
+      "name": "PostgreSQL backend and migration",
+      "behavior": "Optional TLS backend with non-login owners, distinct constrained app/gateway roles and catalog-view-only reads; migration is explicit.",
+      "screenshots": [],
+      "source": "postgres.py; postgres-setup.py",
+      "evidence": "test_postgres_live.py"
+    },
+    {
+      "id": "F60",
+      "group": "Optional deployment",
+      "name": "Prepared native Windows services",
+      "behavior": "Preview/stage seven service identities, standalone runtime, ACL separation, job limits, bounded VHD volumes and service-hardening rules; no activation has occurred.",
+      "screenshots": [],
+      "source": "prepare-services.py; setup-services.ps1; service-host.py; service-app.py; verify-host.ps1",
+      "evidence": "evidence/verification.json native preparation"
+    },
+    {
+      "id": "F61",
+      "group": "Build and assurance",
+      "name": "Reproducible security checks",
+      "behavior": "Pinned Windows wheel hash locks, application/test/tool advisories, CycloneDX SBOM, source credential pattern scan, full pytest and optional Chrome walkthrough.",
+      "screenshots": [],
+      "source": "security-check.ps1; security-scan.py; requirements*.lock; tests/",
+      "evidence": "evidence/pytest.xml; evidence/*audit.json; evidence/sbom.cdx.json"
+    }
+  ],
+  "guardrails": [
+    {
+      "id": "G01",
+      "layer": "Authorization",
+      "name": "Default deny",
+      "enforcement": "Every marketplace route binds a known policy action; malformed/missing roles or ABAC rules fail closed.",
+      "source": "app.py; policy.py",
+      "evidence": "test_surface.py; test_slide_access.py",
+      "limit": "Internal broker/collector routes use their own authenticated service wrapper."
+    },
+    {
+      "id": "G02",
+      "layer": "Authorization",
+      "name": "RBAC before ABAC",
+      "enforcement": "Derive roles from stored account state. Check role permission before loading and evaluating protected objects.",
+      "source": "policy.py",
+      "evidence": "test_slide_access.py",
+      "limit": "UI visibility is not an authorization boundary."
+    },
+    {
+      "id": "G03",
+      "layer": "Authorization",
+      "name": "P1 ownership",
+      "enforcement": "Use authenticated user ID and stored buyer/seller ownership on products, orders and previews; scoped lists and hidden-resource 404s.",
+      "source": "policy.py; catalog.py; orders.py; photos.py",
+      "evidence": "test_catalog.py; test_checkout.py",
+      "limit": "Knowing an object ID gives no ownership."
+    },
+    {
+      "id": "G04",
+      "layer": "Authorization",
+      "name": "P2 verified publication",
+      "enforcement": "Only verified sellers publish, checked in the same transaction as the write.",
+      "source": "policy.py; catalog.py",
+      "evidence": "test_catalog.py",
+      "limit": "Unverified users may still create drafts."
+    },
+    {
+      "id": "G05",
+      "layer": "Authorization",
+      "name": "P3 no self-purchase",
+      "enforcement": "Compare seller IDs from stored products against the authenticated buyer.",
+      "source": "policy.py; checkout.py",
+      "evidence": "test_checkout.py",
+      "limit": "Store names in the browser are convenience only."
+    },
+    {
+      "id": "G06",
+      "layer": "Authorization",
+      "name": "P4 order state",
+      "enforcement": "Persisted Paid \u2192 Shipped \u2192 Delivered transitions and ownership are enforced in the guarded transaction.",
+      "source": "policy.py; orders.py",
+      "evidence": "test_checkout.py; test_showcase.py",
+      "limit": "No refund or cancellation transition exists."
+    },
+    {
+      "id": "G07",
+      "layer": "Authorization",
+      "name": "Admin bootstrap",
+      "enforcement": "Default Admin email and password must both change before protected staff actions; MFA is required first.",
+      "source": "accounts.py; policy.py",
+      "evidence": "test_accounts.py; test_staff.py",
+      "limit": "Demonstration seed credentials must not be used for real deployment."
+    },
+    {
+      "id": "G08",
+      "layer": "Authorization",
+      "name": "Immediate suspension",
+      "enforcement": "Reread active user state on requests and revoke sessions/pending challenges on suspension.",
+      "source": "accounts.py",
+      "evidence": "test_accounts.py; test_slide_access.py",
+      "limit": "Unsuspending an account does not restore its old sessions."
+    },
+    {
+      "id": "G09",
+      "layer": "Identity",
+      "name": "Argon2id and migration",
+      "enforcement": "64 MiB, three iterations, one lane, fresh 24-byte salts; verify known legacy hashes and rehash only after valid login.",
+      "source": "crypto.py; accounts.py",
+      "evidence": "test_hardening.py",
+      "limit": "A stronger maintained breached-password blocklist is still a separate decision."
+    },
+    {
+      "id": "G10",
+      "layer": "Identity",
+      "name": "Credential input and enumeration",
+      "enforcement": "Bound password length/work, preserve Unicode/spaces, validate normalized email/phone format, generic login/registration outcomes and dummy hash for unknown login.",
+      "source": "accounts.py",
+      "evidence": "test_accounts.py",
+      "limit": "Format validation does not prove email or phone ownership."
+    },
+    {
+      "id": "G11",
+      "layer": "Identity",
+      "name": "Opaque session cookie",
+      "enforcement": "CSPRNG token; digest only in DB; Secure, HttpOnly, host-only __Host prefix, SameSite=Lax and path /.",
+      "source": "accounts.py",
+      "evidence": "test_accounts.py; browser-smoke.cjs",
+      "limit": "Cookies are bearer credentials; host/operator compromise is outside this protection."
+    },
+    {
+      "id": "G12",
+      "layer": "Identity",
+      "name": "Expiry and rotation",
+      "enforcement": "Anonymous 900 seconds and authenticated 3600 seconds; rotate cookie/CSRF on login and sensitive session changes.",
+      "source": "accounts.py",
+      "evidence": "test_accounts.py",
+      "limit": "There is no remember-me feature."
+    },
+    {
+      "id": "G13",
+      "layer": "Identity",
+      "name": "Mandatory staff second factor",
+      "enforcement": "Password proof stays anonymous. Private operator enrollment ticket, confirmed TOTP, encrypted factor, one-time recovery digests and legacy password-only staff cookie rejection.",
+      "source": "mfa.py; accounts.py",
+      "evidence": "test_mfa.py",
+      "limit": "A trusted local operator can reset factors offline."
+    },
+    {
+      "id": "G14",
+      "layer": "Identity",
+      "name": "MFA limits and replay",
+      "enforcement": "Five-minute challenge; five invalid code attempts; per-IP 15 attempts/300 seconds; accepted TOTP step and recovery code cannot be reused.",
+      "source": "mfa.py",
+      "evidence": "test_mfa.py",
+      "limit": "Use synchronized system/authenticator clocks."
+    },
+    {
+      "id": "G15",
+      "layer": "Identity",
+      "name": "Reauthentication and revocation",
+      "enforcement": "Current password for password changes; revoke other sessions. Offline recovery also removes old factors and pending proofs.",
+      "source": "accounts.py; manage.py",
+      "evidence": "test_accounts.py; test_maintenance.py",
+      "limit": "Fresh MFA for every checkout/staff action is not implemented."
+    },
+    {
+      "id": "G16",
+      "layer": "Browser",
+      "name": "Session-bound CSRF",
+      "enforcement": "Compare a 43-character session token in constant time on unsafe methods; check Origin and reject cross-site or sibling-site Fetch Metadata.",
+      "source": "accounts.py; policy.py",
+      "evidence": "test_accounts.py; test_surface.py",
+      "limit": "XSS prevention remains necessary; SameSite is supplementary."
+    },
+    {
+      "id": "G17",
+      "layer": "Browser",
+      "name": "Safe dynamic content",
+      "enforcement": "textContent and DOM creation for user fields/messages; fixed attributes, validated photo URLs and no raw HTML insertion.",
+      "source": "assets/app.js",
+      "evidence": "test_surface.py; browser-smoke.cjs",
+      "limit": "Rich-text markup is not supported."
+    },
+    {
+      "id": "G18",
+      "layer": "Browser",
+      "name": "Restrictive headers",
+      "enforcement": "Default-deny CSP, self scripts/styles/connect, exact image origin, framing denial, nosniff, no-referrer, no-store, limited permissions and HSTS.",
+      "source": "http.py; nginx/*.template",
+      "evidence": "test_surface.py; test_nginx.py",
+      "limit": "Local certificate trust still needs operator confirmation."
+    },
+    {
+      "id": "G19",
+      "layer": "Browser",
+      "name": "Media credential isolation",
+      "enforcement": "Separate localhost hostname; anonymous image requests; Nginx strips Cookie/Authorization and hides Set-Cookie; sandboxed raster responses.",
+      "source": "media.py; nginx/media.conf.template; assets/app.js",
+      "evidence": "test_secure_stack.py; browser walkthrough",
+      "limit": "Private preview links remain short-lived bearer links."
+    },
+    {
+      "id": "G20",
+      "layer": "Input",
+      "name": "Strict JSON and field allowlists",
+      "enforcement": "Reject duplicate keys, malformed/non-finite JSON, unexpected properties, unsupported MIME and repeated/unknown query fields.",
+      "source": "http.py; endpoint validators",
+      "evidence": "test_slide_inputs.py; test_surface.py",
+      "limit": "OpenAPI is documentation; runtime output-schema validation is not installed."
+    },
+    {
+      "id": "G21",
+      "layer": "Input",
+      "name": "Bounded primitives",
+      "enforcement": "True integers exclude booleans/fractions; decimal money strings, length/character limits, strict UUID IDs and valid UTC dates.",
+      "source": "http.py; coupons.py; orders.py",
+      "evidence": "test_checkout.py; test_accounts.py",
+      "limit": "Server-owned owner/role/status/price fields cannot be mass-assigned."
+    },
+    {
+      "id": "G22",
+      "layer": "Input",
+      "name": "Parameterized SQL",
+      "enforcement": "Bind all client values; fixed order clauses and escaped LIKE wildcards; PostgreSQL values remain bound by the adapter.",
+      "source": "catalog.py; db.py; postgres.py",
+      "evidence": "test_slide_inputs.py; test_postgres_live.py",
+      "limit": "Database roles supplement rather than replace binding and authorization."
+    },
+    {
+      "id": "G23",
+      "layer": "Input",
+      "name": "No command or arbitrary URL sink",
+      "enforcement": "Search/descriptions are text. No user-controlled shell command, file path, callback URL, importer, redirect or proxy destination exists.",
+      "source": "catalog.py; payment.py; internal.py",
+      "evidence": "test_slide_inputs.py",
+      "limit": "Tests for unavailable protocols establish absence, not full protocol implementations."
+    },
+    {
+      "id": "G24",
+      "layer": "Commerce",
+      "name": "Server totals and integer money",
+      "enforcement": "Read current price/stock; one seller; positive bounded quantities; percentage basis points and half-up rounding; cap discount at subtotal.",
+      "source": "checkout.py; coupons.py",
+      "evidence": "test_checkout.py",
+      "limit": "Browser totals are estimates and never the authority."
+    },
+    {
+      "id": "G25",
+      "layer": "Commerce",
+      "name": "Coupon validity and usage",
+      "enforcement": "UTC inclusive start/end, global remaining usage and unique code/buyer redemption, consumed only on Approved order.",
+      "source": "coupons.py; checkout.py; market.sql",
+      "evidence": "test_checkout.py; test_showcase.py",
+      "limit": "No verified-person lifetime allocation is implemented."
+    },
+    {
+      "id": "G26",
+      "layer": "Commerce",
+      "name": "Write serialization",
+      "enforcement": "SQLite BEGIN IMMEDIATE or PostgreSQL advisory transaction lock before business checks, plus guarded updates and database constraints.",
+      "source": "db.py; postgres.py; market.sql",
+      "evidence": "test_checkout.py; test_postgres_live.py",
+      "limit": "Marketplace and gateway are still separate commit boundaries."
+    },
+    {
+      "id": "G27",
+      "layer": "Commerce",
+      "name": "Order idempotency",
+      "enforcement": "Buyer/key uniqueness, keyed fingerprint over original inputs and unique gateway charge; same request retries return the original order.",
+      "source": "checkout.py; market.sql",
+      "evidence": "test_checkout.py; test_gateway.py",
+      "limit": "Different body under the same key is a 409 conflict."
+    },
+    {
+      "id": "G28",
+      "layer": "Commerce",
+      "name": "Signed gateway request and response",
+      "enforcement": "HMAC-SHA256 binds exact JSON, purpose, POST path and timestamp; 120-second freshness; reply must match amount/currency/key/request digest and valid charge/decision.",
+      "source": "payment.py; gateway.py",
+      "evidence": "test_gateway.py; test_live.py",
+      "limit": "This is a test-card simulator; not a real payment gateway."
+    },
+    {
+      "id": "G29",
+      "layer": "Commerce",
+      "name": "Data minimization",
+      "enforcement": "Explicit response fields; Finance sees ledger only; seller sees only own orders, no coupon and no Failed-order address.",
+      "source": "coupons.py; orders.py",
+      "evidence": "test_checkout.py",
+      "limit": "The platform still holds encrypted customer contact data for its stated functions."
+    },
+    {
+      "id": "G30",
+      "layer": "Upload",
+      "name": "Authorize before bytes are decoded",
+      "enforcement": "Owner/session, RBAC/ABAC, CSRF, rate and request-size checks precede broker processing.",
+      "source": "photos.py; policy.py",
+      "evidence": "test_photos.py",
+      "limit": "A product save and its optional photo upload are separate operations."
+    },
+    {
+      "id": "G31",
+      "layer": "Upload",
+      "name": "Quarantine and malware verdict",
+      "enforcement": "Raw bytes remain unserved; fixed loopback ClamAV INSTREAM; exact clean reply; raw and rebuilt bytes scanned; stale/unavailable/malformed scanner fails closed.",
+      "source": "upload_security.py; decoder_service.py",
+      "evidence": "test_secure_stack.py; test_scanner_protocol.py",
+      "limit": "Signatures older than 72 hours are refused; freshness cached for up to 60 seconds."
+    },
+    {
+      "id": "G32",
+      "layer": "Upload",
+      "name": "Format and reconstruction",
+      "enforcement": "JPEG/PNG only, declared MIME agrees with restricted decoder, verify/reopen/load, single-frame, EXIF transpose, new RGB canvas and JPEG output with metadata/trailing bytes removed.",
+      "source": "decoder_worker.py",
+      "evidence": "test_photos.py",
+      "limit": "Original files and arbitrary downloads are not retained."
+    },
+    {
+      "id": "G33",
+      "layer": "Upload",
+      "name": "Resource limits",
+      "enforcement": "5 MiB, 12 million pixels, 6000 per side, 1600 output edge, two concurrent decoders, 256 MiB job memory, three seconds user CPU, one process and six-second wall deadline.",
+      "source": "decoder_worker.py; process_limits.py; upload_security.py",
+      "evidence": "test_photos.py; test_operational_security.py",
+      "limit": "Different OS identity and aggregate hard disk quota await native activation."
+    },
+    {
+      "id": "G34",
+      "layer": "Upload",
+      "name": "Atomic replace and quota",
+      "enforcement": "One photo/product; stored-photo total \u226420 MiB/seller; guarded transactional replacement preserves previous bytes on failure; 20 attempts/account/300 seconds.",
+      "source": "photos.py",
+      "evidence": "test_photos.py",
+      "limit": "This is not a general account/listing/database growth quota."
+    },
+    {
+      "id": "G35",
+      "layer": "Upload",
+      "name": "Stored rescans",
+      "enforcement": "Startup/every 12 hours in launcher; batches of 10; only delete if scanned bytes still match, then set listing Draft; retry service outages after five minutes.",
+      "source": "rescan.py",
+      "evidence": "test_rescan.py",
+      "limit": "The standalone secure-stack test fixture does not itself start the periodic launcher thread."
+    },
+    {
+      "id": "G36",
+      "layer": "Media",
+      "name": "Signed scope and revocation",
+      "enforcement": "Timed token includes product and optional session digest; 60-second lifetime; publication/active-seller checks or live owner session for preview. Reject noncanonical signature encodings before timed verification.",
+      "source": "media.py",
+      "evidence": "test_media.py; test_secure_stack.py; test_media_rejects_signature_encoding_aliases_and_changed_signature",
+      "limit": "Token cannot be used as a filesystem path."
+    },
+    {
+      "id": "G37",
+      "layer": "Transport",
+      "name": "Nginx-only application entry",
+      "enforcement": "Loopback listener plus random per-launch proxy credential; accept client address only after secret/peer checks; strip Forwarded/X-Forwarded headers.",
+      "source": "proxy.py; nginx/*.template",
+      "evidence": "test_proxy.py; test_nginx.py",
+      "limit": "The gateway/broker/collector have independent service authentication."
+    },
+    {
+      "id": "G38",
+      "layer": "Transport",
+      "name": "TLS and upstream trust",
+      "enforcement": "HTTPS throughout, TLS 1.2 minimum, Nginx TLS 1.2/1.3 with AEAD ciphers, verified upstream name/CA, distinct service pins and no insecure redirect following.",
+      "source": "local.py; payment.py; nginx/*.template",
+      "evidence": "test_nginx.py; test_live.py",
+      "limit": "mTLS and public-domain ACME are not activated."
+    },
+    {
+      "id": "G39",
+      "layer": "Transport",
+      "name": "Request and connection bounds",
+      "enforcement": "Ordinary JSON 16 KiB, upload 5 MiB, edge header/body/read gaps and connection limits, bounded Cheroot threads/queue and upstream reads/retries.",
+      "source": "http.py; server.py; nginx/*.template",
+      "evidence": "test_nginx.py",
+      "limit": "Normal temp folders are not OS volume quotas."
+    },
+    {
+      "id": "G40",
+      "layer": "Transport",
+      "name": "No filesystem exposure",
+      "enforcement": "Fixed assets only; no alias/root/interpreter upload handler; deny runtime/nginx/files/uploads and main-origin media route.",
+      "source": "web.py; nginx/*.template",
+      "evidence": "test_surface.py; test_nginx.py",
+      "limit": "Backend source and runtime files are never published as static assets."
+    },
+    {
+      "id": "G41",
+      "layer": "Internal services",
+      "name": "Authenticated bounded broker calls",
+      "enforcement": "Fixed loopback TLS pins; purpose/timestamp/nonce/body-digest MAC; 30-second freshness and bounded nonce replay cache; limit request and response sizes.",
+      "source": "internal.py; decoder_service.py",
+      "evidence": "test_operational_security.py; test_secure_stack.py",
+      "limit": "A process owning the shared local operator identity remains trusted."
+    },
+    {
+      "id": "G42",
+      "layer": "Availability",
+      "name": "Durable rate counters",
+      "enforcement": "Count attempts before business transactions so denied requests cannot roll them back; per-IP/account login, quote, checkout, CSRF and photo limits.",
+      "source": "http.py; accounts.py; checkout.py; photos.py",
+      "evidence": "test_accounts.py; test_slide_flows.py",
+      "limit": "No CAPTCHA, real-identity purchase cap or global anti-bot service is installed."
+    },
+    {
+      "id": "G43",
+      "layer": "Availability",
+      "name": "Error handling and launcher lock",
+      "enforcement": "Generic JSON errors, no stack trace/request text in responses or diagnostics; reject duplicate runtime launch; shut complete local stack on child failure.",
+      "source": "http.py; nginx.py; run.py",
+      "evidence": "test_proxy.py; test_nginx.py; launcher evidence",
+      "limit": "Native service restart supervision is prepared but unactivated."
+    },
+    {
+      "id": "G44",
+      "layer": "Audit",
+      "name": "Restricted structured events",
+      "enforcement": "Allowlist event fields and scalar types; no passwords, cookies, CSRF, addresses, raw uploads or raw URL queries in audit records.",
+      "source": "http.py; audit_store.py; nginx/*.template",
+      "evidence": "test_accounts.py; test_operational_security.py",
+      "limit": "Safe IDs and payment metadata remain linkable operational data."
+    },
+    {
+      "id": "G45",
+      "layer": "Audit",
+      "name": "Tamper-evident collector",
+      "enforcement": "Collector-assigned sequence/time, Ed25519 signatures, hash chaining, fsync before receipt and signed-head consistency on restart.",
+      "source": "audit_store.py",
+      "evidence": "test_operational_security.py",
+      "limit": "External checkpoints are needed against rollback of the entire locally controlled history."
+    },
+    {
+      "id": "G46",
+      "layer": "Audit",
+      "name": "Durable success-event outbox",
+      "enforcement": "Business changes and success events commit together; keep stable delivery IDs until receipt; bounded backlog of 1000; replay may duplicate an event with same ID.",
+      "source": "audit_outbox.py; policy.py; gateway.py",
+      "evidence": "test_audit_delivery.py",
+      "limit": "An unavailable collector before authorization blocks writes; post-commit response can be ambiguous."
+    },
+    {
+      "id": "G47",
+      "layer": "Audit",
+      "name": "Rotation and alerts",
+      "enforcement": "8 MiB segments; 128 MiB active history; low-disk threshold; signed latest local alert for abuse/errors/scan failure; operator owner and manual verified archival.",
+      "source": "audit_store.py",
+      "evidence": "test_operational_security.py",
+      "limit": "No email/push alerts or automatic silent history deletion."
+    },
+    {
+      "id": "G48",
+      "layer": "Cryptography",
+      "name": "PII encryption",
+      "enforcement": "AES-256-GCM, random 12-byte nonce, record/field associated data and versioned header; separate HMAC lookup key for email indexing.",
+      "source": "crypto.py",
+      "evidence": "test_accounts.py; test_operational_security.py",
+      "limit": "Field encryption is not full-disk encryption."
+    },
+    {
+      "id": "G49",
+      "layer": "Cryptography",
+      "name": "Windows secret protection",
+      "enforcement": "DPAPI machine-scope wrapping plus explicit owner/System/Admin private-file ACLs; retain protected versions and recovery index; no HTTP purge endpoint.",
+      "source": "secret_store.py; local.py; maintenance.py",
+      "evidence": "test_operational_security.py; test_maintenance.py",
+      "limit": "Machine-scope DPAPI requires file ACLs; separate service identity/access audit activation is deferred."
+    },
+    {
+      "id": "G50",
+      "layer": "Cryptography",
+      "name": "Offline key and certificate rotation",
+      "enforcement": "Persist retained keyrings first; transactionally re-encrypt PII/reindex email and checkout fingerprints; revoke sessions; rotate TLS/HMAC keys with protected retired copies.",
+      "source": "manage.py; maintenance.py",
+      "evidence": "test_maintenance.py",
+      "limit": "Stop the whole stack and coordinate service copies, pins and browser trust."
+    },
+    {
+      "id": "G51",
+      "layer": "Recovery",
+      "name": "Authenticated encrypted backups",
+      "enforcement": "Separate 20\u2013256 character passphrase, Argon2id-derived 256-bit key, AES-GCM, bounded uncompressed archive and integrity verification before success.",
+      "source": "backups.py",
+      "evidence": "test_operational_security.py",
+      "limit": "Keep passphrase/backup in separate protected external locations; BitLocker deferred."
+    },
+    {
+      "id": "G52",
+      "layer": "Recovery",
+      "name": "Safe restore",
+      "enforcement": "Strict names/paths, no existing data overwrite, verify DB integrity, rewrap DPAPI locally and invalidate restored sessions/recovery codes. PostgreSQL uses new DB and startup marker.",
+      "source": "backups.py; pg_backup.py",
+      "evidence": "test_operational_security.py; test_postgres_live.py",
+      "limit": "Restoring PostgreSQL also needs restricted grants and fresh validated DSNs."
+    },
+    {
+      "id": "G53",
+      "layer": "Database",
+      "name": "Optional least privilege",
+      "enforcement": "Distinct non-login schema owners, no DDL/admin/server-file privileges for runtime roles, separate catalog SELECT on security-barrier view and bound SQL adapter.",
+      "source": "postgres.py; postgres-setup.py",
+      "evidence": "test_postgres_live.py",
+      "limit": "The normal store is still SQLite; server-role enforcement requires explicit migration."
+    },
+    {
+      "id": "G54",
+      "layer": "Supply chain",
+      "name": "Pinned trusted artifacts",
+      "enforcement": "Windows Python wheel SHA256 hash locks including transitives; pinned official Nginx/ClamAV archives; Talos release signature and PostgreSQL publisher signature verified.",
+      "source": "requirements*.lock; setup-*.ps1",
+      "evidence": "evidence advisory/SBOM records",
+      "limit": "Regenerate/check pins deliberately when updating; provenance is not a vulnerability guarantee."
+    },
+    {
+      "id": "G55",
+      "layer": "Supply chain",
+      "name": "Inventory and scans",
+      "enforcement": "CycloneDX SBOM, current application/test/tool advisory reports, syntax/source credential-pattern gate and repeatable security-check script.",
+      "source": "security-check.ps1; security-scan.py",
+      "evidence": "evidence/*audit.json; evidence/source-scan.json",
+      "limit": "The source scan is a limited pattern gate, not an exhaustive SAST/secret detector."
+    }
+  ],
+  "commands": [
+    [
+      "run.py",
+      "--runtime, --port, --http-port, --media-port, --gateway-port, --nginx, --prepare-certificates",
+      "Local launcher, isolated data, fixed public ports and certificate preparation."
+    ],
+    [
+      "seed.py",
+      "Initialize default runtime",
+      "Create or preserve demonstration accounts, products/coupons and one-time photo seed; issue protected staff enrollment tickets."
+    ],
+    [
+      "staff.py",
+      "admin | finance; --runtime; --port",
+      "Verified HTTPS staff menus, MFA, Admin bootstrap, accounts/seller status, ledger/coupons and password change."
+    ],
+    [
+      "manage.py",
+      "protect-secrets",
+      "Wrap verified legacy raw application keys with DPAPI."
+    ],
+    [
+      "manage.py",
+      "rotate-pii",
+      "Persist keyring then transactionally re-encrypt sensitive fields and invalidate sessions."
+    ],
+    [
+      "manage.py",
+      "rotate-lookup",
+      "Migrate email lookup indexes and stored checkout fingerprints without losing identical-order retry semantics."
+    ],
+    [
+      "manage.py",
+      "rotate-service-keys",
+      "Rotate gateway/audit/upload MAC keys and keep protected retired copies."
+    ],
+    [
+      "manage.py",
+      "rotate-tls",
+      "Generate new TLS keys/certificates; update service pins and browser CA trust after review."
+    ],
+    [
+      "manage.py",
+      "issue-mfa-ticket EMAIL",
+      "Issue one private enrollment ticket to an existing staff account."
+    ],
+    [
+      "manage.py",
+      "reset-account EMAIL",
+      "Offline trusted-operator recovery of password and staff factors."
+    ],
+    [
+      "manage.py",
+      "backup FILE | verify-backup FILE | restore FILE NEW_DIRECTORY",
+      "Create and authenticate portable encrypted backups, and restore only into fresh storage."
+    ],
+    [
+      "manage.py",
+      "rescan-photos",
+      "One-off stored image scan against local scanner on port 3310; ordinary launcher has its own periodic broker rescan."
+    ],
+    [
+      "manage.py",
+      "verify-logs",
+      "Check the audit signature chain and signed head."
+    ],
+    [
+      "setup-nginx.ps1",
+      "Local download/setup",
+      "Install the checksum-verified Nginx executable without a Windows service."
+    ],
+    [
+      "setup-clamav.ps1",
+      "Initial setup | -UpdateOnly",
+      "Install verified engine and update signed definitions; no service activation."
+    ],
+    [
+      "setup-postgres.ps1",
+      "Binaries only",
+      "Download/check the optional PostgreSQL binaries; no live database is silently created."
+    ],
+    [
+      "postgres-setup.py",
+      "--runtime; --port",
+      "Explicit data migration/role setup using a prompted operator credential."
+    ],
+    [
+      "prepare-services.py",
+      "DESTINATION --runtime --owner [--clone-python]",
+      "Build a fresh split native-service layout and standalone Python runtime for later review."
+    ],
+    [
+      "setup-services.ps1",
+      "Preview | -Install; -Destination; -Runtime; -IncidentOwner",
+      "Preview is non-mutating. Administrator install path remains unactivated and requires host validation."
+    ],
+    [
+      "service-host.py / service-app.py",
+      "SCM-managed role entry points",
+      "Prepared virtual-account supervision for collector, decoder, gateway, app, Nginx, clamd and FreshClam."
+    ],
+    [
+      "verify-host.ps1",
+      "Read-only deployment inventory",
+      "Report native identity, restriction and volume configuration; does not substitute for effective-permission/egress tests."
+    ],
+    [
+      "verify-scanner.py",
+      "--port",
+      "Exercise clean image and EICAR rejection against a running local ClamAV daemon."
+    ],
+    [
+      "security-scan.py",
+      "Source/package gate",
+      "Check syntax, common credential patterns and unwanted runtime artifacts in source."
+    ],
+    [
+      "security-check.ps1",
+      "[-IncludeLiveTests]",
+      "Dependency consistency/advisories/SBOM/source gate and core or full test run."
+    ],
+    [
+      "tests/browser-smoke.cjs",
+      "HTTPS_BASE_URL",
+      "Optional Playwright UI walkthrough; local TLS acceptance is limited to isolated browser test contexts."
+    ]
+  ],
+  "live_observations": {
+    "admin_account_count": 6,
+    "admin_operations": [
+      "list",
+      "verify seller",
+      "suspend",
+      "reactivate",
+      "bootstrap credentials"
+    ],
+    "finance_operations": [
+      "MFA recovery login",
+      "list Approved and Declined payments",
+      "create percentage coupon"
+    ],
+    "payments": {
+      "has_more": false,
+      "items": [
+        {
+          "amount_cents": 52,
+          "charge_id": "a380dcbed314433aaf039884758b4b09",
+          "created_at": "2026-11-20T19:22:26.317490+00:00",
+          "currency": "USD",
+          "decision": "Approved",
+          "order_id": "867316659e2e408db585b413eab71551"
+        },
+        {
+          "amount_cents": 52,
+          "charge_id": "f09098f814364009afe27cc63045dd0c",
+          "created_at": "2026-11-20T19:22:26.054548+00:00",
+          "currency": "USD",
+          "decision": "Declined",
+          "order_id": "7222838a961c449e97acf7db041d5702"
+        }
+      ],
+      "page": 1
+    },
+    "role_separation": {
+      "finance_admin": 403,
+      "admin_finance": 403
+    },
+    "date": "2026-11-20"
+  },
+  "staff_transcript": "ADMIN \u2014 authenticated HTTPS staff client after MFA and credential rotation\n04e2962f469343d4ad837f84000c2b1f | admin | active\n09d34efa59a44d66953ed651d18436c0 | buyer | active | Cedar Workshop (verified)\n172cfebb14b948f6bf9ed00ab34e63a6 | buyer | active\n570a15eca72f45b3a81c037efd0a7fa2 | finance | active\nc4c7ff2ea3f34909ad69b6b3a3211a98 | buyer | active | Harbor Goods (unverified)\ne9f3f328d06441839675201a48c541cb | buyer | active\nSeller verified.\nAccount suspended.\nAccount reactivated.\n\nFINANCE \u2014 separate authenticated role\nApproved | USD 0.52 | order 867316659e2e408db585b413eab71551 | charge a380dcbed314433aaf039884758b4b09\nDeclined | USD 0.52 | order 7222838a961c449e97acf7db041d5702 | charge f09098f814364009afe27cc63045dd0c\nCoupon REPORT12 created.\n",
+  "routes": [
+    {
+      "path": "/",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "action": "browse",
+      "roles": [
+        "guest",
+        "buyer",
+        "seller",
+        "finance",
+        "admin"
+      ],
+      "policies": [],
+      "summary": "Open marketplace"
+    },
+    {
+      "path": "/api/v1/admin/accounts",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "action": "admin_accounts",
+      "roles": [
+        "admin"
+      ],
+      "policies": [],
+      "summary": "List account IDs and statuses"
+    },
+    {
+      "path": "/api/v1/admin/accounts/{account_id}/status",
+      "methods": [
+        "PATCH"
+      ],
+      "action": "account_status",
+      "roles": [
+        "admin"
+      ],
+      "policies": [],
+      "summary": "Suspend or reactivate account"
+    },
+    {
+      "path": "/api/v1/admin/accounts/{account_id}/verify",
+      "methods": [
+        "POST"
+      ],
+      "action": "verify_seller",
+      "roles": [
+        "admin"
+      ],
+      "policies": [],
+      "summary": "Verify an active unverified seller"
+    },
+    {
+      "path": "/api/v1/admin/bootstrap",
+      "methods": [
+        "POST"
+      ],
+      "action": "bootstrap",
+      "roles": [
+        "admin"
+      ],
+      "policies": [],
+      "summary": "Change default admin credentials"
+    },
+    {
+      "path": "/api/v1/auth/csrf",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "action": "csrf",
+      "roles": [
+        "guest",
+        "buyer",
+        "seller",
+        "finance",
+        "admin"
+      ],
+      "policies": [],
+      "summary": "Get session CSRF token"
+    },
+    {
+      "path": "/api/v1/auth/login",
+      "methods": [
+        "POST"
+      ],
+      "action": "login",
+      "roles": [
+        "guest",
+        "buyer",
+        "seller",
+        "finance",
+        "admin"
+      ],
+      "policies": [],
+      "summary": "Log in"
+    },
+    {
+      "path": "/api/v1/auth/logout",
+      "methods": [
+        "POST"
+      ],
+      "action": "logout",
+      "roles": [
+        "buyer",
+        "seller",
+        "finance",
+        "admin"
+      ],
+      "policies": [],
+      "summary": "Revoke current session"
+    },
+    {
+      "path": "/api/v1/auth/me",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "action": "me",
+      "roles": [
+        "buyer",
+        "seller",
+        "finance",
+        "admin"
+      ],
+      "policies": [],
+      "summary": "Read own account"
+    },
+    {
+      "path": "/api/v1/auth/mfa/enroll",
+      "methods": [
+        "POST"
+      ],
+      "action": "mfa_verify",
+      "roles": [
+        "guest"
+      ],
+      "policies": [],
+      "summary": "Redeem a private local operator enrollment ticket"
+    },
+    {
+      "path": "/api/v1/auth/mfa/verify",
+      "methods": [
+        "POST"
+      ],
+      "action": "mfa_verify",
+      "roles": [
+        "guest"
+      ],
+      "policies": [],
+      "summary": "Verify staff authenticator or one-use recovery code"
+    },
+    {
+      "path": "/api/v1/auth/password",
+      "methods": [
+        "POST"
+      ],
+      "action": "password",
+      "roles": [
+        "buyer",
+        "seller",
+        "finance",
+        "admin"
+      ],
+      "policies": [],
+      "summary": "Change own password"
+    },
+    {
+      "path": "/api/v1/auth/register",
+      "methods": [
+        "POST"
+      ],
+      "action": "register",
+      "roles": [
+        "guest",
+        "buyer",
+        "seller"
+      ],
+      "policies": [],
+      "summary": "Register buyer"
+    },
+    {
+      "path": "/api/v1/checkout",
+      "methods": [
+        "POST"
+      ],
+      "action": "checkout",
+      "roles": [
+        "buyer"
+      ],
+      "policies": [
+        "P3"
+      ],
+      "summary": "Charge and create an order"
+    },
+    {
+      "path": "/api/v1/checkout/quote",
+      "methods": [
+        "POST"
+      ],
+      "action": "quote",
+      "roles": [
+        "buyer"
+      ],
+      "policies": [
+        "P3"
+      ],
+      "summary": "Quote current cart"
+    },
+    {
+      "path": "/api/v1/finance/coupons",
+      "methods": [
+        "POST"
+      ],
+      "action": "create_coupon",
+      "roles": [
+        "finance"
+      ],
+      "policies": [],
+      "summary": "Create platform coupon"
+    },
+    {
+      "path": "/api/v1/finance/payments",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "action": "payments",
+      "roles": [
+        "finance"
+      ],
+      "policies": [],
+      "summary": "List payment outcomes"
+    },
+    {
+      "path": "/api/v1/orders",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "action": "buyer_orders",
+      "roles": [
+        "buyer"
+      ],
+      "policies": [
+        "P1",
+        "P4"
+      ],
+      "summary": "List own orders"
+    },
+    {
+      "path": "/api/v1/orders/{order_id}",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "action": "buyer_order",
+      "roles": [
+        "buyer"
+      ],
+      "policies": [
+        "P1",
+        "P4"
+      ],
+      "summary": "Read own order details"
+    },
+    {
+      "path": "/api/v1/orders/{order_id}/deliver",
+      "methods": [
+        "POST"
+      ],
+      "action": "deliver",
+      "roles": [
+        "buyer"
+      ],
+      "policies": [
+        "P1",
+        "P4"
+      ],
+      "summary": "Confirm a Shipped order was delivered"
+    },
+    {
+      "path": "/api/v1/products",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "action": "browse",
+      "roles": [
+        "guest",
+        "buyer",
+        "seller",
+        "finance",
+        "admin"
+      ],
+      "policies": [],
+      "summary": "Browse or search published products"
+    },
+    {
+      "path": "/api/v1/products/{product_id}",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "action": "browse",
+      "roles": [
+        "guest",
+        "buyer",
+        "seller",
+        "finance",
+        "admin"
+      ],
+      "policies": [],
+      "summary": "Read published product"
+    },
+    {
+      "path": "/api/v1/products/{product_id}/photo",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "action": "browse",
+      "roles": [
+        "guest",
+        "buyer",
+        "seller",
+        "finance",
+        "admin"
+      ],
+      "policies": [],
+      "summary": "Read normalized product photo"
+    },
+    {
+      "path": "/api/v1/seller/application",
+      "methods": [
+        "POST"
+      ],
+      "action": "seller_apply",
+      "roles": [
+        "buyer"
+      ],
+      "policies": [],
+      "summary": "Apply to sell"
+    },
+    {
+      "path": "/api/v1/seller/orders",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "action": "seller_orders",
+      "roles": [
+        "seller"
+      ],
+      "policies": [
+        "P1",
+        "P4"
+      ],
+      "summary": "List own orders"
+    },
+    {
+      "path": "/api/v1/seller/orders/{order_id}",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "action": "seller_order",
+      "roles": [
+        "seller"
+      ],
+      "policies": [
+        "P1",
+        "P4"
+      ],
+      "summary": "Read own order details"
+    },
+    {
+      "path": "/api/v1/seller/orders/{order_id}/ship",
+      "methods": [
+        "POST"
+      ],
+      "action": "ship",
+      "roles": [
+        "seller"
+      ],
+      "policies": [
+        "P1",
+        "P4"
+      ],
+      "summary": "Ship a Paid order with tracking"
+    },
+    {
+      "path": "/api/v1/seller/products",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "action": "seller_products",
+      "roles": [
+        "seller"
+      ],
+      "policies": [
+        "P1"
+      ],
+      "summary": "List own products"
+    },
+    {
+      "path": "/api/v1/seller/products",
+      "methods": [
+        "POST"
+      ],
+      "action": "create_product",
+      "roles": [
+        "seller"
+      ],
+      "policies": [
+        "P1"
+      ],
+      "summary": "Create a draft product"
+    },
+    {
+      "path": "/api/v1/seller/products/{product_id}",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "action": "read_product",
+      "roles": [
+        "seller"
+      ],
+      "policies": [
+        "P1"
+      ],
+      "summary": "Read own product"
+    },
+    {
+      "path": "/api/v1/seller/products/{product_id}",
+      "methods": [
+        "PATCH"
+      ],
+      "action": "edit_product",
+      "roles": [
+        "seller"
+      ],
+      "policies": [
+        "P1"
+      ],
+      "summary": "Edit own product fields"
+    },
+    {
+      "path": "/api/v1/seller/products/{product_id}/photo",
+      "methods": [
+        "PUT"
+      ],
+      "action": "edit_product",
+      "roles": [
+        "seller"
+      ],
+      "policies": [
+        "P1"
+      ],
+      "summary": "Replace own product photo"
+    },
+    {
+      "path": "/api/v1/seller/products/{product_id}/photo",
+      "methods": [
+        "DELETE"
+      ],
+      "action": "edit_product",
+      "roles": [
+        "seller"
+      ],
+      "policies": [
+        "P1"
+      ],
+      "summary": "Remove own product photo"
+    },
+    {
+      "path": "/api/v1/seller/products/{product_id}/photo",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "action": "read_product",
+      "roles": [
+        "seller"
+      ],
+      "policies": [
+        "P1"
+      ],
+      "summary": "Read normalized product photo"
+    },
+    {
+      "path": "/api/v1/seller/products/{product_id}/publish",
+      "methods": [
+        "POST"
+      ],
+      "action": "publish_product",
+      "roles": [
+        "seller"
+      ],
+      "policies": [
+        "P1",
+        "P2"
+      ],
+      "summary": "Publish own product"
+    },
+    {
+      "path": "/api/v1/seller/products/{product_id}/unpublish",
+      "methods": [
+        "POST"
+      ],
+      "action": "unpublish_product",
+      "roles": [
+        "seller"
+      ],
+      "policies": [
+        "P1"
+      ],
+      "summary": "Unpublish own product"
+    },
+    {
+      "path": "/assets/app.js",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "action": "assets",
+      "roles": [
+        "guest",
+        "buyer",
+        "seller",
+        "finance",
+        "admin"
+      ],
+      "policies": [],
+      "summary": "Load client script"
+    },
+    {
+      "path": "/assets/styles.css",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "action": "assets",
+      "roles": [
+        "guest",
+        "buyer",
+        "seller",
+        "finance",
+        "admin"
+      ],
+      "policies": [],
+      "summary": "Load stylesheet"
+    },
+    {
+      "path": "/charge",
+      "methods": [
+        "POST"
+      ],
+      "action": "gateway_hmac",
+      "roles": [
+        "authenticated gateway service"
+      ],
+      "policies": [],
+      "summary": "Simulate a signed charge"
+    },
+    {
+      "path": "/media/{token}",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "action": "browse",
+      "roles": [
+        "guest",
+        "buyer",
+        "seller",
+        "finance",
+        "admin"
+      ],
+      "policies": [],
+      "summary": "Read an expiring signed media URL"
+    },
+    {
+      "path": "/openapi.json",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "action": "docs",
+      "roles": [
+        "finance",
+        "admin"
+      ],
+      "policies": [],
+      "summary": "Read this OpenAPI document"
+    }
+  ],
+  "operation_count": 60,
+  "path_count": 37,
+  "screenshots": {
+    "shots": [
+      {
+        "id": "01-storefront",
+        "caption": "The live storefront shows product photos, stock, descriptions, prices, filters and cart navigation.",
+        "file": "01-storefront.png",
+        "masked": false,
+        "sha256": "53b25cdb77cae90ed495589d31468d087dc56345b4e10aa5cee4b1e9bd1a8368"
+      },
+      {
+        "id": "02-filters",
+        "caption": "Search combined with seller, availability and price sorting.",
+        "file": "02-filters.png",
+        "masked": false,
+        "sha256": "7cadffb7978e666fdc828c95a4370ef6785471a2f6277bafa5dace947ebc4692"
+      },
+      {
+        "id": "03-product-details",
+        "caption": "Product details show the complete description, price, stock and photo.",
+        "file": "03-product-details.png",
+        "masked": false,
+        "sha256": "ac47db29332de30f610f8b3491057609b064294bf5f6e4e50c1f7db211471717"
+      },
+      {
+        "id": "04-sign-in",
+        "caption": "Sign in uses labelled fields and examples. Passwords are never included in screenshots.",
+        "file": "04-sign-in.png",
+        "masked": false,
+        "sha256": "fe2aa08d66d538c6efe403fc329d1157b3bafaf6727ea907aa17a4bae4257f1b"
+      },
+      {
+        "id": "05-registration",
+        "caption": "Buyer registration collects name, email, phone and a 14-character minimum passphrase.",
+        "file": "05-registration.png",
+        "masked": false,
+        "sha256": "f0681eb91630633667f87d92dd7853669e8430a24eb895f6f405959794432f2c"
+      },
+      {
+        "id": "06-account",
+        "caption": "Account identity and separate seller application and password actions.",
+        "file": "06-account.png",
+        "masked": false,
+        "sha256": "3ee7e6374888330bc437f0b3acd6028397898d8761cd4bde1bc075adf4c13ba0"
+      },
+      {
+        "id": "07-seller-application",
+        "caption": "A buyer can apply to become an unverified seller; store naming is separate from password changes.",
+        "file": "07-seller-application.png",
+        "masked": false,
+        "sha256": "fe2501e001f547ed7decd5d7e348db836ad0f26e05718117f88990ddf0e15c25"
+      },
+      {
+        "id": "08-password",
+        "caption": "Changing the password requires the current passphrase and signs out other sessions.",
+        "file": "08-password.png",
+        "masked": false,
+        "sha256": "3a8296767312d7bc3955b8aa890af7581d1e158c246db277f2bfcae8894d6e4b"
+      },
+      {
+        "id": "09-seller-desk",
+        "caption": "Seller desk separates product management from incoming orders.",
+        "file": "09-seller-desk.png",
+        "masked": false,
+        "sha256": "0d7624383b0baab26f7c20c1be103d9c396e17febc8a50eb85de685e077df0bc"
+      },
+      {
+        "id": "10-new-product",
+        "caption": "The new-product form prompts for a photo before product details. Images remain optional.",
+        "file": "10-new-product.png",
+        "masked": false,
+        "sha256": "969a043b6f4cdbf04af3ae7628102cd0f233087f99e16129b771311b31f17bfc"
+      },
+      {
+        "id": "11-edit-photo",
+        "caption": "Editing shows the saved photo and a separate removal action. Replacement uses the same guarded upload pipeline.",
+        "file": "11-edit-photo.png",
+        "masked": false,
+        "sha256": "0bd9d945c35126ffeb5e73c470de9e6f6dd1004fd7bb65e519cbc35dfb1f0988"
+      },
+      {
+        "id": "12-published-product",
+        "caption": "A verified seller can publish or unpublish an owned listing.",
+        "file": "12-published-product.png",
+        "masked": false,
+        "sha256": "90a9d46d10f1583bfdf68b482408712ebd10590601757ce9032d44d13c46b465"
+      },
+      {
+        "id": "13-cart",
+        "caption": "The cart drawer holds quantities, removal, shipping address, coupon quotation and test payment choice.",
+        "file": "13-cart.png",
+        "masked": false,
+        "sha256": "32b314c98b752aec73cbed9d5f99e446ac3ff7c0cc0f403d8ab39293327f007a"
+      },
+      {
+        "id": "14-declined",
+        "caption": "A declined test payment preserves stock and coupon availability and records a Failed order.",
+        "file": "14-declined.png",
+        "masked": false,
+        "sha256": "50014b5bc98183eb922436a8d45af33c9a24d174a0bf129e2160915bedac46cf"
+      },
+      {
+        "id": "15-orders",
+        "caption": "Buyer history shows the separate Failed and Paid attempts and their server-calculated totals.",
+        "file": "15-orders.png",
+        "masked": false,
+        "sha256": "d4fd451462e8a46320680e89f6e1ea4a116d18b1bc6d7ca40b045e845f9db8af"
+      },
+      {
+        "id": "16-shipping",
+        "caption": "Only the owning seller of a Paid order sees the tracking and shipment action.",
+        "file": "16-shipping.png",
+        "masked": false,
+        "sha256": "be679aebc35ebcac12048297c4a40e55cb93b86feb296051a79fdbed60da91eb"
+      },
+      {
+        "id": "17-delivery",
+        "caption": "Only the owning buyer can confirm delivery after shipment. Tracking and purchased lines are visible.",
+        "file": "17-delivery.png",
+        "masked": false,
+        "sha256": "f2ed22e88c9a1289cbb63f58870b38febb9ff71117739bf0338cd17d652b69d9"
+      },
+      {
+        "id": "18-delivered",
+        "caption": "The completed order is Delivered. Failed orders remain separately visible.",
+        "file": "18-delivered.png",
+        "masked": false,
+        "sha256": "b930e1ae6001d533cb6ec8540166e4105fcd2e58c042f611ebd10654789dccdf"
+      },
+      {
+        "id": "19-unverified",
+        "caption": "An unverified seller can manage drafts and sees the verification notice. Publication actions are absent.",
+        "file": "19-unverified.png",
+        "masked": false,
+        "sha256": "78bd12c97b2718bd87d7e3bfc0d1fd5c8144dd992a3604ef384c30ab4453c118"
+      },
+      {
+        "id": "20-enrollment-ticket",
+        "caption": "Staff enrollment requires a private one-use ticket from the local operator.",
+        "file": "20-enrollment-ticket.png",
+        "masked": false,
+        "sha256": "2613707776102c5caadc9d18054f8c8ceac03db19b1f35e2df29d6b649b1cc6d"
+      },
+      {
+        "id": "21-authenticator",
+        "caption": "The staff user enters a current authenticator code. The setup secret is deliberately masked in this report.",
+        "file": "21-authenticator.png",
+        "masked": true,
+        "sha256": "366c7666fd92383b2000b5e3fee144ce0834a53f1a1d3069ac23be12a0969f38"
+      },
+      {
+        "id": "22-recovery",
+        "caption": "Ten single-use recovery codes are displayed once. The actual codes are deliberately masked.",
+        "file": "22-recovery.png",
+        "masked": true,
+        "sha256": "43cfcaf31016654ea7a011398218d2255554cbd60a352178593fe0ffad152168"
+      },
+      {
+        "id": "23-mobile",
+        "caption": "The same storefront adapts to a narrow mobile viewport.",
+        "file": "23-mobile.png",
+        "masked": false,
+        "sha256": "9de3d6d22d72b07acbb0d5fe85853b8a307fcbf968ef3112fa899f3e8dd1a4f7"
+      },
+      {
+        "id": "24-empty-cart",
+        "caption": "The empty cart gives a clear one-seller-per-order hint.",
+        "file": "24-empty-cart.png",
+        "masked": false,
+        "sha256": "e5d34ad6884f164f3ce6c26869c21edf54159585d3005a505f0245e5b7cc202b"
+      },
+      {
+        "id": "25-no-results",
+        "caption": "An empty search result is handled without exposing internal errors.",
+        "file": "25-no-results.png",
+        "masked": false,
+        "sha256": "9d5b3c0e04922cfa634527adb296ee53f62b3a42a06c85f8a2535355c571f250"
+      }
+    ],
+    "checks": [
+      "Live browser screenshots captured without cursor or text caret.",
+      "All screenshots use disposable demo data.",
+      "Authenticator secret and recovery values masked.",
+      "Actual upload, quotation, payment, shipment, delivery and staff MFA completed."
+    ]
+  },
+  "test_counts": {
+    "test_accounts": 17,
+    "test_audit_delivery": 2,
+    "test_catalog": 14,
+    "test_checkout": 17,
+    "test_gateway": 12,
+    "test_hardening": 2,
+    "test_live": 2,
+    "test_maintenance": 3,
+    "test_media": 1,
+    "test_mfa": 7,
+    "test_nginx": 55,
+    "test_operational_security": 17,
+    "test_photos": 32,
+    "test_postgres_live": 4,
+    "test_proxy": 6,
+    "test_rescan": 2,
+    "test_scanner_protocol": 2,
+    "test_secure_stack": 2,
+    "test_showcase": 3,
+    "test_slide_access": 41,
+    "test_slide_flows": 8,
+    "test_slide_inputs": 78,
+    "test_staff": 2,
+    "test_surface": 7
+  },
+  "decisions": [
+    {
+      "id": "D01",
+      "practice": "Separate unprivileged image decoder with hard CPU/memory/time bounds. File Security pp. 63\u201365, 77 and API Security pp. 23, 27",
+      "status": "Implemented with external decoder/job limits; OS identity deferred.",
+      "original_description": "Move hostile image decoding out of the marketplace process, with a bounded worker and a timeout. The separate Windows service identity remains deferred; the decoder process and resource bounds now run."
+    },
+    {
+      "id": "D02",
+      "practice": "ClamAV daemon, scan in quarantine, fail closed if unavailable, update signatures and rescan stored data. File Security pp. 48, 59, 66, 76",
+      "status": "Implemented with ClamAV and stored-image rescans.",
+      "original_description": "Add an AV service and operational updates. Signature scanning supplements rebuilding and does not replace it."
+    },
+    {
+      "id": "D03",
+      "practice": "Dedicated bounded temp/quarantine storage. File Security pp. 55, 58",
+      "status": "Prepared; bounded Windows volumes not activated.",
+      "original_description": "Provision a separate volume or OS-enforced quota so buffered bodies and logs cannot fill the database disk. Private directories alone do not provide this resource isolation."
+    },
+    {
+      "id": "D04",
+      "practice": "Dedicated service accounts, minimum filesystem rights and non-executable storage. File Security pp. 48, 52, 67, 77 and SQL pp. 46\u201347",
+      "status": "Prepared; service identities/ACL deployment not activated.",
+      "original_description": "Separate Nginx, marketplace, gateway and decoder identities and restrict each key/database. Current processes run as the local operator. Windows POSIX mode arguments alone do not prove restrictive Windows ACLs."
+    },
+    {
+      "id": "D05",
+      "practice": "Containers or equivalent hard process and resource limits. API Security pp. 23, 27",
+      "status": "Decoder/scanner jobs implemented; Docker deferred; service-wide jobs pending activation.",
+      "original_description": "Add Docker/Linux deployment with private networks, no backend host-port publication, CPU/memory/PID/file-descriptor limits, bounded writable volumes and restart limits."
+    },
+    {
+      "id": "D06",
+      "practice": "Default-deny OS/network egress. SSRF pp. 21, 23, 28",
+      "status": "Prepared OS service restrictions; not activated.",
+      "original_description": "Enforce outbound reachability independently of application validation. Current code fixes the gateway target, but the OS has no project-specific egress policy."
+    },
+    {
+      "id": "D07",
+      "practice": "Separate media origin and sandbox policy. File Security pp. 71, 73, 76",
+      "status": "Implemented separate cookie-free signed image origin.",
+      "original_description": "Serve product images through a dedicated origin with no marketplace cookies and a restrictive media response policy. Private previews would need scoped authorization or signed URLs."
+    },
+    {
+      "id": "D08",
+      "practice": "Authorized Nginx file streaming through internal locations and X-Accel-Redirect. File Security pp. 38\u201339, 44, 49\u201353, 71\u201374",
+      "status": "Not selected for implementation; see scope notes.",
+      "original_description": "Migrate photo BLOBs to staged disk/object storage if large-file throughput warrants it. It also needs containment, matching alias slashes, permissions and cleanup. The current DB design avoids that filesystem surface."
+    },
+    {
+      "id": "D09",
+      "practice": "Attachment-only arbitrary document downloads. File Security pp. 51, 53, 57, 65",
+      "status": "Not selected for implementation; see scope notes.",
+      "original_description": "Add a separate download feature using octet-stream, attachment and nosniff if PDFs or other original files become necessary. Applying attachment-only handling to all catalog images would change the requested photo browsing."
+    },
+    {
+      "id": "D10",
+      "practice": "Richer structured file audit events. File Security p. 56",
+      "status": "Not selected for implementation; see scope notes.",
+      "original_description": "Add accepted byte count, actual decoded type, rejection stage and owner/product identifiers. Keep raw names, image contents and secrets out of logs."
+    },
+    {
+      "id": "D11",
+      "practice": "Central append-only or tamper-evident audit storage. Access Control p. 21, Web Top 10 p. 13 and Threat Modeling pp. 36, 38",
+      "status": "Implemented signed collector and durable delivery; OS account separation deferred.",
+      "original_description": "Send events to a separately controlled log service or restricted collector so a compromised app cannot rewrite its history."
+    },
+    {
+      "id": "D12",
+      "practice": "Monitoring, alerts, retention limits and a response owner. Access Control p. 21, Web Top 10 p. 13, Threat Modeling p. 38",
+      "status": "Implemented local alerts and bounded segmented history; operator review required.",
+      "original_description": "Add operational alerts for repeated denials, login abuse, abnormal volume, disk pressure and service failures, plus log rotation and incident handling."
+    },
+    {
+      "id": "D13",
+      "practice": "MFA for sensitive accounts. Authentication p. 49, API Security p. 14 and Rolla staff example",
+      "status": "Implemented mandatory staff TOTP, operator ticket enrollment and one-use recovery.",
+      "original_description": "Add a second factor and its enrollment, recovery and verification flow, particularly for staff."
+    },
+    {
+      "id": "D14",
+      "practice": "Upgrade password hashing and rehash old accounts. Crypto pp. 11, 15\u201316",
+      "status": "Implemented Argon2id and successful-login legacy rehash.",
+      "original_description": "The slide recommends Argon2id first or scrypt N=2^17,r=8,p=1. The old baseline used scrypt N=2^15,r=8,p=3. New hashes now use Argon2id with 64 MiB, three iterations and one lane. Successful legacy logins migrate the stored hash."
+    },
+    {
+      "id": "D15",
+      "practice": "Stronger weak/breached-password detection and optional pepper. API Security p. 14 and Crypto pp. 11\u201313",
+      "status": "Not selected for implementation; see scope notes.",
+      "original_description": "Replace the small local weak-password set with a maintained blocklist or privacy-preserving breach check. A pepper requires secure storage and a rotation strategy."
+    },
+    {
+      "id": "D16",
+      "practice": "Fresh proof of identity for sensitive transactions. Authentication p. 45 and CSRF pp. 26\u201327",
+      "status": "Not selected for implementation; see scope notes.",
+      "original_description": "Require password/MFA or a recent-authentication window before selected checkout/address or staff actions. Current password changes already require the old password."
+    },
+    {
+      "id": "D17",
+      "practice": "CAPTCHA, behavioral challenges, device signals, Tor/proxy restrictions. Authentication p. 49, API Security pp. 36\u201337, Business Logic pp. 29\u201330",
+      "status": "Not selected for implementation; see scope notes.",
+      "original_description": "Add bot defenses and their usability/privacy tradeoffs. A User-Agent denylist by itself is easily forged."
+    },
+    {
+      "id": "D18",
+      "practice": "Lifetime per-customer/product purchase caps and real-identity limits. API Security pp. 34\u201337 and Business Logic pp. 29\u201330",
+      "status": "Not selected for implementation; see scope notes.",
+      "original_description": "Stop purchases spread across requests or throwaway accounts. Current stock checks and per-account rate limits do not enforce identity-based allocation."
+    },
+    {
+      "id": "D19",
+      "practice": "Verified phone/card identity, fair queues or lotteries for scarce goods. Business Logic pp. 29\u201330 and Threat Modeling pp. 51, 60",
+      "status": "Not selected for implementation; see scope notes.",
+      "original_description": "Add product-specific allocation rules and verification. The simulator has test labels shared by everyone, so real card identity requires a different integration."
+    },
+    {
+      "id": "D20",
+      "practice": "Broader per-user operation quotas. API Security pp. 23, 27",
+      "status": "Not selected for implementation; see scope notes.",
+      "original_description": "Add account, listing, publication and other durable-state quotas where needed. Current image bytes and sensitive-flow rates are bounded, but successful registrations and product creation can grow the database over time."
+    },
+    {
+      "id": "D21",
+      "practice": "Runtime response-schema validation. API Security pp. 20\u201321",
+      "status": "Not selected for implementation; see scope notes.",
+      "original_description": "Validate every serializer output against an enforced schema before sending it. Current responses are explicitly serialized and tested, with documented OpenAPI schemas."
+    },
+    {
+      "id": "D22",
+      "practice": "Secret vault/HSM, least-privilege key identities and access audit. Crypto pp. 22\u201327 and Rolla internal design",
+      "status": "Implemented DPAPI and private-file ACLs; service separation/host audit activation deferred.",
+      "original_description": "Move raw keys from operator-readable runtime files into a key service or OS secure store. Include soft-delete/purge protection and backup/recovery controls."
+    },
+    {
+      "id": "D23",
+      "practice": "Key/certificate rotation and compromise response. Crypto pp. 16, 23, 61",
+      "status": "Implemented versioned PII and lookup rotation, TLS/HMAC rotation and operator recovery.",
+      "original_description": "Add versioned encryption keys, re-encryption, planned certificate rotation, revocation/reissue and incident-driven password/session reset procedures. Current local certificates regenerate near expiry, which requires renewed browser trust."
+    },
+    {
+      "id": "D24",
+      "practice": "Encrypted backups and whole-disk protection. Crypto pp. 18\u201319 and Threat Modeling pp. 22, 49",
+      "status": "Implemented verified encrypted backup/restore; BitLocker deferred.",
+      "original_description": "Add encrypted backup/restore verification and host disk protection. Field encryption already protects selected PII but does not configure backups or BitLocker."
+    },
+    {
+      "id": "D25",
+      "practice": "Database role/view least privilege. SQL pp. 46\u201347 and Check Point p. 19",
+      "status": "Implemented and tested optional PostgreSQL roles/view; live SQLite migration deferred.",
+      "original_description": "SQLite has no server-role permissions. A PostgreSQL deployment could separate schema migration, read/write roles, table grants and restricted views."
+    },
+    {
+      "id": "D26",
+      "practice": "Supply-chain inventory, advisories, automated scanning and build integrity. Web Top 10 pp. 7, 12 and Access Control p. 19",
+      "status": "Implemented hash locks, SBOM, advisory/source checks and repeatable check script.",
+      "original_description": "Add an SBOM, dependency/security checks, locked hashes for Python packages, trusted build workflows, secret scanning and an update owner. Version pins and the Nginx archive checksum provide part of this."
+    },
+    {
+      "id": "D27",
+      "practice": "WAF as an additional detection layer. SQL pp. 39, 47 and Check Point pp. 19, 37",
+      "status": "Not selected for implementation; see scope notes.",
+      "original_description": "Add reviewed WAF rules and evaluate false positives. Parameter binding, encoding and authorization remain the primary defenses."
+    },
+    {
+      "id": "D28",
+      "practice": "Browser-trusted public certificate and renewal. Crypto pp. 37\u201338, 58\u201359",
+      "status": "Not selected for implementation; see scope notes.",
+      "original_description": "A real domain and CA/ACME deployment would remove per-machine local trust setup. The current localhost CA must be explicitly trusted by the operator's browser."
+    },
+    {
+      "id": "D29",
+      "practice": "Post-quantum migration planning. Crypto pp. 3, 56",
+      "status": "Not selected for implementation; see scope notes.",
+      "original_description": "Inventory long-lived confidentiality needs, assess hybrid key-exchange support in deployed TLS libraries, and test interoperability. No explicit hybrid group policy is configured."
+    },
+    {
+      "id": "D30",
+      "practice": "Mutual TLS identities between services. Threat Modeling pp. 29\u201333 and Rolla internal design",
+      "status": "Not selected for implementation; see scope notes.",
+      "original_description": "Add client certificates as another service-authentication layer. Current transport verifies servers and uses the proxy secret or signed gateway messages for client authentication."
+    },
+    {
+      "id": "D31",
+      "practice": "LINDDUN review and data-retention controls. Threat Modeling pp. 19\u201322, 35, 55\u201357 and Rolla history/receipt example",
+      "status": "Not selected for implementation; see scope notes.",
+      "original_description": "Define retention, privacy notices, user access/deletion and minimization for contact data, addresses and audit records. Current threat modeling focuses on security and existing access restrictions."
+    },
+    {
+      "id": "D32",
+      "practice": "Scheduled permission reviews and assumption ownership. Access Control p. 18 and Threat Modeling pp. 19, 22",
+      "status": "Not selected for implementation; see scope notes.",
+      "original_description": "Assign people and dates for privilege-creep reviews, certificate checks, key backup and validating deployment assumptions. Current report lists assumptions but cannot perform an ongoing team process."
+    },
+    {
+      "id": "D33",
+      "practice": "Additional attack trees and explicit abuse-case acceptance criteria. Threat Modeling pp. 39\u201354 and Rolla Parts D/E",
+      "status": "Not selected for implementation; see scope notes.",
+      "original_description": "Expand the existing underpayment tree to account takeover, bulk data theft, media compromise and staff misuse, with named acceptance criteria and threat IDs."
+    },
+    {
+      "id": "D34",
+      "practice": "Durable payment reconciliation after a crash between services. Web Top 10 p. 14 and Threat Modeling payment interactions",
+      "status": "Not selected for implementation; see scope notes.",
+      "original_description": "Add an outbox/reconciliation process to resolve a gateway approval followed by a marketplace crash, including changed-cart cases. Existing retry recovery and rollback tests cover a narrower case. The project explicitly scopes out gateway network failure."
+    },
+    {
+      "id": "D35",
+      "practice": "Additional Linux deployment and worker supervision. File Security pp. 24\u201325, 41, 48 and API Security p. 27",
+      "status": "Not selected for implementation; see scope notes.",
+      "original_description": "Add a Linux service/container setup using Gunicorn workers, dedicated users and restart policies. Native Nginx/Windows has upstream platform limitations. The current launcher shuts the stack down if a child exits."
+    }
+  ],
+  "coverage_method": "Feature/code review plus exact parity between both Flask application route tables and bundled OpenAPI. HEAD is included. Separate internal broker/collector endpoints and CLI entry points are documented explicitly.",
+  "coverage_limits": "Inventory completeness is not proof of immunity to every exploit. Host service/account/firewall/volume activation remains deferred. The 336-test run is the verified 20 November baseline; this reporting pass changes no application code.",
+  "submission_update": {
+    "date": "2026-11-21",
+    "passed": 337,
+    "record": "submission-verification.json",
+    "change": "Canonical signature encoding for signed media URLs; dedicated threat model and submission guide added."
+  },
+  "planner_review": {
+    "date": "2026-11-24",
+    "passed": 372,
+    "browser": "passed",
+    "coverage": "planner-coverage.json",
+    "changes": [
+      "Nginx request budgets",
+      "Shared catalog IP budget",
+      "Object-scoped policy logs",
+      "Committed product/coupon audit events",
+      "Contextual error contract",
+      "20-contender races on both databases"
+    ]
+  },
+  "docker_update": {
+    "date": "2026-11-25",
+    "verification": "docker-verification.json",
+    "threats": "docker-threat-model.json",
+    "note": "Prior records retain their dated native baseline. Docker private-service isolation and one-command Compose are now tested; native OS activation, D31 and full D34 retain their limits."
+  }
+}

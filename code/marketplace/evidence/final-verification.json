@@ -1,0 +1,445 @@
+{
+  "date": "2026-12-01",
+  "timezone": "Asia/Beirut",
+  "authoritative_security_document": "THREAT_MODEL.docx",
+  "approved_team": {
+    "members": [
+      "Khaled Kanawati",
+      "Hasan Zuelghina",
+      "Mohammad Zuelghina",
+      "Taha Ramadan"
+    ],
+    "share_each_percent": 25,
+    "total_percent": 100,
+    "approval": "The user confirmed instructor approval for the four-member team on 1 December 2026."
+  },
+  "full_suite": {
+    "command": "python -m pytest -q -p no:cacheprovider --junitxml=evidence/pytest-final.xml",
+    "platform": "Windows x64 CPython 3.11.9",
+    "tests": 455,
+    "passed": 455,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 224.135,
+    "record": "evidence/pytest-final.xml",
+    "warnings": "Two expected TLS 1.1 deprecation warnings from the deliberate downgrade-rejection test."
+  },
+  "live_checks": "Actual loopback HTTPS marketplace and gateway, Nginx, current signed ClamAV definitions, isolated decoder/audit collector, and real PostgreSQL roles/transactions were exercised by the full suite.",
+  "runtime_change": "Allow the privacy-preserving boolean filtered field in the signed audit event schema so Admin account lookup remains available with the real collector.",
+  "test_corrections": [
+    "Compare backed-up/restored user records instead of stale six/seven-account constants.",
+    "Check the seeded public catalog against both verified stores.",
+    "Mark PostgreSQL contention fixture cases as live.",
+    "Send the edge rate-limit probe as an eight-client concurrent burst.",
+    "Add a signed-collector regression for account listing and email filtering without logging private fields."
+  ],
+  "api_inventory": {
+    "paths": 37,
+    "operations_including_head": 60,
+    "test": "tests/test_surface.py::test_complete_openapi_inventory_and_policy_bindings"
+  },
+  "password_data": {
+    "normalized_unique_entries": 29974,
+    "upstream_top_list_size": 30000,
+    "notice": "THIRD_PARTY_NOTICES.md"
+  },
+  "documentation": {
+    "requirements_checked": 39,
+    "brief_pages": 6,
+    "threats": 24,
+    "evidence_references": 41,
+    "data_flows": 26,
+    "extra_documents": [
+      "extra documentation/documents/NORMAL_DEMO.docx",
+      "extra documentation/documents/COMPLETE_REPORT.docx"
+    ]
+  },
+  "limits": [
+    "Fresh Docker startup and functional API acceptance passed on 1 December 2026. No fresh container-image vulnerability/advisory scan is claimed; older scan artifacts retain their dates.",
+    "Native Windows services share the operator identity; administrator activation and BitLocker remain deferred.",
+    "D31 retention/deletion and full D34 cross-database payment-crash reconciliation remain open.",
+    "A finite passing suite establishes its scenarios and does not guarantee every possible attack is impossible."
+  ],
+  "prior_narrative_claims": "The latest input described a 30 November 371-case Linux run and a 101-check independent battery, but their raw runner/result artifacts were not supplied. Those numbers are not used as final verified results.",
+  "browser_check": {
+    "date": "2026-12-01",
+    "result": "passed",
+    "browser": "Installed Chrome through the bundled Playwright runtime",
+    "desktop_viewport": "1366 x 960",
+    "mobile_viewport": "390 x 844",
+    "coverage": "Product photos, upload/removal/replacement, details, account panels, cart, coupon checkout, fulfillment, XSS literal rendering and media cookie isolation.",
+    "ui_changes": "Tighter hero photo crop and staff guidance before the sign-in email field.",
+    "record": "evidence/browser-final.txt"
+  },
+  "ui_changes": [
+    "Use object-fit: cover for a tighter hero photo crop.",
+    "Show staff terminal/API guidance before the email field.",
+    "Order cards already show item and store; generic coupon errors are documented as anti-enumeration."
+  ],
+  "docker_launch": {
+    "date": "2026-12-01",
+    "result": "passed",
+    "command": "python docker.py start --project market-square-final-check",
+    "services": [
+      {
+        "Service": "collector",
+        "State": "running",
+        "Health": "healthy",
+        "Image": "market-square-app:docker-v1"
+      },
+      {
+        "Service": "decoder",
+        "State": "running",
+        "Health": "healthy",
+        "Image": "market-square-app:docker-v1"
+      },
+      {
+        "Service": "edge",
+        "State": "running",
+        "Health": "healthy",
+        "Image": "market-square-edge:docker-v1"
+      },
+      {
+        "Service": "gateway",
+        "State": "running",
+        "Health": "healthy",
+        "Image": "market-square-app:docker-v1"
+      },
+      {
+        "Service": "marketplace",
+        "State": "running",
+        "Health": "healthy",
+        "Image": "market-square-app:docker-v1"
+      },
+      {
+        "Service": "scanner",
+        "State": "running",
+        "Health": "healthy",
+        "Image": "market-square-scanner:docker-v1"
+      },
+      {
+        "Service": "scanproxy",
+        "State": "running",
+        "Health": "healthy",
+        "Image": "market-square-app:docker-v1"
+      },
+      {
+        "Service": "updater",
+        "State": "running",
+        "Health": "healthy",
+        "Image": "market-square-scanner:docker-v1"
+      }
+    ],
+    "storefront": "HTTPS 200 with verified project CA and expected page title",
+    "api_check_count": 56,
+    "checks": [
+      {
+        "method": "GET",
+        "path": "/api/v1/admin/accounts",
+        "status": 401
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/products",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/products?q=%27%20OR%201%3D1--",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/auth/csrf",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/auth/login",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/auth/csrf",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/auth/login",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/auth/csrf",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/auth/login",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/auth/csrf",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/auth/login",
+        "status": 202
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/auth/mfa/enroll",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/auth/mfa/verify",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/auth/csrf",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/auth/login",
+        "status": 202
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/auth/mfa/enroll",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/auth/mfa/verify",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/admin/bootstrap",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/finance/payments",
+        "status": 403
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/admin/accounts",
+        "status": 403
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/finance/coupons",
+        "status": 403
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/admin/accounts",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/seller/products",
+        "status": 201
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/products/b95f6fbe42764e08af6a529e2aadc822",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/seller/products/b95f6fbe42764e08af6a529e2aadc822",
+        "status": 403
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/seller/products/b95f6fbe42764e08af6a529e2aadc822",
+        "status": 404
+      },
+      {
+        "method": "PUT",
+        "path": "/api/v1/seller/products/b95f6fbe42764e08af6a529e2aadc822/photo",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/media/.eJwNyjsSAjEIANC7UFtkIRDibfiEGRvXMVo53l1f_T7weJ75jhdcwSeXlK-OQ_pqaiXGOBeaZSgiXGCvvW_n_Z8ruHhMZR9uQS1TyAeZqVrqTOqpSI4s2YYYlfVFwhlxJE8s-P4A56gj9Q.aw8-3w.STA1bIjl_ufbVr9dmqsSkWOUnlYV_mytDeO41y0zuwE",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/media/.eJwNyjsSAjEIANC7UFtkIRDibfiEGRvXMVo53l1f_T7weJ75jhdcwSeXlK-OQ_pqaiXGOBeaZSgiXGCvvW_n_Z8ruHhMZR9uQS1TyAeZqVrqTOqpSI4s2YYYlfVFwhlxJE8s-P4A56gj9Q.aw8-3w.STA1bIjl_ufbVr9dmqsSkWOUnlYV_mytDeO41y0zuwEX",
+        "status": 404
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/seller/products/b95f6fbe42764e08af6a529e2aadc822/publish",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/products/b95f6fbe42764e08af6a529e2aadc822",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/seller/products",
+        "status": 201
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/seller/products/22df1d37e6c349f7bb994f1e517bacdb/publish",
+        "status": 403
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/admin/accounts/bd2b55351ee543b89f4593e3793d25bf/verify",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/seller/products/22df1d37e6c349f7bb994f1e517bacdb/publish",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/finance/coupons",
+        "status": 201
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/checkout/quote",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/checkout",
+        "status": 403
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/checkout",
+        "status": 400
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/checkout",
+        "status": 201
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/checkout",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/checkout",
+        "status": 409
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/orders/2c2938d81e044ea9a016c79b231e0caf/deliver",
+        "status": 409
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/seller/orders/2c2938d81e044ea9a016c79b231e0caf/ship",
+        "status": 404
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/seller/orders/2c2938d81e044ea9a016c79b231e0caf/ship",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/seller/orders/2c2938d81e044ea9a016c79b231e0caf/ship",
+        "status": 409
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/orders/2c2938d81e044ea9a016c79b231e0caf/deliver",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/products/b95f6fbe42764e08af6a529e2aadc822",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/checkout",
+        "status": 201
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/products/b95f6fbe42764e08af6a529e2aadc822",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/finance/payments",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/auth/logout",
+        "status": 204
+      },
+      {
+        "method": "GET",
+        "path": "/media/.eJwNyjsSAjEIANC7UFtkIRDibfiEGRvXMVo53l1f_T7weJ75jhdcwSeXlK-OQ_pqaiXGOBeaZSgiXGCvvW_n_Z8ruHhMZR9uQS1TyAeZqVrqTOqpSI4s2YYYlfVFwhlxJE8s-P4A56gj9Q.aw8-3w.STA1bIjl_ufbVr9dmqsSkWOUnlYV_mytDeO41y0zuwE",
+        "status": 404
+      },
+      {
+        "method": "POST x24 concurrent",
+        "path": "/api/v1/auth/login",
+        "statuses": [
+          401,
+          401,
+          429,
+          401,
+          429,
+          429,
+          401,
+          401,
+          401,
+          429,
+          401,
+          429,
+          401,
+          429,
+          429,
+          429,
+          429,
+          429,
+          429,
+          429,
+          429,
+          429,
+          429,
+          429
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/orders",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/products",
+        "status": 200
+      }
+    ],
+    "scope": "Actual Docker startup, all eight service health checks, buyer/seller/staff MFA, signed audit, product/photo/media, coupon/payment/retry, order workflow, role/object denial and concurrent login budgets. No fresh image vulnerability scan is claimed."
+  }
+}

@@ -1,0 +1,17 @@
+flowchart TD
+    Client[Browser or staff API client] -->|DF01 HTTPS| Edge[Nginx edge: local published ports]
+    subgraph Host[Trusted Docker host and Linux engine]
+      Edge -->|DF02 TLS and proxy proof| App[Marketplace: own DB and keys]
+      App -->|DF03 TLS and payment MAC| Gateway[Gateway: own ledger and keys]
+      App -->|DF04 TLS and broker MAC| Decoder[Image broker: bounded worker]
+      App -->|DF05 TLS and app audit MAC| Collector[Collector: signing key and signed history]
+      Gateway -->|DF06 TLS and gateway audit MAC| Collector
+      Decoder -->|DF07 TLS and scan MAC| Relay[TLS scan relay: own keys]
+      Relay -->|DF08 namespace-loopback INSTREAM| Scanner[ClamAV: no TLS keys]
+      Updater[Definition updater] -->|DF10 signed definitions: writer to read-only consumer| Scanner
+      Offline[Offline networkless initialization and maintenance] -.->|DF11 role-specific volumes| App
+      Offline -.-> Gateway
+      Offline -.-> Collector
+    end
+    Mirrors[Official signature mirrors] -->|DF09 verified download| Updater
+    Operator[Trusted local Docker operator] -.->|DF12 explicit CLI| Offline

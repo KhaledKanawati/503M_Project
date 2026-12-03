@@ -1,0 +1,1 @@
+Browser QA passed: loaded photos, upload, removal, replacement, product details, cart, account panels, purchase, fulfillment, XSS.

@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-01",
+  "result": "passed",
+  "browser": "Installed Chrome through the bundled Playwright runtime",
+  "desktop_viewport": "1366 x 960",
+  "mobile_viewport": "390 x 844",
+  "coverage": "Product photos, upload/removal/replacement, details, account panels, cart, coupon checkout, fulfillment, XSS literal rendering and media cookie isolation.",
+  "ui_changes": "Tighter hero photo crop and staff guidance before the sign-in email field.",
+  "record": "evidence/browser-final.txt"
+}

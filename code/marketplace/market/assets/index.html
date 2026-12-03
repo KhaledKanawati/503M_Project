@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Market Square</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script defer src="/assets/app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="/" aria-label="Market Square home"><span class="brand-mark" aria-hidden="true">M</span>Market Square</a>
+      <form id="search" class="header-search">
+        <label class="sr-only" for="query">Find a product</label>
+        <div class="search-tools"><input id="query" name="q" type="search" placeholder="What are you looking for?" maxlength="120"><button class="primary" type="submit">Search</button></div>
+      </form>
+      <nav aria-label="Marketplace">
+        <button class="nav" type="button" data-view="shop" aria-current="page">Shop</button>
+        <button class="nav" type="button" data-view="buy" hidden>My orders</button>
+        <button class="nav" type="button" data-view="sell" hidden>Seller desk</button>
+      </nav>
+      <div class="header-actions">
+        <button id="account" class="outline" type="button">Sign in</button>
+        <button id="open-cart" class="primary cart-trigger" type="button" aria-haspopup="dialog">
+          Cart <span id="cart-count" class="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div id="notice" role="status" hidden></div>
+    <section id="shop" class="view">
+      <div class="hero">
+        <div><h1>Everyday finds.<br>Independent makers.</h1><p>Thoughtful pieces for your home, your desk, and everywhere in between.</p><button id="browse-products" class="primary" type="button">Explore the collection ↓</button></div>
+        <div class="hero-feature"><img id="hero-photo" alt="" hidden></div>
+      </div>
+      <section aria-labelledby="catalog-title">
+        <div class="section-toolbar catalog-toolbar"><h2 id="catalog-title" class="catalog-title">Browse products</h2><button id="clear-filters" class="link" type="button">Clear filters</button></div>
+        <form id="filters" class="filters">
+          <div><label for="store-filter">Seller</label><input id="store-filter" placeholder="All sellers" maxlength="80" aria-describedby="store-filter-help"><small id="store-filter-help" class="field-help">Enter a store name, such as Cedar Workshop.</small></div>
+          <div><label for="stock-filter">Availability</label><select id="stock-filter"><option value="all">All products</option><option value="available">In stock</option></select></div>
+          <div><label for="sort">Sort by</label><select id="sort"><option value="default">Featured</option><option value="price_asc">Price low to high</option><option value="price_desc">Price high to low</option><option value="name">Name A to Z</option></select></div>
+          <button class="outline" type="submit">Apply filters</button>
+        </form>
+        <div id="products" class="products" aria-live="polite"></div>
+        <div id="catalog-pages" class="pages"></div>
+      </section>
+    </section>
+
+    <section id="buy" class="view" hidden>
+      <header class="section-heading"><h1>My orders</h1></header>
+      <div id="buyer-orders" class="stack"></div>
+      <div id="buyer-pages" class="pages"></div>
+    </section>
+
+    <section id="sell" class="view" hidden>
+      <header class="section-heading"><p id="store-heading" class="eyebrow"></p><h1>Seller desk</h1></header>
+      <p id="verification" class="notice-inline" hidden>Your seller application is awaiting verification. You can create and edit drafts.</p>
+      <div class="seller-grid">
+        <section>
+          <div class="section-toolbar">
+            <h2>Products</h2>
+            <button class="primary" type="button" id="new-product">New product</button>
+          </div>
+          <div id="seller-products" class="stack"></div>
+          <div id="seller-product-pages" class="pages"></div>
+        </section>
+        <section>
+          <div class="section-toolbar"><h2>Incoming orders</h2></div>
+          <div id="seller-orders" class="stack"></div>
+          <div id="seller-order-pages" class="pages"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="cart-dialog" class="cart-drawer" aria-labelledby="cart-title">
+    <div class="dialog-heading">
+      <h2 id="cart-title">Your cart</h2>
+      <button class="close" type="button" data-close="cart-dialog" aria-label="Close cart">×</button>
+    </div>
+    <p id="cart-message" class="message" role="status" hidden></p>
+    <div id="bag" aria-live="polite"></div>
+    <p id="bag-help" class="muted">Add items from one seller per order.</p>
+    <form id="checkout" hidden>
+      <h3>Shipping and payment</h3>
+      <label for="address">Shipping address</label>
+      <input id="address" name="shipping_address" autocomplete="street-address" required minlength="5" maxlength="300" aria-describedby="address-example">
+      <small class="field-help" id="address-example">For example, 42 Cedar Street, Beirut.</small>
+      <label for="coupon">Coupon <span class="muted">(optional)</span></label>
+      <div class="field-row">
+        <input id="coupon" name="coupon_code" maxlength="32" aria-describedby="coupon-example">
+        <button id="check-coupon" class="outline" type="button">Check</button>
+      </div>
+      <small class="field-help" id="coupon-example">Try HALFUP for 50% off an eligible order.</small>
+      <label for="card">Test card</label>
+      <select id="card" name="card_label" aria-describedby="card-example">
+        <option value="TEST-APPROVE">TEST-APPROVE</option>
+        <option value="TEST-DECLINE">TEST-DECLINE</option>
+      </select>
+      <small class="field-help" id="card-example">Choose TEST-APPROVE for a successful test payment.</small>
+      <p id="estimate" class="quote" aria-live="polite" hidden></p>
+      <button class="primary wide" type="submit">Place order</button>
+    </form>
+  </dialog>
+
+  <dialog id="catalog-dialog" aria-labelledby="catalog-product-title">
+    <div class="dialog-heading">
+      <p id="catalog-store" class="eyebrow"></p>
+      <button class="close" type="button" data-close="catalog-dialog" aria-label="Close product details">×</button>
+    </div>
+    <h2 id="catalog-product-title"></h2>
+    <div id="catalog-photo" class="detail-photo"></div>
+    <p id="catalog-description" class="product-copy"></p>
+    <div class="line product-meta"><strong id="catalog-price"></strong><span id="catalog-stock" class="stock-label"></span></div>
+    <p id="catalog-message" class="message" role="status" hidden></p>
+    <button id="catalog-add" class="primary wide" type="button">Add to cart</button>
+  </dialog>
+
+  <dialog id="account-dialog" aria-labelledby="account-title">
+    <div class="dialog-heading">
+      <h2 id="account-title">Sign in</h2>
+      <button class="close" type="button" data-close="account-dialog" aria-label="Close account dialog">×</button>
+    </div>
+    <p id="account-message" class="message" role="status" hidden></p>
+    <form id="login">
+      <p class="field-help">Staff: use the terminal (staff.py) or API (Postman).</p>
+      <label for="login-email">Email</label><input id="login-email" name="email" type="email" autocomplete="username" required maxlength="254" aria-describedby="login-email-example">
+      <small class="field-help" id="login-email-example">Example buyer@market.example.</small>
+      <label for="login-password">Password</label><input id="login-password" name="password" type="password" autocomplete="current-password" required maxlength="128" aria-describedby="login-password-example">
+      <small class="field-help" id="login-password-example">Use the password for the email above. Demo passwords are in the README.</small>
+      <button class="primary wide" type="submit">Sign in</button>
+      <button class="link" type="button" id="show-register">Create a buyer account</button>
+    </form>
+    <form id="register" hidden>
+      <label for="register-name">Full name</label><input id="register-name" name="full_name" autocomplete="name" required maxlength="100" aria-describedby="register-name-example">
+      <small class="field-help" id="register-name-example">Example Maya Haddad.</small>
+      <label for="register-email">Email</label><input id="register-email" name="email" type="email" autocomplete="email" required maxlength="254" aria-describedby="register-email-example">
+      <small class="field-help" id="register-email-example">Example maya@example.com.</small>
+      <label for="register-phone">Phone number</label><input id="register-phone" name="phone" type="tel" autocomplete="tel" required maxlength="26" aria-describedby="register-phone-example">
+      <small class="field-help" id="register-phone-example">Example +961 70 123 456.</small>
+      <label for="register-password">Password</label>
+      <input id="register-password" name="password" type="password" autocomplete="new-password" required minlength="14" maxlength="128" aria-describedby="register-password-example">
+      <small class="field-help" id="register-password-example">Use at least 14 characters. A phrase with spaces works.</small>
+      <button class="primary wide" type="submit">Create account</button>
+      <button class="link" type="button" id="show-login">Back to sign in</button>
+    </form>
+    <form id="mfa-ticket" hidden>
+      <p>Get the one-time enrollment ticket from the local operator before setting up your staff authenticator.</p>
+      <label for="enrollment-ticket">Enrollment ticket</label>
+      <input id="enrollment-ticket" name="enrollment_ticket" required minlength="43" maxlength="43" autocomplete="off" aria-describedby="enrollment-example">
+      <small id="enrollment-example" class="field-help">A private 43-character ticket. The staff terminal can read it from the operator’s protected local store.</small>
+      <button class="primary wide" type="submit">Set up authenticator</button>
+    </form>
+    <form id="mfa" hidden>
+      <p>Enter the six-digit code from your authenticator, or a saved recovery code.</p>
+      <p id="mfa-enrollment" hidden>Add a time-based entry named Market Square to your authenticator. Its setup key is <code id="mfa-secret"></code>. Keep this key private.</p>
+      <label for="mfa-code">Verification code</label>
+      <input id="mfa-code" name="code" autocomplete="one-time-code" required maxlength="24" aria-describedby="mfa-example">
+      <small id="mfa-example" class="field-help">Example 123456. Each authenticator code can be used once.</small>
+      <button class="primary wide" type="submit">Verify and sign in</button>
+    </form>
+    <div id="mfa-recovery" hidden>
+      <p>Save these single-use recovery codes somewhere private, outside this device. You will not see them again.</p>
+      <pre id="mfa-recovery-codes"></pre>
+      <button id="mfa-saved" class="primary wide" type="button">I saved my recovery codes</button>
+    </div>
+    <div id="account-details" hidden>
+      <div class="account-identity"><strong id="account-name"></strong><span id="account-email"></span></div>
+      <p id="staff-note" class="muted" hidden>Use the staff terminal for this account.</p>
+      <div class="account-options">
+        <button id="show-application" class="account-option" type="button">
+          <strong>Apply to sell</strong><span>Choose a name for your store.</span>
+        </button>
+        <button id="show-password" class="account-option" type="button">
+          <strong>Change password</strong><span>Changing it signs out your other sessions.</span>
+        </button>
+      </div>
+      <button class="link" type="button" id="logout">Sign out</button>
+    </div>
+    <form id="seller-application" hidden>
+      <button class="link" type="button" data-account-back>Back to account</button>
+      <label for="store">Store name</label><input id="store" name="store_name" required minlength="2" maxlength="80" aria-describedby="store-example">
+      <small class="field-help" id="store-example">Example Cedar Workshop. Buyers will see this name.</small>
+      <button class="primary wide" type="submit">Send application</button>
+    </form>
+    <form id="password" hidden>
+      <button class="link" type="button" data-account-back>Back to account</button>
+      <label for="current">Current password</label><input id="current" name="current_password" type="password" autocomplete="current-password" required maxlength="128" aria-describedby="current-example">
+      <small class="field-help" id="current-example">Use the password you signed in with.</small>
+      <label for="next">New password</label><input id="next" name="new_password" type="password" autocomplete="new-password" required minlength="14" maxlength="128" aria-describedby="next-example">
+      <small class="field-help" id="next-example">Choose a different phrase with at least 14 characters.</small>
+      <button class="primary wide" type="submit">Save new password</button>
+    </form>
+  </dialog>
+
+  <dialog id="product-dialog" aria-labelledby="product-title">
+    <div class="dialog-heading">
+      <h2 id="product-title">New product</h2>
+      <button class="close" type="button" data-close="product-dialog" aria-label="Close product dialog">×</button>
+    </div>
+    <p id="product-message" class="message" role="status" hidden></p>
+    <form id="product-form">
+      <section class="photo-picker" aria-labelledby="photo-step-title">
+        <h3 id="photo-step-title">Add a product photo</h3>
+        <p class="muted">Choose a photo for your listing. You can also add one later.</p>
+      <label for="product-photo">Product photo <span class="muted">(optional)</span></label>
+      <input id="product-photo" type="file" accept="image/jpeg,image/png" aria-describedby="photo-example">
+      <small id="photo-example" class="field-help">Choose a JPEG or PNG, up to 5 MiB and 12 megapixels. Example tote.jpg. Photos are saved when you save the product.</small>
+      <div id="photo-preview" class="photo-preview"></div>
+      <button id="remove-photo" class="link" type="button" hidden>Remove saved photo</button>
+      </section>
+      <label for="product-name">Product name</label><input id="product-name" name="name" required minlength="2" maxlength="100" aria-describedby="product-name-example">
+      <small class="field-help" id="product-name-example">Example Linen market tote.</small>
+      <label for="description">Description</label><textarea id="description" name="description" required maxlength="1200" rows="3" aria-describedby="description-example"></textarea>
+      <small class="field-help" id="description-example">Example Woven linen tote with two inside pockets.</small>
+      <label for="price">Price (USD)</label><input id="price" name="price" inputmode="decimal" pattern="[0-9]{1,8}(\.[0-9]{1,2})?" required aria-describedby="price-example">
+      <small class="field-help" id="price-example">Example 24.00.</small>
+      <label for="stock">Stock</label><input id="stock" name="stock" type="number" min="0" max="1000000" step="1" required aria-describedby="stock-example">
+      <small class="field-help" id="stock-example">Example 12. Enter 0 if the product is sold out.</small>
+      <button class="primary wide" type="submit">Save product</button>
+    </form>
+  </dialog>
+
+  <dialog id="order-dialog" aria-labelledby="order-title">
+    <div class="dialog-heading">
+      <h2 id="order-title">Order details</h2>
+      <button class="close" type="button" data-close="order-dialog" aria-label="Close order dialog">×</button>
+    </div>
+    <p id="order-message" class="message" role="status" hidden></p>
+    <div id="order-details"></div>
+  </dialog>
+  <footer class="store-footer"><div class="wrap"><strong>Market Square</strong><p>Independent sellers. Everyday essentials.</p><button class="link" type="button" data-view="shop">Continue shopping</button></div></footer>
+</body>
+</html>
+

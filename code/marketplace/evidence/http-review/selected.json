@@ -1,0 +1,74 @@
+[
+  {
+    "id": "HTTP-0027",
+    "scenario": "Register a new Buyer",
+    "html": "evidence/http-review/HTTP-0027.html",
+    "png": "evidence/http-review/HTTP-0027.png"
+  },
+  {
+    "id": "HTTP-0035",
+    "scenario": "Unverified seller cannot publish",
+    "html": "evidence/http-review/HTTP-0035.html",
+    "png": "evidence/http-review/HTTP-0035.png"
+  },
+  {
+    "id": "HTTP-0053",
+    "scenario": "Approve payment and create Paid order",
+    "html": "evidence/http-review/HTTP-0053.html",
+    "png": "evidence/http-review/HTTP-0053.png"
+  },
+  {
+    "id": "HTTP-0297",
+    "scenario": "Foreign seller ownership denies PATCH /api/v1/seller/products/b795cc7b12f840a3a32d00ab7416bddb",
+    "html": "evidence/http-review/HTTP-0297.html",
+    "png": "evidence/http-review/HTTP-0297.png"
+  },
+  {
+    "id": "HTTP-0307",
+    "scenario": "Cross-origin or forged CSRF is denied",
+    "html": "evidence/http-review/HTTP-0307.html",
+    "png": "evidence/http-review/HTTP-0307.png"
+  },
+  {
+    "id": "HTTP-0321",
+    "scenario": "SQL_PROBES: union_other_table",
+    "html": "evidence/http-review/HTTP-0321.html",
+    "png": "evidence/http-review/HTTP-0321.png"
+  },
+  {
+    "id": "HTTP-0366",
+    "scenario": "File traversal/disclosure: null_extension",
+    "html": "evidence/http-review/HTTP-0366.html",
+    "png": "evidence/http-review/HTTP-0366.png"
+  },
+  {
+    "id": "HTTP-0408",
+    "scenario": "Actual EICAR scanner rejection",
+    "html": "evidence/http-review/HTTP-0408.html",
+    "png": "evidence/http-review/HTTP-0408.png"
+  },
+  {
+    "id": "HTTP-0435",
+    "scenario": "Checkout rejects client-owned total_cents",
+    "html": "evidence/http-review/HTTP-0435.html",
+    "png": "evidence/http-review/HTTP-0435.png"
+  },
+  {
+    "id": "HTTP-0434",
+    "scenario": "No self-dealing",
+    "html": "evidence/http-review/HTTP-0434.html",
+    "png": "evidence/http-review/HTTP-0434.png"
+  },
+  {
+    "id": "HTTP-0519",
+    "scenario": "Concurrent last stock or coupon use",
+    "html": "evidence/http-review/HTTP-0519.html",
+    "png": "evidence/http-review/HTTP-0519.png"
+  },
+  {
+    "id": "HTTP-0478",
+    "scenario": "Normal checkout still works after attacks",
+    "html": "evidence/http-review/HTTP-0478.html",
+    "png": "evidence/http-review/HTTP-0478.png"
+  }
+]

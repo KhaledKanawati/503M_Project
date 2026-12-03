@@ -1,0 +1,8 @@
+FROM clamav/clamav:stable_base@sha256:92bf5569b64d3a51cfd5f660b1556b8855e082e0c2e551d1ed7be39304f53d67
+USER 0:0
+RUN printf 'marketscan:x:10106:10106:Market Square scanner:/tmp:/sbin/nologin\n' >> /etc/passwd \
+    && printf 'marketscan:x:10106:\n' >> /etc/group
+COPY deploy/docker/clamd.conf /etc/clamav/market-clamd.conf
+COPY deploy/docker/freshclam.conf /etc/clamav/market-freshclam.conf
+USER 10106:10106
+ENTRYPOINT ["clamd", "--foreground=true", "--config-file=/etc/clamav/market-clamd.conf"]

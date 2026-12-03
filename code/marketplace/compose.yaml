@@ -1,0 +1,1158 @@
+{
+  "name": "market-square",
+  "services": {
+    "initialize": {
+      "platform": "linux/amd64",
+      "read_only": true,
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "init": true,
+      "restart": "no",
+      "stop_grace_period": "20s",
+      "ulimits": {
+        "nofile": {
+          "soft": 1024,
+          "hard": 1024
+        },
+        "core": 0
+      },
+      "logging": {
+        "driver": "json-file",
+        "options": {
+          "max-size": "5m",
+          "max-file": "3"
+        }
+      },
+      "user": "0:0",
+      "mem_limit": "512m",
+      "memswap_limit": "512m",
+      "cpus": 1,
+      "pids_limit": 64,
+      "tmpfs": [
+        "/tmp:rw,noexec,nosuid,nodev,size=32m,uid=10101,gid=10101,mode=0700"
+      ],
+      "network_mode": "none",
+      "cap_add": [
+        "CHOWN",
+        "DAC_OVERRIDE",
+        "FOWNER"
+      ],
+      "build": {
+        "context": ".",
+        "dockerfile": "deploy/docker/Dockerfile",
+        "target": "runtime"
+      },
+      "image": "market-square-app:docker-v1",
+      "entrypoint": [
+        "python",
+        "-m",
+        "deploy.docker.bootstrap"
+      ],
+      "volumes": [
+        {
+          "type": "volume",
+          "source": "app_secrets",
+          "target": "/state/app-secrets",
+          "read_only": false,
+          "volume": {
+            "nocopy": true
+          }
+        },
+        {
+          "type": "volume",
+          "source": "app_data",
+          "target": "/state/app-data",
+          "read_only": false,
+          "volume": {
+            "nocopy": true
+          }
+        },
+        {
+          "type": "volume",
+          "source": "gateway_secrets",
+          "target": "/state/gateway-secrets",
+          "read_only": false,
+          "volume": {
+            "nocopy": true
+          }
+        },
+        {
+          "type": "volume",
+          "source": "gateway_data",
+          "target": "/state/gateway-data",
+          "read_only": false,
+          "volume": {
+            "nocopy": true
+          }
+        },
+        {
+          "type": "volume",
+          "source": "decoder_secrets",
+          "target": "/state/decoder-secrets",
+          "read_only": false,
+          "volume": {
+            "nocopy": true
+          }
+        },
+        {
+          "type": "volume",
+          "source": "collector_secrets",
+          "target": "/state/collector-secrets",
+          "read_only": false,
+          "volume": {
+            "nocopy": true
+          }
+        },
+        {
+          "type": "volume",
+          "source": "collector_data",
+          "target": "/state/collector-data",
+          "read_only": false,
+          "volume": {
+            "nocopy": true
+          }
+        },
+        {
+          "type": "volume",
+          "source": "edge_secrets",
+          "target": "/state/edge-secrets",
+          "read_only": false,
+          "volume": {
+            "nocopy": true
+          }
+        },
+        {
+          "type": "volume",
+          "source": "operator_secrets",
+          "target": "/state/operator-secrets",
+          "read_only": false,
+          "volume": {
+            "nocopy": true
+          }
+        },
+        {
+          "type": "volume",
+          "source": "clamav_definitions",
+          "target": "/state/clamav-definitions",
+          "read_only": false,
+          "volume": {
+            "nocopy": true
+          }
+        },
+        {
+          "type": "volume",
+          "source": "scanproxy_secrets",
+          "target": "/state/scanproxy-secrets",
+          "read_only": false,
+          "volume": {
+            "nocopy": true
+          }
+        }
+      ]
+    },
+    "marketplace": {
+      "platform": "linux/amd64",
+      "read_only": true,
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "init": true,
+      "restart": "on-failure:3",
+      "stop_grace_period": "20s",
+      "ulimits": {
+        "nofile": {
+          "soft": 1024,
+          "hard": 1024
+        },
+        "core": 0
+      },
+      "logging": {
+        "driver": "json-file",
+        "options": {
+          "max-size": "5m",
+          "max-file": "3"
+        }
+      },
+      "user": "10101:10101",
+      "mem_limit": "768m",
+      "memswap_limit": "768m",
+      "cpus": 1,
+      "pids_limit": 64,
+      "tmpfs": [
+        "/tmp:rw,noexec,nosuid,nodev,size=32m,uid=10101,gid=10101,mode=0700"
+      ],
+      "build": {
+        "context": ".",
+        "dockerfile": "deploy/docker/Dockerfile",
+        "target": "runtime"
+      },
+      "image": "market-square-app:docker-v1",
+      "command": [
+        "marketplace"
+      ],
+      "volumes": [
+        {
+          "type": "volume",
+          "source": "app_secrets",
+          "target": "/run/market/marketplace",
+          "read_only": true,
+          "volume": {
+            "nocopy": true
+          }
+        },
+        {
+          "type": "volume",
+          "source": "app_data",
+          "target": "/var/lib/market",
+          "read_only": false,
+          "volume": {
+            "nocopy": true
+          }
+        }
+      ],
+      "depends_on": {
+        "initialize": {
+          "condition": "service_completed_successfully"
+        },
+        "gateway": {
+          "condition": "service_healthy"
+        },
+        "decoder": {
+          "condition": "service_healthy"
+        },
+        "collector": {
+          "condition": "service_healthy"
+        }
+      },
+      "networks": {
+        "edge_app": {
+          "ipv4_address": "172.30.11.3"
+        },
+        "payments": {
+          "ipv4_address": "172.30.12.2"
+        },
+        "photos": {
+          "ipv4_address": "172.30.13.2"
+        },
+        "app_audit": {
+          "ipv4_address": "172.30.14.2"
+        }
+      },
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "python",
+          "-m",
+          "deploy.docker.health",
+          "marketplace"
+        ],
+        "interval": "20s",
+        "timeout": "7s",
+        "retries": 4,
+        "start_period": "20s"
+      }
+    },
+    "gateway": {
+      "platform": "linux/amd64",
+      "read_only": true,
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "init": true,
+      "restart": "on-failure:3",
+      "stop_grace_period": "20s",
+      "ulimits": {
+        "nofile": {
+          "soft": 1024,
+          "hard": 1024
+        },
+        "core": 0
+      },
+      "logging": {
+        "driver": "json-file",
+        "options": {
+          "max-size": "5m",
+          "max-file": "3"
+        }
+      },
+      "user": "10102:10102",
+      "mem_limit": "384m",
+      "memswap_limit": "384m",
+      "cpus": 1,
+      "pids_limit": 64,
+      "tmpfs": [
+        "/tmp:rw,noexec,nosuid,nodev,size=32m,uid=10102,gid=10102,mode=0700"
+      ],
+      "build": {
+        "context": ".",
+        "dockerfile": "deploy/docker/Dockerfile",
+        "target": "runtime"
+      },
+      "image": "market-square-app:docker-v1",
+      "command": [
+        "gateway"
+      ],
+      "volumes": [
+        {
+          "type": "volume",
+          "source": "gateway_secrets",
+          "target": "/run/market/gateway",
+          "read_only": true,
+          "volume": {
+            "nocopy": true
+          }
+        },
+        {
+          "type": "volume",
+          "source": "gateway_data",
+          "target": "/var/lib/market",
+          "read_only": false,
+          "volume": {
+            "nocopy": true
+          }
+        }
+      ],
+      "depends_on": {
+        "initialize": {
+          "condition": "service_completed_successfully"
+        },
+        "collector": {
+          "condition": "service_healthy"
+        }
+      },
+      "networks": {
+        "payments": {
+          "ipv4_address": "172.30.12.3"
+        },
+        "gateway_audit": {
+          "ipv4_address": "172.30.15.2"
+        }
+      },
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "python",
+          "-m",
+          "deploy.docker.health",
+          "gateway"
+        ],
+        "interval": "20s",
+        "timeout": "7s",
+        "retries": 4,
+        "start_period": "20s"
+      }
+    },
+    "decoder": {
+      "platform": "linux/amd64",
+      "read_only": true,
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "init": true,
+      "restart": "on-failure:3",
+      "stop_grace_period": "20s",
+      "ulimits": {
+        "nofile": {
+          "soft": 1024,
+          "hard": 1024
+        },
+        "core": 0
+      },
+      "logging": {
+        "driver": "json-file",
+        "options": {
+          "max-size": "5m",
+          "max-file": "3"
+        }
+      },
+      "user": "10103:10103",
+      "mem_limit": "768m",
+      "memswap_limit": "768m",
+      "cpus": 1,
+      "pids_limit": 64,
+      "tmpfs": [
+        "/tmp:rw,noexec,nosuid,nodev,size=32m,uid=10103,gid=10103,mode=0700"
+      ],
+      "build": {
+        "context": ".",
+        "dockerfile": "deploy/docker/Dockerfile",
+        "target": "runtime"
+      },
+      "image": "market-square-app:docker-v1",
+      "command": [
+        "decoder"
+      ],
+      "volumes": [
+        {
+          "type": "volume",
+          "source": "decoder_secrets",
+          "target": "/run/market/decoder",
+          "read_only": true,
+          "volume": {
+            "nocopy": true
+          }
+        }
+      ],
+      "depends_on": {
+        "initialize": {
+          "condition": "service_completed_successfully"
+        },
+        "scanproxy": {
+          "condition": "service_healthy"
+        }
+      },
+      "networks": {
+        "photos": {
+          "ipv4_address": "172.30.13.3"
+        },
+        "scanning": {
+          "ipv4_address": "172.30.16.2"
+        }
+      },
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "python",
+          "-m",
+          "deploy.docker.health",
+          "decoder"
+        ],
+        "interval": "20s",
+        "timeout": "7s",
+        "retries": 4,
+        "start_period": "20s"
+      }
+    },
+    "collector": {
+      "platform": "linux/amd64",
+      "read_only": true,
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "init": true,
+      "restart": "on-failure:3",
+      "stop_grace_period": "20s",
+      "ulimits": {
+        "nofile": {
+          "soft": 1024,
+          "hard": 1024
+        },
+        "core": 0
+      },
+      "logging": {
+        "driver": "json-file",
+        "options": {
+          "max-size": "5m",
+          "max-file": "3"
+        }
+      },
+      "user": "10104:10104",
+      "mem_limit": "256m",
+      "memswap_limit": "256m",
+      "cpus": 1,
+      "pids_limit": 64,
+      "tmpfs": [
+        "/tmp:rw,noexec,nosuid,nodev,size=32m,uid=10104,gid=10104,mode=0700"
+      ],
+      "build": {
+        "context": ".",
+        "dockerfile": "deploy/docker/Dockerfile",
+        "target": "runtime"
+      },
+      "image": "market-square-app:docker-v1",
+      "command": [
+        "collector"
+      ],
+      "volumes": [
+        {
+          "type": "volume",
+          "source": "collector_secrets",
+          "target": "/run/market/collector",
+          "read_only": true,
+          "volume": {
+            "nocopy": true
+          }
+        },
+        {
+          "type": "volume",
+          "source": "collector_data",
+          "target": "/var/lib/market",
+          "read_only": false,
+          "volume": {
+            "nocopy": true
+          }
+        }
+      ],
+      "depends_on": {
+        "initialize": {
+          "condition": "service_completed_successfully"
+        }
+      },
+      "networks": {
+        "app_audit": {
+          "ipv4_address": "172.30.14.3"
+        },
+        "gateway_audit": {
+          "ipv4_address": "172.30.15.3"
+        }
+      },
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "python",
+          "-m",
+          "deploy.docker.health",
+          "collector"
+        ],
+        "interval": "20s",
+        "timeout": "7s",
+        "retries": 4,
+        "start_period": "20s"
+      }
+    },
+    "scanproxy": {
+      "platform": "linux/amd64",
+      "read_only": true,
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "init": true,
+      "restart": "on-failure:3",
+      "stop_grace_period": "20s",
+      "ulimits": {
+        "nofile": {
+          "soft": 1024,
+          "hard": 1024
+        },
+        "core": 0
+      },
+      "logging": {
+        "driver": "json-file",
+        "options": {
+          "max-size": "5m",
+          "max-file": "3"
+        }
+      },
+      "user": "10107:10107",
+      "mem_limit": "256m",
+      "memswap_limit": "256m",
+      "cpus": 1,
+      "pids_limit": 64,
+      "tmpfs": [
+        "/tmp:rw,noexec,nosuid,nodev,size=32m,uid=10107,gid=10107,mode=0700"
+      ],
+      "build": {
+        "context": ".",
+        "dockerfile": "deploy/docker/Dockerfile",
+        "target": "runtime"
+      },
+      "image": "market-square-app:docker-v1",
+      "command": [
+        "scanproxy"
+      ],
+      "volumes": [
+        {
+          "type": "volume",
+          "source": "scanproxy_secrets",
+          "target": "/run/market/scanproxy",
+          "read_only": true,
+          "volume": {
+            "nocopy": true
+          }
+        }
+      ],
+      "depends_on": {
+        "initialize": {
+          "condition": "service_completed_successfully"
+        },
+        "scanner": {
+          "condition": "service_healthy",
+          "restart": true
+        }
+      },
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "python",
+          "-m",
+          "deploy.docker.health",
+          "scanproxy"
+        ],
+        "interval": "20s",
+        "timeout": "7s",
+        "retries": 4,
+        "start_period": "20s"
+      },
+      "network_mode": "service:scanner"
+    },
+    "edge": {
+      "platform": "linux/amd64",
+      "read_only": true,
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "init": true,
+      "restart": "on-failure:3",
+      "stop_grace_period": "20s",
+      "ulimits": {
+        "nofile": {
+          "soft": 1024,
+          "hard": 1024
+        },
+        "core": 0
+      },
+      "logging": {
+        "driver": "json-file",
+        "options": {
+          "max-size": "5m",
+          "max-file": "3"
+        }
+      },
+      "user": "10105:10105",
+      "mem_limit": "128m",
+      "memswap_limit": "128m",
+      "cpus": 0.5,
+      "pids_limit": 32,
+      "tmpfs": [
+        "/tmp:rw,noexec,nosuid,nodev,size=32m,uid=10105,gid=10105,mode=0700"
+      ],
+      "build": {
+        "context": ".",
+        "dockerfile": "deploy/docker/Dockerfile.edge"
+      },
+      "image": "market-square-edge:docker-v1",
+      "volumes": [
+        {
+          "type": "volume",
+          "source": "edge_secrets",
+          "target": "/run/market/edge",
+          "read_only": true,
+          "volume": {
+            "nocopy": true
+          }
+        }
+      ],
+      "ports": [
+        "127.0.0.1:8443:8443",
+        "127.0.0.1:8444:8444",
+        "127.0.0.1:8080:8080"
+      ],
+      "networks": {
+        "ingress": {},
+        "edge_app": {
+          "ipv4_address": "172.30.11.2"
+        }
+      },
+      "depends_on": {
+        "marketplace": {
+          "condition": "service_healthy"
+        }
+      },
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "curl",
+          "--fail",
+          "--silent",
+          "--show-error",
+          "--cacert",
+          "/run/market/edge/certificates/marketplace.pem",
+          "https://127.0.0.1:8443/api/v1/auth/csrf"
+        ],
+        "interval": "30s",
+        "timeout": "8s",
+        "retries": 4,
+        "start_period": "20s"
+      }
+    },
+    "updater": {
+      "platform": "linux/amd64",
+      "read_only": true,
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "init": true,
+      "restart": "on-failure:3",
+      "stop_grace_period": "20s",
+      "ulimits": {
+        "nofile": {
+          "soft": 1024,
+          "hard": 1024
+        },
+        "core": 0
+      },
+      "logging": {
+        "driver": "json-file",
+        "options": {
+          "max-size": "5m",
+          "max-file": "3"
+        }
+      },
+      "user": "10106:10106",
+      "mem_limit": "3072m",
+      "memswap_limit": "3072m",
+      "cpus": 1.5,
+      "pids_limit": 64,
+      "tmpfs": [
+        "/tmp:rw,noexec,nosuid,nodev,size=32m,uid=10106,gid=10106,mode=0700"
+      ],
+      "build": {
+        "context": ".",
+        "dockerfile": "deploy/docker/Dockerfile.scanner"
+      },
+      "image": "market-square-scanner:docker-v1",
+      "volumes": [
+        {
+          "type": "volume",
+          "source": "clamav_definitions",
+          "target": "/var/lib/clamav",
+          "read_only": false,
+          "volume": {
+            "nocopy": true
+          }
+        }
+      ],
+      "entrypoint": [
+        "freshclam",
+        "--daemon",
+        "--foreground",
+        "--checks=12",
+        "--config-file=/etc/clamav/market-freshclam.conf"
+      ],
+      "networks": {
+        "updates": {}
+      },
+      "depends_on": {
+        "initialize": {
+          "condition": "service_completed_successfully"
+        }
+      },
+      "healthcheck": {
+        "test": [
+          "CMD-SHELL",
+          "(test -s /var/lib/clamav/daily.cvd || test -s /var/lib/clamav/daily.cld) && (test -s /var/lib/clamav/main.cvd || test -s /var/lib/clamav/main.cld) && (test -s /var/lib/clamav/bytecode.cvd || test -s /var/lib/clamav/bytecode.cld)"
+        ],
+        "interval": "15s",
+        "timeout": "3s",
+        "retries": 80,
+        "start_period": "60s"
+      }
+    },
+    "scanner": {
+      "platform": "linux/amd64",
+      "read_only": true,
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "init": true,
+      "restart": "on-failure:3",
+      "stop_grace_period": "20s",
+      "ulimits": {
+        "nofile": {
+          "soft": 1024,
+          "hard": 1024
+        },
+        "core": 0
+      },
+      "logging": {
+        "driver": "json-file",
+        "options": {
+          "max-size": "5m",
+          "max-file": "3"
+        }
+      },
+      "user": "10106:10106",
+      "mem_limit": "3072m",
+      "memswap_limit": "3072m",
+      "cpus": 1.5,
+      "pids_limit": 64,
+      "tmpfs": [
+        "/tmp:rw,noexec,nosuid,nodev,size=32m,uid=10106,gid=10106,mode=0700"
+      ],
+      "build": {
+        "context": ".",
+        "dockerfile": "deploy/docker/Dockerfile.scanner"
+      },
+      "image": "market-square-scanner:docker-v1",
+      "volumes": [
+        {
+          "type": "volume",
+          "source": "clamav_definitions",
+          "target": "/var/lib/clamav",
+          "read_only": true,
+          "volume": {
+            "nocopy": true
+          }
+        }
+      ],
+      "networks": {
+        "scanning": {
+          "ipv4_address": "172.30.16.3"
+        }
+      },
+      "depends_on": {
+        "updater": {
+          "condition": "service_healthy"
+        }
+      },
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "clamdscan",
+          "--config-file=/etc/clamav/market-clamd.conf",
+          "--ping=1"
+        ],
+        "interval": "20s",
+        "timeout": "5s",
+        "retries": 15,
+        "start_period": "90s"
+      }
+    },
+    "operator": {
+      "platform": "linux/amd64",
+      "read_only": true,
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "init": true,
+      "restart": "no",
+      "stop_grace_period": "20s",
+      "ulimits": {
+        "nofile": {
+          "soft": 1024,
+          "hard": 1024
+        },
+        "core": 0
+      },
+      "logging": {
+        "driver": "json-file",
+        "options": {
+          "max-size": "5m",
+          "max-file": "3"
+        }
+      },
+      "user": "10101:10101",
+      "mem_limit": "384m",
+      "memswap_limit": "384m",
+      "cpus": 1,
+      "pids_limit": 64,
+      "tmpfs": [
+        "/tmp:rw,noexec,nosuid,nodev,size=32m,uid=10101,gid=10101,mode=0700"
+      ],
+      "profiles": [
+        "operator"
+      ],
+      "network_mode": "none",
+      "image": "market-square-app:docker-v1",
+      "entrypoint": [
+        "python",
+        "-m",
+        "deploy.docker.operator"
+      ],
+      "command": [
+        "tickets"
+      ],
+      "volumes": [
+        {
+          "type": "volume",
+          "source": "app_secrets",
+          "target": "/run/market/marketplace",
+          "read_only": true,
+          "volume": {
+            "nocopy": true
+          }
+        },
+        {
+          "type": "volume",
+          "source": "app_data",
+          "target": "/var/lib/market",
+          "read_only": false,
+          "volume": {
+            "nocopy": true
+          }
+        },
+        {
+          "type": "volume",
+          "source": "operator_secrets",
+          "target": "/operator",
+          "read_only": false,
+          "volume": {
+            "nocopy": true
+          }
+        }
+      ]
+    },
+    "maintenance": {
+      "platform": "linux/amd64",
+      "read_only": true,
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "init": true,
+      "restart": "no",
+      "stop_grace_period": "20s",
+      "ulimits": {
+        "nofile": {
+          "soft": 1024,
+          "hard": 1024
+        },
+        "core": 0
+      },
+      "logging": {
+        "driver": "json-file",
+        "options": {
+          "max-size": "5m",
+          "max-file": "3"
+        }
+      },
+      "user": "0:0",
+      "mem_limit": "2048m",
+      "memswap_limit": "2048m",
+      "cpus": 1,
+      "pids_limit": 64,
+      "tmpfs": [
+        "/tmp:rw,noexec,nosuid,nodev,size=32m,uid=10101,gid=10101,mode=0700"
+      ],
+      "profiles": [
+        "maintenance"
+      ],
+      "network_mode": "none",
+      "cap_add": [
+        "CHOWN",
+        "DAC_OVERRIDE",
+        "FOWNER"
+      ],
+      "image": "market-square-app:docker-v1",
+      "entrypoint": [
+        "python",
+        "-m",
+        "deploy.docker.maintenance"
+      ],
+      "command": [
+        "verify-logs"
+      ],
+      "volumes": [
+        {
+          "type": "volume",
+          "source": "app_secrets",
+          "target": "/state/app-secrets",
+          "read_only": false,
+          "volume": {
+            "nocopy": true
+          }
+        },
+        {
+          "type": "volume",
+          "source": "app_data",
+          "target": "/state/app-data",
+          "read_only": false,
+          "volume": {
+            "nocopy": true
+          }
+        },
+        {
+          "type": "volume",
+          "source": "gateway_secrets",
+          "target": "/state/gateway-secrets",
+          "read_only": false,
+          "volume": {
+            "nocopy": true
+          }
+        },
+        {
+          "type": "volume",
+          "source": "gateway_data",
+          "target": "/state/gateway-data",
+          "read_only": false,
+          "volume": {
+            "nocopy": true
+          }
+        },
+        {
+          "type": "volume",
+          "source": "decoder_secrets",
+          "target": "/state/decoder-secrets",
+          "read_only": false,
+          "volume": {
+            "nocopy": true
+          }
+        },
+        {
+          "type": "volume",
+          "source": "collector_secrets",
+          "target": "/state/collector-secrets",
+          "read_only": false,
+          "volume": {
+            "nocopy": true
+          }
+        },
+        {
+          "type": "volume",
+          "source": "collector_data",
+          "target": "/state/collector-data",
+          "read_only": false,
+          "volume": {
+            "nocopy": true
+          }
+        },
+        {
+          "type": "volume",
+          "source": "edge_secrets",
+          "target": "/state/edge-secrets",
+          "read_only": false,
+          "volume": {
+            "nocopy": true
+          }
+        },
+        {
+          "type": "volume",
+          "source": "operator_secrets",
+          "target": "/state/operator-secrets",
+          "read_only": false,
+          "volume": {
+            "nocopy": true
+          }
+        },
+        {
+          "type": "volume",
+          "source": "clamav_definitions",
+          "target": "/state/clamav-definitions",
+          "read_only": false,
+          "volume": {
+            "nocopy": true
+          }
+        },
+        {
+          "type": "volume",
+          "source": "scanproxy_secrets",
+          "target": "/state/scanproxy-secrets",
+          "read_only": false,
+          "volume": {
+            "nocopy": true
+          }
+        }
+      ]
+    }
+  },
+  "networks": {
+    "edge_app": {
+      "internal": true,
+      "enable_ipv6": false,
+      "ipam": {
+        "config": [
+          {
+            "subnet": "172.30.11.0/24"
+          }
+        ]
+      }
+    },
+    "payments": {
+      "internal": true,
+      "enable_ipv6": false,
+      "ipam": {
+        "config": [
+          {
+            "subnet": "172.30.12.0/24"
+          }
+        ]
+      }
+    },
+    "photos": {
+      "internal": true,
+      "enable_ipv6": false,
+      "ipam": {
+        "config": [
+          {
+            "subnet": "172.30.13.0/24"
+          }
+        ]
+      }
+    },
+    "app_audit": {
+      "internal": true,
+      "enable_ipv6": false,
+      "ipam": {
+        "config": [
+          {
+            "subnet": "172.30.14.0/24"
+          }
+        ]
+      }
+    },
+    "gateway_audit": {
+      "internal": true,
+      "enable_ipv6": false,
+      "ipam": {
+        "config": [
+          {
+            "subnet": "172.30.15.0/24"
+          }
+        ]
+      }
+    },
+    "scanning": {
+      "internal": true,
+      "enable_ipv6": false,
+      "ipam": {
+        "config": [
+          {
+            "subnet": "172.30.16.0/24"
+          }
+        ]
+      }
+    },
+    "ingress": {
+      "enable_ipv6": false
+    },
+    "updates": {
+      "enable_ipv6": false
+    }
+  },
+  "volumes": {
+    "app_secrets": {},
+    "app_data": {},
+    "gateway_secrets": {},
+    "gateway_data": {},
+    "decoder_secrets": {},
+    "collector_secrets": {},
+    "collector_data": {},
+    "edge_secrets": {},
+    "operator_secrets": {},
+    "clamav_definitions": {},
+    "scanproxy_secrets": {}
+  }
+}

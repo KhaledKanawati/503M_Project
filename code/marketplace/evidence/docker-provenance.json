@@ -1,0 +1,350 @@
+{
+  "date": "2026-11-25",
+  "platform": "linux/amd64",
+  "images": {
+    "python": {
+      "repository": "library/python",
+      "tag": "3.11-alpine",
+      "digest": "sha256:7fbad8e4652eae0186429a6f26cf5b23e27e8c6fd7ac4d0cfd7a6988cdeea1e1",
+      "reference": "library/python:3.11-alpine@sha256:7fbad8e4652eae0186429a6f26cf5b23e27e8c6fd7ac4d0cfd7a6988cdeea1e1"
+    },
+    "nginx": {
+      "repository": "library/nginx",
+      "tag": "stable-alpine",
+      "digest": "sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3",
+      "reference": "library/nginx:stable-alpine@sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3"
+    },
+    "clamav": {
+      "repository": "clamav/clamav",
+      "tag": "stable_base",
+      "digest": "sha256:92bf5569b64d3a51cfd5f660b1556b8855e082e0c2e551d1ed7be39304f53d67",
+      "reference": "clamav/clamav:stable_base@sha256:92bf5569b64d3a51cfd5f660b1556b8855e082e0c2e551d1ed7be39304f53d67"
+    }
+  },
+  "wheels": [
+    {
+      "package": "argon2-cffi",
+      "version": "25.1.0",
+      "files": [
+        {
+          "filename": "argon2_cffi-25.1.0-py3-none-any.whl",
+          "sha256": "fdc8b074db390fccb6eb4a3604ae7231f219aa669a2652e0f20e16ba513d5741"
+        }
+      ]
+    },
+    {
+      "package": "argon2-cffi-bindings",
+      "version": "26.2.0",
+      "files": [
+        {
+          "filename": "argon2_cffi_bindings-26.2.0-cp310-abi3-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl",
+          "sha256": "2d475baecbcb506e40ab1cb05a84c9cc913a8950061a4045fd0ec0eb54aa7fa2"
+        },
+        {
+          "filename": "argon2_cffi_bindings-26.2.0-cp310-abi3-musllinux_1_2_x86_64.whl",
+          "sha256": "df0374dd11e703522e9606318640d0cd37824264ae32c888d7f0cb4ce7aa00f1"
+        }
+      ]
+    },
+    {
+      "package": "blinker",
+      "version": "1.9.0",
+      "files": [
+        {
+          "filename": "blinker-1.9.0-py3-none-any.whl",
+          "sha256": "ba0efaa9080b619ff2f3459d1d500c57bddea4a6b424b60a91141db6fd2f08bc"
+        }
+      ]
+    },
+    {
+      "package": "cffi",
+      "version": "2.1.1",
+      "files": [
+        {
+          "filename": "cffi-2.1.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+          "sha256": "34e261f78cb6ceaaa36f42f2613f4380d94d9c759a9c73c769ee6e0247364632"
+        },
+        {
+          "filename": "cffi-2.1.1-cp311-cp311-musllinux_1_2_x86_64.whl",
+          "sha256": "f5cfbc5fe74540d335175b656c725d74d90e3730c626d92575eea35029d9afaa"
+        }
+      ]
+    },
+    {
+      "package": "cheroot",
+      "version": "11.1.2",
+      "files": [
+        {
+          "filename": "cheroot-11.1.2-py3-none-any.whl",
+          "sha256": "0f6c0ba05c00fbc869fb46b1de4ec2384e1d85418ae963d3bc10ae83b688dbfa"
+        }
+      ]
+    },
+    {
+      "package": "click",
+      "version": "8.3.1",
+      "files": [
+        {
+          "filename": "click-8.3.1-py3-none-any.whl",
+          "sha256": "981153a64e25f12d547d3426c367a4857371575ee7ad18df2a6183ab0545b2a6"
+        }
+      ]
+    },
+    {
+      "package": "colorama",
+      "version": "0.4.6",
+      "files": [
+        {
+          "filename": "colorama-0.4.6-py2.py3-none-any.whl",
+          "sha256": "4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6"
+        }
+      ]
+    },
+    {
+      "package": "cryptography",
+      "version": "50.0.2",
+      "files": [
+        {
+          "filename": "cryptography-50.0.2-cp311-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+          "sha256": "630ebfea3bf689d075f82316324ff7433dc447fe6bc1bfc76524b74b4a9567d2"
+        },
+        {
+          "filename": "cryptography-50.0.2-cp311-abi3-manylinux_2_28_x86_64.whl",
+          "sha256": "4061c0079120205fb760c58acab6443e217307dcf05e3702cf970e0689972856"
+        },
+        {
+          "filename": "cryptography-50.0.2-cp311-abi3-manylinux_2_34_x86_64.whl",
+          "sha256": "9dab55f57c74c3cad24c323bacbbd04be4705ba6eb0d92e920b1fc4837ed5079"
+        },
+        {
+          "filename": "cryptography-50.0.2-cp311-abi3-musllinux_1_2_x86_64.whl",
+          "sha256": "85d0d9a31b9098e98534226d5686b47264b95e62ce459dc2e62fdfc809f9fe93"
+        },
+        {
+          "filename": "cryptography-50.0.2-cp39-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+          "sha256": "ee247f5c245c9a2fe7c8e2214e295918838e44e00a45a6718451e4004219e767"
+        },
+        {
+          "filename": "cryptography-50.0.2-cp39-abi3-manylinux_2_28_x86_64.whl",
+          "sha256": "f21e8a22c8605750c7af886bab299a363721264061b4ac0a30efb73cfd58efc5"
+        },
+        {
+          "filename": "cryptography-50.0.2-cp39-abi3-manylinux_2_34_x86_64.whl",
+          "sha256": "1981f1db4630889b9ef7803fadef12b056f428cb6b85c27ba57b774793b6093c"
+        },
+        {
+          "filename": "cryptography-50.0.2-cp39-abi3-musllinux_1_2_x86_64.whl",
+          "sha256": "ce47f66801c20ec6c6632453bb5960fe38939e9306970b48b3a5a26de7745d94"
+        }
+      ]
+    },
+    {
+      "package": "Flask",
+      "version": "3.1.3",
+      "files": [
+        {
+          "filename": "flask-3.1.3-py3-none-any.whl",
+          "sha256": "f4bcbefc124291925f1a26446da31a5178f9483862233b23c0c96a20701f670c"
+        }
+      ]
+    },
+    {
+      "package": "iniconfig",
+      "version": "2.3.1",
+      "files": [
+        {
+          "filename": "iniconfig-2.3.1-py3-none-any.whl",
+          "sha256": "9121e2c1fdb355232495be3194c8dfe87ccc2d5dee45947b78e68f499790d7a7"
+        }
+      ]
+    },
+    {
+      "package": "itsdangerous",
+      "version": "2.2.0",
+      "files": [
+        {
+          "filename": "itsdangerous-2.2.0-py3-none-any.whl",
+          "sha256": "c6242fc49e35958c8b15141343aa660db5fc54d4f13a1db01a3f5891b98700ef"
+        }
+      ]
+    },
+    {
+      "package": "jaraco.functools",
+      "version": "4.6.0",
+      "files": [
+        {
+          "filename": "jaraco_functools-4.6.0-py3-none-any.whl",
+          "sha256": "99e3dc0060c5cbe8fcd1cdb36258e2a65ca40f1566b2033b12abb1bb44dd3c30"
+        }
+      ]
+    },
+    {
+      "package": "Jinja2",
+      "version": "3.1.6",
+      "files": [
+        {
+          "filename": "jinja2-3.1.6-py3-none-any.whl",
+          "sha256": "85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67"
+        }
+      ]
+    },
+    {
+      "package": "MarkupSafe",
+      "version": "3.0.3",
+      "files": [
+        {
+          "filename": "markupsafe-3.0.3-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+          "sha256": "0bf2a864d67e76e5c9a34dc26ec616a66b9888e25e7b9460e1c76d3293bd9dbf"
+        },
+        {
+          "filename": "markupsafe-3.0.3-cp311-cp311-musllinux_1_2_x86_64.whl",
+          "sha256": "f9e130248f4462aaa8e2552d547f36ddadbeaa573879158d721bbd33dfe4743a"
+        }
+      ]
+    },
+    {
+      "package": "more-itertools",
+      "version": "11.2.1",
+      "files": [
+        {
+          "filename": "more_itertools-11.2.1-py3-none-any.whl",
+          "sha256": "35a7377edd1dd6608dcb2cdf534ded55ea32d49448875ad042cd3f879fb1ded0"
+        }
+      ]
+    },
+    {
+      "package": "packaging",
+      "version": "26.3",
+      "files": [
+        {
+          "filename": "packaging-26.3-py3-none-any.whl",
+          "sha256": "d7193f7c8e4e93f444fde0262bf90af30e16fa0ad0ad44cb553c87339b23cd1c"
+        }
+      ]
+    },
+    {
+      "package": "pillow",
+      "version": "13.0.0",
+      "files": [
+        {
+          "filename": "pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+          "sha256": "a625df9a2a5597fa5e5266e01aefc82604bb85d291e3547981e863560d75da6c"
+        },
+        {
+          "filename": "pillow-13.0.0-cp311-cp311-musllinux_1_2_x86_64.whl",
+          "sha256": "f391dc92a015c478745192fe4f2e120c2af2aba18d9fe0616341cbf537599806"
+        }
+      ]
+    },
+    {
+      "package": "pluggy",
+      "version": "1.7.0",
+      "files": [
+        {
+          "filename": "pluggy-1.7.0-py3-none-any.whl",
+          "sha256": "7dd7b0d8832ba3cb632c306926ded123429211b83641b35dc5c41ad2d34f9bec"
+        }
+      ]
+    },
+    {
+      "package": "psycopg",
+      "version": "3.3.9",
+      "files": [
+        {
+          "filename": "psycopg-3.3.9-py3-none-any.whl",
+          "sha256": "d2d7d04a1ce6dab4f5b27316bea3b52585cafa2f2d631e5b09dd69823f5c26f6"
+        }
+      ]
+    },
+    {
+      "package": "psycopg-binary",
+      "version": "3.3.9",
+      "files": [
+        {
+          "filename": "psycopg_binary-3.3.9-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+          "sha256": "0953c1b94c73f97efce5b8fb1dad85cf5e4085b94902e439e27e6805ebc8be99"
+        },
+        {
+          "filename": "psycopg_binary-3.3.9-cp311-cp311-musllinux_1_2_x86_64.whl",
+          "sha256": "b2582957ef09a0315fab23cab6ff6445ad73b850bd951a936abec58cb2f3f86e"
+        }
+      ]
+    },
+    {
+      "package": "pycparser",
+      "version": "3.12",
+      "files": [
+        {
+          "filename": "pycparser-3.12-py3-none-any.whl",
+          "sha256": "a076f3f489b39b43ed13563a1dafe42447445bec2e294154ec5c57fcdda4c85e"
+        }
+      ]
+    },
+    {
+      "package": "Pygments",
+      "version": "2.21.0",
+      "files": [
+        {
+          "filename": "pygments-2.21.0-py3-none-any.whl",
+          "sha256": "2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9"
+        }
+      ]
+    },
+    {
+      "package": "PyOTP",
+      "version": "2.12.0",
+      "files": [
+        {
+          "filename": "pyotp-2.12.0-py3-none-any.whl",
+          "sha256": "d66830ab614e857c1e1b810b80384bcf7d437972f1e96625686e128e2e17ff83"
+        }
+      ]
+    },
+    {
+      "package": "pytest",
+      "version": "9.1.1",
+      "files": [
+        {
+          "filename": "pytest-9.1.1-py3-none-any.whl",
+          "sha256": "37a86b45efb9a47a61a36449063e8e18d0cab3161329fc099eb21783169c4f0c"
+        }
+      ]
+    },
+    {
+      "package": "typing_extensions",
+      "version": "4.16.0",
+      "files": [
+        {
+          "filename": "typing_extensions-4.16.0-py3-none-any.whl",
+          "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8"
+        }
+      ]
+    },
+    {
+      "package": "tzdata",
+      "version": "2026.6",
+      "files": [
+        {
+          "filename": "tzdata-2026.6-py2.py3-none-any.whl",
+          "sha256": "0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec"
+        }
+      ]
+    },
+    {
+      "package": "Werkzeug",
+      "version": "3.1.9",
+      "files": [
+        {
+          "filename": "werkzeug-3.1.9-py3-none-any.whl",
+          "sha256": "6392e50c78460ba618e5b21f08a71f59c99ce99cdc6cf6e3dd7e6ccca8754fab"
+        }
+      ]
+    }
+  ],
+  "note": "Image references lock upstream bytes, not freedom from advisories. Rebuild and scan images before release.",
+  "build_fixes": {
+    "zlib": "1.4-r0",
+    "krb5-libs": "1.22.3-r0",
+    "runtime_build_tools": "pip, setuptools and wheel removed"
+  }
+}

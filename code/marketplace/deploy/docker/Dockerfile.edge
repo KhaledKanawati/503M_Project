@@ -1,0 +1,6 @@
+FROM library/nginx:stable-alpine@sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3
+USER 0:0
+RUN apk add --no-cache --upgrade zlib=1.4-r0
+COPY deploy/docker/start-edge.sh /start-edge.sh
+USER 10105:10105
+ENTRYPOINT ["/bin/sh", "/start-edge.sh"]

@@ -1,0 +1,165 @@
+{
+  "date": "2026-11-25",
+  "diagram": "diagrams/docker-deployment.png",
+  "diagram_source": "diagrams/docker-deployment.mmd",
+  "flows": [
+    "DF01",
+    "DF02",
+    "DF03",
+    "DF04",
+    "DF05",
+    "DF06",
+    "DF07",
+    "DF08",
+    "DF09",
+    "DF10",
+    "DF11",
+    "DF12"
+  ],
+  "risks": [
+    {
+      "id": "DC01",
+      "threat": "Accidentally exposed backend ports",
+      "controls": "Only Nginx publishes 127.0.0.1 ports. Other services have no host bindings; application proxy proof remains mandatory.",
+      "evidence": "Compose and real port/peer probes",
+      "test": "tests/test_docker.py::test_compose_enforces_layered_isolation_and_bounded_resources",
+      "status": "Implemented and tested with stated limits"
+    },
+    {
+      "id": "DC02",
+      "threat": "Reading another service database or keys",
+      "controls": "Distinct UIDs and named volumes; own secret mount is read-only. App cannot mount the gateway DB or collector signing key.",
+      "evidence": "Real UID, file mode and mount checks",
+      "test": "tests/test_docker.py::test_bootstrap_preserves_state_and_separates_keys",
+      "status": "Implemented and tested with stated limits"
+    },
+    {
+      "id": "DC03",
+      "threat": "Forged service traffic or spoofed forwarding headers",
+      "controls": "Verified TLS identity, fixed service destinations, exact peer addresses and purpose-specific MACs. Proxy alone sets the client IP.",
+      "evidence": "Peer, MAC, replay and TLS cases",
+      "test": "tests/test_docker.py::test_internal_peer_is_not_a_substitute_for_hmac_or_tls",
+      "status": "Implemented and tested with stated limits"
+    },
+    {
+      "id": "DC04",
+      "threat": "Root or host privilege escalation",
+      "controls": "Nonroot runtime, all capabilities dropped, no-new-privileges, default seccomp and no Docker socket, host bind or host PID/network namespace.",
+      "evidence": "Real process/kernel configuration",
+      "test": "tests/test_docker.py::test_compose_enforces_layered_isolation_and_bounded_resources",
+      "status": "Implemented and tested with stated limits"
+    },
+    {
+      "id": "DC05",
+      "threat": "Changing executable files or filling temporary storage",
+      "controls": "Read-only application root and keys; noexec/nosuid/nodev tmpfs with fixed size. All Nginx module buffers use this bounded space.",
+      "evidence": "Read-only mounts and startup tests",
+      "test": "tests/test_docker.py::test_bootstrap_preserves_state_and_separates_keys",
+      "status": "Implemented and tested with stated limits"
+    },
+    {
+      "id": "DC06",
+      "threat": "Malicious image decoder input",
+      "controls": "Raw scan, isolated limited child, raster rebuild and rescan; finite bytes/pixels/slots/time. Decoder UID cannot read other roles. A compromised decoder can still access its own role material.",
+      "evidence": "Upload/EICAR and hard-limit cases",
+      "test": "tests/test_docker.py::test_linux_worker_limits_lower_both_hard_and_soft_bounds",
+      "status": "Implemented and tested with stated limits"
+    },
+    {
+      "id": "DC07",
+      "threat": "Scanner impersonation or unsafe scan result",
+      "controls": "TLS/MAC relay has separate files and UID. Raw ClamAV port stays namespace-loopback; ambiguous replies, malware, stale definitions and outages fail closed.",
+      "evidence": "Real EICAR and outage/recovery",
+      "test": "tests/test_docker.py::test_scan_relay_keeps_plain_clamav_local_and_requires_peer_mac_tls",
+      "status": "Implemented and tested with stated limits"
+    },
+    {
+      "id": "DC08",
+      "threat": "Lateral movement or arbitrary outbound fetching",
+      "controls": "Six internal links, no caller-selected destination, fixed TLS identities and peer checks. Backend TCP and external DNS probes are denied. Edge/updater have distinct ingress/update roles.",
+      "evidence": "Actual cross-network/egress probes",
+      "test": "tests/test_docker.py::test_deployment_destinations_cannot_become_arbitrary_fetches",
+      "status": "Implemented and tested with stated limits"
+    },
+    {
+      "id": "DC09",
+      "threat": "Memory, CPU, process or password-work exhaustion",
+      "controls": "Finite cgroups, bounded WSGI queues/threads, Argon2-aware worker count, rate budgets and limited restarts. Twenty-four login attempts preserve ordinary reads.",
+      "evidence": "Cgroups and real login load",
+      "test": "tests/test_docker.py::test_wsgi_pool_rejects_unbounded_or_invalid_concurrency",
+      "status": "Implemented and tested with stated limits"
+    },
+    {
+      "id": "DC10",
+      "threat": "One producer forging another audit source",
+      "controls": "Separate app/gateway MAC channels and peer links. Collector assigns producer and alone holds its signing key. External checkpoints still protect against complete trusted rollback.",
+      "evidence": "Separate-channel and chain checks",
+      "test": "tests/test_docker.py::test_separate_audit_channels_cannot_forge_another_producer",
+      "status": "Implemented and tested with stated limits"
+    },
+    {
+      "id": "DC11",
+      "threat": "Leaked workstation files in an image or ZIP",
+      "controls": "Build-context allowlist; runtime, docker-runtime, installed tools, virtualenv, keys and DBs excluded. Private state is generated only in volumes.",
+      "evidence": "Context/package hashes and source gate",
+      "test": "tests/test_docker.py::test_base_images_and_linux_dependencies_are_pinned_without_windows_packages",
+      "status": "Implemented and tested with stated limits"
+    },
+    {
+      "id": "DC12",
+      "threat": "Vulnerable dependencies or mutable image tags",
+      "controls": "Digest-pinned bases, hash-locked wheels, vendor zlib/Kerberos fixes and removal of runtime build tools. All three final images have zero findings in the dated local scan.",
+      "evidence": "Trivy and Python advisory files",
+      "test": "tests/test_docker.py::test_base_images_and_linux_dependencies_are_pinned_without_windows_packages",
+      "status": "Implemented and tested with stated limits"
+    },
+    {
+      "id": "DC13",
+      "threat": "Lost keys, partial setup or stale edge rules",
+      "controls": "Never reseed nonempty unknown state. Key hashes/ownership and edge revision are verified. Reviewed offline refresh applies current rules and updates the checkpoint.",
+      "evidence": "Restart/tamper/refresh cases",
+      "test": "tests/test_docker.py::test_existing_docker_state_refuses_stale_edge_rules_until_explicit_refresh",
+      "status": "Implemented and tested with stated limits"
+    },
+    {
+      "id": "DC14",
+      "threat": "Backup disclosure, tampering or destructive restore",
+      "controls": "Argon2id plus AES-GCM, bounded strict paths and new empty target volumes. Passphrase stays off argv. Restore revokes sessions, pending proofs and recovery material.",
+      "evidence": "Real encrypted round trip and negatives",
+      "test": "tests/test_docker.py::test_docker_backup_is_authenticated_and_restore_never_overwrites",
+      "status": "Implemented and tested with stated limits"
+    },
+    {
+      "id": "DC15",
+      "threat": "Rotation breaking identity, payment retry or old data",
+      "controls": "Offline PII/lookup migrations retain versions and verify fingerprints; service/TLS changes update all participants. Restored deployment completes a new payment.",
+      "evidence": "Real rotations and post-restore API",
+      "test": "tests/test_docker.py::test_docker_offline_rotation_keeps_accounts_decryptable_and_updates_checkpoint",
+      "status": "Implemented and tested with stated limits"
+    },
+    {
+      "id": "DC16",
+      "threat": "Lost staff factor or misuse of maintenance",
+      "controls": "Recovery codes and explicit local offline reset revoke old factors/sessions. Networkless operator tools are distinct from Admin business APIs and require Docker authority.",
+      "evidence": "Real reset and MFA reenrollment",
+      "test": "tests/test_docker.py::test_docker_lost_factor_recovery_uses_private_ticket_store",
+      "status": "Implemented and tested with stated limits"
+    },
+    {
+      "id": "DC17",
+      "threat": "Browser/media confusion or untrusted local certificate",
+      "controls": "Canonical storefront and separate cookie-free media hostname, scoped signed previews, strict headers and verified backend TLS. Browser CA import is an explicit user step.",
+      "evidence": "Chrome, media and CA checks",
+      "test": "tests/test_docker.py::test_docker_restore_revokes_sessions_and_used_recovery_material",
+      "status": "Implemented and tested with stated limits"
+    },
+    {
+      "id": "DC18",
+      "threat": "Trusted host, shared kernel, persistent growth or unresolved business risk",
+      "controls": "Host/Docker admin remains trusted. Monitor VM disk and archive signed logs. Per-volume quotas, full D34 reconciliation, D31 retention/deletion and capability theft limits are not claimed solved.",
+      "evidence": "Residual risk and operator procedure",
+      "test": "tests/test_docker.py::test_compose_enforces_layered_isolation_and_bounded_resources",
+      "status": "Partial / trust boundary"
+    }
+  ]
+}

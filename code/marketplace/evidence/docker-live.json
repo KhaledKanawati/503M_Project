@@ -1,0 +1,418 @@
+{
+  "docker_live": "passed",
+  "project": "market-square-check-9060fe1105",
+  "runtime_controls": {
+    "marketplace": {
+      "uid": 10101,
+      "readonly_root": true,
+      "capabilities_dropped": true,
+      "no_new_privileges": true,
+      "memory_bytes": 805306368,
+      "cpu_nanos": 1000000000,
+      "pids": 64,
+      "no_host_bind_mounts": true,
+      "published_ports": {}
+    },
+    "gateway": {
+      "uid": 10102,
+      "readonly_root": true,
+      "capabilities_dropped": true,
+      "no_new_privileges": true,
+      "memory_bytes": 402653184,
+      "cpu_nanos": 1000000000,
+      "pids": 64,
+      "no_host_bind_mounts": true,
+      "published_ports": {}
+    },
+    "decoder": {
+      "uid": 10103,
+      "readonly_root": true,
+      "capabilities_dropped": true,
+      "no_new_privileges": true,
+      "memory_bytes": 805306368,
+      "cpu_nanos": 1000000000,
+      "pids": 64,
+      "no_host_bind_mounts": true,
+      "published_ports": {}
+    },
+    "collector": {
+      "uid": 10104,
+      "readonly_root": true,
+      "capabilities_dropped": true,
+      "no_new_privileges": true,
+      "memory_bytes": 268435456,
+      "cpu_nanos": 1000000000,
+      "pids": 64,
+      "no_host_bind_mounts": true,
+      "published_ports": {}
+    },
+    "scanproxy": {
+      "uid": 10107,
+      "readonly_root": true,
+      "capabilities_dropped": true,
+      "no_new_privileges": true,
+      "memory_bytes": 268435456,
+      "cpu_nanos": 1000000000,
+      "pids": 64,
+      "no_host_bind_mounts": true,
+      "published_ports": {}
+    },
+    "edge": {
+      "uid": 10105,
+      "readonly_root": true,
+      "capabilities_dropped": true,
+      "no_new_privileges": true,
+      "memory_bytes": 134217728,
+      "cpu_nanos": 500000000,
+      "pids": 32,
+      "no_host_bind_mounts": true,
+      "published_ports": {
+        "8080/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "8080"
+          }
+        ],
+        "8443/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "8443"
+          }
+        ],
+        "8444/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "8444"
+          }
+        ]
+      }
+    },
+    "scanner": {
+      "uid": 10106,
+      "readonly_root": true,
+      "capabilities_dropped": true,
+      "no_new_privileges": true,
+      "memory_bytes": 3221225472,
+      "cpu_nanos": 1500000000,
+      "pids": 64,
+      "no_host_bind_mounts": true,
+      "published_ports": {}
+    },
+    "updater": {
+      "uid": 10106,
+      "readonly_root": true,
+      "capabilities_dropped": true,
+      "no_new_privileges": true,
+      "memory_bytes": 3221225472,
+      "cpu_nanos": 1500000000,
+      "pids": 64,
+      "no_host_bind_mounts": true,
+      "published_ports": {}
+    }
+  },
+  "api_checks": [
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/accounts",
+      "status": 401
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/products",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/products?q=%27%20OR%201%3D1--",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/auth/csrf",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/auth/csrf",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/auth/csrf",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/auth/csrf",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "status": 202
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/mfa/enroll",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/mfa/verify",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/auth/csrf",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "status": 202
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/mfa/enroll",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/mfa/verify",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/admin/bootstrap",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/finance/payments",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/accounts",
+      "status": 403
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/finance/coupons",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/accounts",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/seller/products",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/products/0b342d7463ed4132a768ce597dc421d3",
+      "status": 404
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/seller/products/0b342d7463ed4132a768ce597dc421d3",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/seller/products/0b342d7463ed4132a768ce597dc421d3",
+      "status": 404
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/seller/products/0b342d7463ed4132a768ce597dc421d3/photo",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/media/.eJwNyjESAjEIBdC7UFssfAKJt2EDmbFxHVcrx7vrq9-HHs8j3_NFV9p2qKSroVIZEm59VhueU4UTdKGzzvN23P8ZAaiqbM1cWwQrt76WcfcxJsOgoyQHImZj1IhdTWIBPrtV0PcHRFQhog.awb1rA.LmzCy2NTnTsgPEC0Xi2PdT4_qBnL7dcxtqDb2RIM45k",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/media/.eJwNyjESAjEIBdC7UFssfAKJt2EDmbFxHVcrx7vrq9-HHs8j3_NFV9p2qKSroVIZEm59VhueU4UTdKGzzvN23P8ZAaiqbM1cWwQrt76WcfcxJsOgoyQHImZj1IhdTWIBPrtV0PcHRFQhog.awb1rA.LmzCy2NTnTsgPEC0Xi2PdT4_qBnL7dcxtqDb2RIM45kX",
+      "status": 404
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/seller/products/0b342d7463ed4132a768ce597dc421d3/publish",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/products/0b342d7463ed4132a768ce597dc421d3",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/seller/products",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/seller/products/274519a569c44922973f42ee34fe8a89/publish",
+      "status": 403
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/admin/accounts/415f1f1f2a9f4e54b0aa9f6c5943e42e/verify",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/seller/products/274519a569c44922973f42ee34fe8a89/publish",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/finance/coupons",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/checkout/quote",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/checkout",
+      "status": 403
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/checkout",
+      "status": 400
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/checkout",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/checkout",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/checkout",
+      "status": 409
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/orders/d2070d1bfd474c7baa7945168d49b5cc/deliver",
+      "status": 409
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/seller/orders/d2070d1bfd474c7baa7945168d49b5cc/ship",
+      "status": 404
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/seller/orders/d2070d1bfd474c7baa7945168d49b5cc/ship",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/seller/orders/d2070d1bfd474c7baa7945168d49b5cc/ship",
+      "status": 409
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/orders/d2070d1bfd474c7baa7945168d49b5cc/deliver",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/products/0b342d7463ed4132a768ce597dc421d3",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/checkout",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/products/0b342d7463ed4132a768ce597dc421d3",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/finance/payments",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/logout",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/media/.eJwNyjESAjEIBdC7UFssfAKJt2EDmbFxHVcrx7vrq9-HHs8j3_NFV9p2qKSroVIZEm59VhueU4UTdKGzzvN23P8ZAaiqbM1cWwQrt76WcfcxJsOgoyQHImZj1IhdTWIBPrtV0PcHRFQhog.awb1rA.LmzCy2NTnTsgPEC0Xi2PdT4_qBnL7dcxtqDb2RIM45k",
+      "status": 404
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/orders",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/products",
+      "status": 200
+    }
+  ],
+  "browser": "passed (staff MFA is covered by the API verifier)",
+  "concurrent_login_statuses": [
+    429,
+    429,
+    401,
+    401,
+    429,
+    401,
+    401,
+    401,
+    401,
+    429,
+    401,
+    401,
+    429,
+    429,
+    429,
+    429,
+    429,
+    429,
+    429,
+    429,
+    429,
+    429,
+    429,
+    429
+  ],
+  "date": "2026-11-25"
+}

@@ -1,0 +1,16 @@
+{
+  "date": "2026-11-25",
+  "encrypted_backup": "passed",
+  "tamper_rejection": "passed",
+  "overwrite_refused": "passed",
+  "counts_preserved": {
+    "users": 6,
+    "orders": 2,
+    "payments": 2
+  },
+  "restored_sessions_and_recovery_revoked": true,
+  "offline_pii_lookup_service_tls_rotation": "passed",
+  "signed_log_verification": "passed",
+  "lost_factor_reset_and_reenrollment": "passed",
+  "post_restore_registration_checkout_and_finance_api": "passed"
+}

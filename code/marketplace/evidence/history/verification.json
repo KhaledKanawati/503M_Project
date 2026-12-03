@@ -1,0 +1,89 @@
+{
+  "date": "2026-11-20",
+  "timezone": "Asia/Beirut",
+  "platform": "Windows x64 CPython 3.11",
+  "pytest": {
+    "command": "python -m pytest -q --tb=short -p no:cacheprovider --junitxml=evidence/pytest.xml",
+    "passed": 336,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 162.15,
+    "warnings": {
+      "count": 2,
+      "reason": "Deliberate negative TLS 1.1 downgrade test uses a deprecated Python protocol enum."
+    }
+  },
+  "browser": {
+    "result": "passed",
+    "engine": "Installed Google Chrome driven by Playwright",
+    "cases": [
+      "loaded product images",
+      "upload/remove/replace",
+      "XSS literal rendering",
+      "product details",
+      "cart",
+      "account panels",
+      "declined and approved checkout",
+      "shipping and delivery",
+      "staff operator ticket and TOTP enrollment",
+      "single-use recovery display",
+      "no cookies or authorization on media requests"
+    ],
+    "local_certificate_exception": "Only isolated browser contexts accept local test certificates. Python live clients independently verify TLS certificates."
+  },
+  "real_services": [
+    "Nginx 1.31.9",
+    "ClamAV 1.5.5 with official signed definitions and EICAR rejection",
+    "authenticated decoder broker",
+    "Ed25519 audit collector",
+    "TLS PostgreSQL 18.7 disposable cluster with restricted roles"
+  ],
+  "launcher": {
+    "result": "passed",
+    "mode": "Fresh disposable runtime through run.py",
+    "checks": [
+      "HTTPS catalog 200",
+      "Finance login with MFA then payments 200",
+      "separate localhost media origin",
+      "Ctrl+C shutdown",
+      "temporary public ports closed"
+    ]
+  },
+  "native_preparation": {
+    "layout": "Prepared in disposable workspace staging",
+    "python_runtime_imports": "passed",
+    "powershell_syntax": "passed",
+    "installer_preview": "passed",
+    "installed": false,
+    "effective_identity_egress_acl_volume_tests": "Not run; administrator activation explicitly deferred by user."
+  },
+  "advisories": {
+    "dependency-audit.json": {
+      "packages": 23,
+      "known_advisories": 0
+    },
+    "test-dependency-audit.json": {
+      "packages": 28,
+      "known_advisories": 0
+    },
+    "security-toolchain-audit.json": {
+      "packages": 54,
+      "known_advisories": 0
+    }
+  },
+  "deferred": [
+    "Docker",
+    "BitLocker",
+    "Administrator Windows service/account/firewall/bounded-volume activation",
+    "Migration of the live SQLite store to optional PostgreSQL",
+    "Browser CA trust decision"
+  ],
+  "limits": [
+    "Finite tests establish listed scenarios, not immunity to every exploit.",
+    "Normal local processes still share the operator Windows identity.",
+    "Native installer requires future effective-permission and egress/volume testing before activation.",
+    "External audit checkpoints/archive and operator alert review are operational responsibilities.",
+    "Known gateway/database crash window remains decision D34."
+  ]
+}

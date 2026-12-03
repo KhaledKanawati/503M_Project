@@ -1,0 +1,8 @@
+{
+  "date": "2026-11-27",
+  "plain_compose_cold_start": "passed",
+  "plain_compose_rebuild_restart": "passed",
+  "new_demo_product_preserved": true,
+  "private_service_runtime_probes": "passed",
+  "command": "docker compose up --build -d --wait --wait-timeout 1200"
+}

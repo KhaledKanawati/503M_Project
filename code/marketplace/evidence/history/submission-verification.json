@@ -1,0 +1,41 @@
+{
+  "date": "2026-11-21",
+  "timezone": "Asia/Beirut",
+  "platform": "Windows x64 CPython 3.11",
+  "pytest": {
+    "command": "python -m pytest -q --tb=short -p no:cacheprovider --junitxml=evidence/pytest-submission.xml",
+    "passed": 337,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds_reported_by_pytest": 187.97,
+    "warnings": "Two expected DeprecationWarnings from the deliberate TLS 1.1 rejection test."
+  },
+  "investigation": {
+    "initial_result": "335 passed, 1 failed; preserved in pytest-submission-before-fix.xml",
+    "finding": "Noncanonical Base64 signature spellings could decode to the same authenticated bytes. This did not allow changing the signed product/session data.",
+    "fix": "Reject noncanonical or non-SHA256-size media signature encoding before timed-signature verification.",
+    "regression": "All three unused-pad-bit aliases, added padding and a genuinely changed signature are rejected; valid tokens still work.",
+    "focused_result": "4 passed, including the live upload/scanner/media/MFA integration tests."
+  },
+  "documents": {
+    "current_threat_model": "THREAT_MODEL.docx, 21 November 2026",
+    "illustrated_report": "COMPLETE_REPORT.docx, 20 November snapshot with 21 November submission addendum",
+    "screenshots": "25 clean live captures from 20 November, retained without a claim of recapture"
+  },
+  "route_inventory": {
+    "paths": 37,
+    "operations_including_head": 60,
+    "internal_endpoints_documented_separately": 3
+  },
+  "deferred": [
+    "Docker",
+    "BitLocker",
+    "Native Windows service/account/firewall/volume activation",
+    "Live SQLite-to-PostgreSQL migration"
+  ],
+  "limits": [
+    "Known D34 cross-database payment crash window lacks full automatic reconciliation.",
+    "Local signed audit history needs external checkpoints against total rollback."
+  ]
+}

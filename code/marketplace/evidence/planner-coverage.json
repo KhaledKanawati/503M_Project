@@ -1,0 +1,2424 @@
+{
+  "date": "2026-11-24",
+  "source_documents": [
+    {
+      "file": "Marketplace_Implementation_Security_Planner.docx",
+      "sha256": "4743edd476542f4fe52d35263e1cc25b33c96deeb9261134953552589eecbd74"
+    },
+    {
+      "file": "Marketplace_Comprehensive_Threat_Model.docx",
+      "sha256": "75107e08cae44b92ff5967e9a1642f857cdd6b66ddac7de422020bcbd01835c2"
+    }
+  ],
+  "scope": "Proposed planner reconciled with actual Windows deployment; prior user Docker/admin/BitLocker deferrals retained.",
+  "features": [
+    {
+      "id": "R01",
+      "feature": "Register Buyer (name, email, phone, password)",
+      "scope": "Required",
+      "status": "Verified",
+      "assessment": "Implemented in the existing application; mapped functional/security tests and browser/terminal evidence cover the behavior.",
+      "test": "test_accounts.py::test_registration_allowlist_and_duplicate_generic"
+    },
+    {
+      "id": "R02",
+      "feature": "Login, logout, change own password",
+      "scope": "Required",
+      "status": "Verified",
+      "assessment": "Implemented in the existing application; mapped functional/security tests and browser/terminal evidence cover the behavior.",
+      "test": "test_accounts.py::test_password_reauth_changes_only_self_and_revokes_sessions"
+    },
+    {
+      "id": "R03",
+      "feature": "Buyer applies for Seller; Unverified initially",
+      "scope": "Required",
+      "status": "Verified",
+      "assessment": "Implemented in the existing application; mapped functional/security tests and browser/terminal evidence cover the behavior.",
+      "test": "test_catalog.py::test_buyer_can_apply_once_and_keeps_buyer_role"
+    },
+    {
+      "id": "R04",
+      "feature": "Seeded admin first-login forced email/password change",
+      "scope": "Required",
+      "status": "Verified",
+      "assessment": "Implemented in the existing application; mapped functional/security tests and browser/terminal evidence cover the behavior.",
+      "test": "test_accounts.py::test_bootstrap_gate_role_separation_and_suspension"
+    },
+    {
+      "id": "R05",
+      "feature": "Verify sellers; suspend / reactivate accounts",
+      "scope": "Required",
+      "status": "Verified",
+      "assessment": "Implemented in the existing application; mapped functional/security tests and browser/terminal evidence cover the behavior.",
+      "test": "test_accounts.py::test_bootstrap_gate_role_separation_and_suspension"
+    },
+    {
+      "id": "R06",
+      "feature": "Finance Officer seeded, never self-registers",
+      "scope": "Required",
+      "status": "Verified",
+      "assessment": "Implemented in the existing application; mapped functional/security tests and browser/terminal evidence cover the behavior.",
+      "test": "test_checkout.py::test_finance_and_admin_matrix_and_coupon_bounds"
+    },
+    {
+      "id": "R07",
+      "feature": "Public browse/search Published products",
+      "scope": "Required",
+      "status": "Verified",
+      "assessment": "Implemented in the existing application; mapped functional/security tests and browser/terminal evidence cover the behavior.",
+      "test": "test_planner_contract.py::test_catalog_read_budget_resists_forwarding_spoof_and_recovers"
+    },
+    {
+      "id": "R08",
+      "feature": "Seller creates/edits Draft and Published products",
+      "scope": "Required",
+      "status": "Verified",
+      "assessment": "Implemented in the existing application; mapped functional/security tests and browser/terminal evidence cover the behavior.",
+      "test": "test_catalog.py::test_p1_and_p2_draft_ownership_and_publish_fail_closed"
+    },
+    {
+      "id": "R09",
+      "feature": "Single-seller cart with shipping address",
+      "scope": "Required",
+      "status": "Verified",
+      "assessment": "Implemented in the existing application; mapped functional/security tests and browser/terminal evidence cover the behavior.",
+      "test": "test_checkout.py::test_checkout_p3_mixed_sellers_draft_and_suspension"
+    },
+    {
+      "id": "R10",
+      "feature": "Preview one optional coupon and discounted total",
+      "scope": "Required",
+      "status": "Verified",
+      "assessment": "Implemented in the existing application; mapped functional/security tests and browser/terminal evidence cover the behavior.",
+      "test": "test_planner_contract.py::test_contextual_error_contract_and_normal_actions"
+    },
+    {
+      "id": "R11",
+      "feature": "Immediate charged checkout; Paid or Failed order",
+      "scope": "Required",
+      "status": "Verified",
+      "assessment": "Implemented in the existing application; mapped functional/security tests and browser/terminal evidence cover the behavior.",
+      "test": "test_checkout.py::test_decline_does_not_consume_then_signed_approval_and_no_reuse"
+    },
+    {
+      "id": "R12",
+      "feature": "Separate gateway simulator: exact TEST labels",
+      "scope": "Required",
+      "status": "Verified",
+      "assessment": "Implemented in the existing application; mapped functional/security tests and browser/terminal evidence cover the behavior.",
+      "test": "test_gateway.py::test_gateway_validates_signed_request"
+    },
+    {
+      "id": "R13",
+      "feature": "Idempotent charge and verified amount/currency",
+      "scope": "Required",
+      "status": "Verified",
+      "assessment": "Implemented in the existing application; mapped functional/security tests and browser/terminal evidence cover the behavior.",
+      "test": "test_gateway.py::test_gateway_idempotency_concurrent_replay_and_payload_binding"
+    },
+    {
+      "id": "R14",
+      "feature": "Update stock only on approved payment",
+      "scope": "Required",
+      "status": "Verified",
+      "assessment": "Implemented in the existing application; mapped functional/security tests and browser/terminal evidence cover the behavior.",
+      "test": "test_planner_contention.py::test_twenty_concurrent_stock_coupon_and_retry_contenders"
+    },
+    {
+      "id": "R15",
+      "feature": "Finance creates percent/fixed coupons, dates, max usage",
+      "scope": "Required",
+      "status": "Verified",
+      "assessment": "Implemented in the existing application; mapped functional/security tests and browser/terminal evidence cover the behavior.",
+      "test": "test_checkout.py::test_finance_and_admin_matrix_and_coupon_bounds"
+    },
+    {
+      "id": "R16",
+      "feature": "Atomic one-per-user and global coupon usage",
+      "scope": "Required",
+      "status": "Verified",
+      "assessment": "Implemented in the existing application; mapped functional/security tests and browser/terminal evidence cover the behavior.",
+      "test": "test_planner_contention.py::test_twenty_concurrent_stock_coupon_and_retry_contenders"
+    },
+    {
+      "id": "R17",
+      "feature": "Buyer views own orders, confirms Delivered",
+      "scope": "Required",
+      "status": "Verified",
+      "assessment": "Implemented in the existing application; mapped functional/security tests and browser/terminal evidence cover the behavior.",
+      "test": "test_checkout.py::test_order_state_machine_and_all_order_views_are_scoped"
+    },
+    {
+      "id": "R18",
+      "feature": "Seller views own product orders; marks Shipped",
+      "scope": "Required",
+      "status": "Verified",
+      "assessment": "Implemented in the existing application; mapped functional/security tests and browser/terminal evidence cover the behavior.",
+      "test": "test_checkout.py::test_order_state_machine_and_all_order_views_are_scoped"
+    },
+    {
+      "id": "R19",
+      "feature": "RBAC matrix + P1-P4 ABAC in central module",
+      "scope": "Required",
+      "status": "Verified",
+      "assessment": "Implemented in the existing application; mapped functional/security tests and browser/terminal evidence cover the behavior.",
+      "test": "test_slide_access.py::test_slide_force_browse_and_role_escalation_matrix"
+    },
+    {
+      "id": "R20",
+      "feature": "Log all auth attempts, authorization decisions, payments, order transitions, admin changes",
+      "scope": "Required",
+      "status": "Verified",
+      "assessment": "Implemented in the existing application; mapped functional/security tests and browser/terminal evidence cover the behavior.",
+      "test": "test_planner_contract.py::test_policy_target_and_committed_coupon_audit"
+    },
+    {
+      "id": "R21",
+      "feature": "OpenAPI for every endpoint; staff API-only",
+      "scope": "Required",
+      "status": "Verified",
+      "assessment": "Implemented in the existing application; mapped functional/security tests and browser/terminal evidence cover the behavior.",
+      "test": "test_surface.py::test_complete_openapi_inventory_and_policy_bindings"
+    },
+    {
+      "id": "R22",
+      "feature": "One-command Compose + seed/test scenarios",
+      "scope": "Required",
+      "status": "Verified",
+      "assessment": "Docker Compose now supplies one-command launch through python docker.py start, with tested initialization, seed fixtures and checks.",
+      "test": "test_docker.py::test_compose_enforces_layered_isolation_and_bounded_resources"
+    },
+    {
+      "id": "H01",
+      "feature": "Nginx HTTPS reverse proxy to Gunicorn loopback/private network",
+      "scope": "Recommended",
+      "status": "Equivalent",
+      "assessment": "Nginx fronts bounded loopback HTTPS Cheroot on Windows; Linux Gunicorn is not required. Nginx request and app budgets now both apply.",
+      "test": "test_nginx.py::test_nginx_private_backends_reject_bypass_and_spoofed_proxy_headers"
+    },
+    {
+      "id": "H02",
+      "feature": "Server-side opaque sessions in Redis/DB",
+      "scope": "Recommended",
+      "status": "Verified",
+      "assessment": "Implemented in the existing application; mapped functional/security tests and browser/terminal evidence cover the behavior.",
+      "test": "test_accounts.py::test_auth_cookie_fixation_expiry_logout_and_forgery"
+    },
+    {
+      "id": "H03",
+      "feature": "Structured audit logs + alerts + correlation IDs",
+      "scope": "Recommended",
+      "status": "Verified",
+      "assessment": "Implemented collector/alerts or purpose-separated HMAC and offline rotation; account isolation, external checkpoints and online overlapping-key IDs remain explicit limits.",
+      "test": "test_operational_security.py::test_signed_audit_detects_edits_tail_truncation_and_restarts"
+    },
+    {
+      "id": "H04",
+      "feature": "HMAC request+response auth for gateway, key rotation plan",
+      "scope": "Recommended",
+      "status": "Verified",
+      "assessment": "Implemented collector/alerts or purpose-separated HMAC and offline rotation; account isolation, external checkpoints and online overlapping-key IDs remain explicit limits.",
+      "test": "test_maintenance.py::test_tls_and_hmac_rotation_change_identities_and_keep_wrapped_recovery"
+    },
+    {
+      "id": "H05",
+      "feature": "CSP, HSTS, CSRF, prepared SQL, limits, scanning",
+      "scope": "Recommended",
+      "status": "Verified",
+      "assessment": "Implemented in the existing application; mapped functional/security tests and browser/terminal evidence cover the behavior.",
+      "test": "test_surface.py::test_secure_headers_and_host_validation"
+    },
+    {
+      "id": "O01",
+      "feature": "Product image upload + secure download",
+      "scope": "Optional - scope gate",
+      "status": "Verified",
+      "assessment": "Previously requested image feature is implemented: authorise, scan, isolated re-encode, scan, atomic DB replacement and signed cookie-free raster reads.",
+      "test": "test_secure_stack.py::test_full_upload_scan_media_and_staff_mfa_through_https"
+    },
+    {
+      "id": "O02",
+      "feature": "Password reset and verification emails",
+      "scope": "Optional - scope gate",
+      "status": "Not applicable",
+      "assessment": "Not implemented or required. No public placeholder route is exposed; do not add a reset/import/export/AI surface merely to test it.",
+      "test": "Absent-capability probes and actual route inventory"
+    },
+    {
+      "id": "O03",
+      "feature": "Analytics/CSV export for seller/finance",
+      "scope": "Optional - scope gate",
+      "status": "Not applicable",
+      "assessment": "Not implemented or required. No public placeholder route is exposed; do not add a reset/import/export/AI surface merely to test it.",
+      "test": "Absent-capability probes and actual route inventory"
+    },
+    {
+      "id": "O04",
+      "feature": "Remote product-image URL importer / webhooks",
+      "scope": "Avoid by default",
+      "status": "Not applicable",
+      "assessment": "Not implemented or required. No public placeholder route is exposed; do not add a reset/import/export/AI surface merely to test it.",
+      "test": "Absent-capability probes and actual route inventory"
+    },
+    {
+      "id": "O05",
+      "feature": "AI product assistant / agent",
+      "scope": "Avoid by default",
+      "status": "Not applicable",
+      "assessment": "Not implemented or required. No public placeholder route is exposed; do not add a reset/import/export/AI surface merely to test it.",
+      "test": "Absent-capability probes and actual route inventory"
+    }
+  ],
+  "controls": [
+    {
+      "id": "C01",
+      "control": "Central deny-by-default RBAC+ABAC",
+      "status": "Verified",
+      "assessment": "Implemented by the current guardrail inventory; see related threat/test rows."
+    },
+    {
+      "id": "C02",
+      "control": "Session revocation & active-account check",
+      "status": "Verified",
+      "assessment": "Implemented by the current guardrail inventory; see related threat/test rows."
+    },
+    {
+      "id": "C03",
+      "control": "Argon2id + session hygiene",
+      "status": "Verified",
+      "assessment": "Implemented by the current guardrail inventory; see related threat/test rows."
+    },
+    {
+      "id": "C04",
+      "control": "CSRF defense",
+      "status": "Verified",
+      "assessment": "Implemented by the current guardrail inventory; see related threat/test rows."
+    },
+    {
+      "id": "C05",
+      "control": "HTML escaping + CSP",
+      "status": "Equivalent",
+      "assessment": "Static HTML and safe DOM textContent replace Jinja rendering; restrictive CSP and browser XSS assertions remain active."
+    },
+    {
+      "id": "C06",
+      "control": "Input schemas and object property allowlists",
+      "status": "Verified",
+      "assessment": "Implemented by the current guardrail inventory; see related threat/test rows."
+    },
+    {
+      "id": "C07",
+      "control": "Parameterized SQL + DB least privilege",
+      "status": "Equivalent",
+      "assessment": "Bound DB-API SQL and fixed identifiers replace SQLAlchemy. Optional restricted PostgreSQL roles tested; SQLite has no runtime server-role grants."
+    },
+    {
+      "id": "C08",
+      "control": "Authoritative pricing and numeric rules",
+      "status": "Verified",
+      "assessment": "Implemented by the current guardrail inventory; see related threat/test rows."
+    },
+    {
+      "id": "C09",
+      "control": "DB-atomic inventory and coupon commit",
+      "status": "Equivalent",
+      "assessment": "SQLite BEGIN IMMEDIATE / PostgreSQL advisory transaction lock serializes checks and guarded writes, rather than per-row SELECT FOR UPDATE. Both backends now have 20-contender coverage."
+    },
+    {
+      "id": "C10",
+      "control": "End-to-end checkout idempotency",
+      "status": "Partial",
+      "assessment": "Completed checkout key/fingerprint and charge uniqueness are tested; full durable changed-cart crash reconciliation remains D34."
+    },
+    {
+      "id": "C11",
+      "control": "Signed gateway messages",
+      "status": "Equivalent",
+      "assessment": "HMAC signs exact canonical JSON plus versioned purpose/path/timestamp; binds key/amount/USD/digest/decision. Exact authenticated replay is intentionally idempotent. Offline rotation replaces active keys; no online key-ID/nonce schema is claimed."
+    },
+    {
+      "id": "C12",
+      "control": "Server-side order state machine",
+      "status": "Verified",
+      "assessment": "Implemented by the current guardrail inventory; see related threat/test rows."
+    },
+    {
+      "id": "C13",
+      "control": "Coupon constraints",
+      "status": "Verified",
+      "assessment": "Implemented by the current guardrail inventory; see related threat/test rows."
+    },
+    {
+      "id": "C14",
+      "control": "Rate limits in edge + app",
+      "status": "Verified",
+      "assessment": "Nginx auth/checkout/catalog request budgets now supplement durable app IP/account budgets, including catalog. Registration/password limits remain app-enforced."
+    },
+    {
+      "id": "C15",
+      "control": "Nginx edge hardening",
+      "status": "Verified",
+      "assessment": "Implemented by the current guardrail inventory; see related threat/test rows."
+    },
+    {
+      "id": "C16",
+      "control": "Private networks / DB separation",
+      "status": "Partial",
+      "assessment": "Private loopback listeners, proxy proof and separate databases are active. Docker/native service identity/egress controls remain deferred; optional PostgreSQL grants are tested but not default."
+    },
+    {
+      "id": "C17",
+      "control": "Safe secrets and key rotation",
+      "status": "Verified",
+      "assessment": "Implemented by the current guardrail inventory; see related threat/test rows."
+    },
+    {
+      "id": "C18",
+      "control": "Structured audit and alerts",
+      "status": "Partial",
+      "assessment": "Signed structured history, local alerts, object IDs and coupon-redemption events are active; strong separate account isolation and external anti-rollback checkpoints are operator dependencies."
+    },
+    {
+      "id": "C19",
+      "control": "Strong stateful DB constraints",
+      "status": "Verified",
+      "assessment": "Implemented by the current guardrail inventory; see related threat/test rows."
+    },
+    {
+      "id": "C20",
+      "control": "Robust exceptions and safe errors",
+      "status": "Verified",
+      "assessment": "Implemented by the current guardrail inventory; see related threat/test rows."
+    },
+    {
+      "id": "C21",
+      "control": "Minimal container + supply chain",
+      "status": "Partial",
+      "assessment": "Hash locks, artifact checks and dated advisory/SBOM/source reports are supplied. Containers, nonroot/read-only container enforcement and Linux Gunicorn health setup are deferred."
+    },
+    {
+      "id": "C22",
+      "control": "SSRF prevention by design",
+      "status": "Partial",
+      "assessment": "Fixed gateway/broker destinations and absence of arbitrary URL fetch are enforced; host-wide default-deny egress still awaits native activation."
+    },
+    {
+      "id": "C23",
+      "control": "No shell interpretation",
+      "status": "Verified",
+      "assessment": "Implemented by the current guardrail inventory; see related threat/test rows."
+    },
+    {
+      "id": "C24",
+      "control": "Safe optional image pipeline",
+      "status": "Verified",
+      "assessment": "Implemented by the current guardrail inventory; see related threat/test rows."
+    },
+    {
+      "id": "C25",
+      "control": "Safe optional file download",
+      "status": "Equivalent",
+      "assessment": "No original-file/download feature. Opaque signed raster reads with publication/owning-session checks, sandbox/nosniff and separate origin replace filesystem/X-Accel-Redirect/attachment-only serving."
+    },
+    {
+      "id": "C26",
+      "control": "OpenAPI and privacy minimization",
+      "status": "Verified",
+      "assessment": "Implemented by the current guardrail inventory; see related threat/test rows."
+    },
+    {
+      "id": "C27",
+      "control": "MFA for privileged accounts (optional)",
+      "status": "Verified",
+      "assessment": "Implemented by the current guardrail inventory; see related threat/test rows."
+    },
+    {
+      "id": "C28",
+      "control": "No LLM/OAuth/remote fetching by default",
+      "status": "Verified",
+      "assessment": "Implemented by the current guardrail inventory; see related threat/test rows."
+    }
+  ],
+  "invariants": [
+    {
+      "id": "I01",
+      "invariant": "Only central policy determines access; RBAC then P1-P4 ABAC, deny overrides and default deny.",
+      "status": "Verified",
+      "assessment": "Mapped through the corresponding feature/control/threat tests; existing architecture preserves this invariant."
+    },
+    {
+      "id": "I02",
+      "invariant": "Principal role/status/ownership/order state are loaded server-side, not taken from request fields.",
+      "status": "Verified",
+      "assessment": "Mapped through the corresponding feature/control/threat tests; existing architecture preserves this invariant."
+    },
+    {
+      "id": "I03",
+      "invariant": "Suspended accounts cannot authenticate or reuse an active session.",
+      "status": "Verified",
+      "assessment": "Mapped through the corresponding feature/control/threat tests; existing architecture preserves this invariant."
+    },
+    {
+      "id": "I04",
+      "invariant": "Only Verified Sellers publish; only owner modifies a product; public sees Published only.",
+      "status": "Verified",
+      "assessment": "Mapped through the corresponding feature/control/threat tests; existing architecture preserves this invariant."
+    },
+    {
+      "id": "I05",
+      "invariant": "A Buyer+Seller cannot purchase their own products and all cart lines share one seller.",
+      "status": "Verified",
+      "assessment": "Mapped through the corresponding feature/control/threat tests; existing architecture preserves this invariant."
+    },
+    {
+      "id": "I06",
+      "invariant": "Server calculates money as cents; all quantities positive/within stock; half-up percentage round.",
+      "status": "Verified",
+      "assessment": "Mapped through the corresponding feature/control/threat tests; existing architecture preserves this invariant."
+    },
+    {
+      "id": "I07",
+      "invariant": "Previews do not spend coupon quota, and at most one eligible coupon applies per order.",
+      "status": "Verified",
+      "assessment": "Mapped through the corresponding feature/control/threat tests; existing architecture preserves this invariant."
+    },
+    {
+      "id": "I08",
+      "invariant": "Coupon global use cap and buyer-once cap are atomic, even under concurrent requests.",
+      "status": "Verified",
+      "assessment": "Mapped through the corresponding feature/control/threat tests; existing architecture preserves this invariant."
+    },
+    {
+      "id": "I09",
+      "invariant": "On a Decline no stock or coupon mutation occurs; Failed order is the only order outcome.",
+      "status": "Verified",
+      "assessment": "Mapped through the corresponding feature/control/threat tests; existing architecture preserves this invariant."
+    },
+    {
+      "id": "I10",
+      "invariant": "Paid order requires a verified signed Approved gateway result matching cents/USD/key/charge.",
+      "status": "Verified",
+      "assessment": "Mapped through the corresponding feature/control/threat tests; existing architecture preserves this invariant."
+    },
+    {
+      "id": "I11",
+      "invariant": "A checkout idempotency key maps to one immutable request fingerprint and one decision.",
+      "status": "Verified",
+      "assessment": "Mapped through the corresponding feature/control/threat tests; existing architecture preserves this invariant."
+    },
+    {
+      "id": "I12",
+      "invariant": "Last-stock concurrent checkout never causes negative inventory or double sale.",
+      "status": "Verified",
+      "assessment": "Mapped through the corresponding feature/control/threat tests; existing architecture preserves this invariant."
+    },
+    {
+      "id": "I13",
+      "invariant": "Transitions are only Checkout→Paid/Failed, Paid→Shipped, Shipped→Delivered.",
+      "status": "Verified",
+      "assessment": "Mapped through the corresponding feature/control/threat tests; existing architecture preserves this invariant."
+    },
+    {
+      "id": "I14",
+      "invariant": "Only owning Seller ships Paid orders; only owning Buyer confirms Shipped orders.",
+      "status": "Verified",
+      "assessment": "Mapped through the corresponding feature/control/threat tests; existing architecture preserves this invariant."
+    },
+    {
+      "id": "I15",
+      "invariant": "Every decision and money/state/admin change is logged with redaction and protected from app DB modification.",
+      "status": "Partial",
+      "assessment": "Correlated signed audit and private services are active; independent OS identities and external anti-rollback checkpoints remain deployment dependencies."
+    },
+    {
+      "id": "I16",
+      "invariant": "Only Nginx is publicly reachable; data stores/simulator are private and independently credentialed.",
+      "status": "Partial",
+      "assessment": "Nginx fronts loopback HTTPS services with proxy proof and separate credentials. SQLite exposes no network port; optional PostgreSQL role/TLS isolation is tested. Independent Windows service identities and host egress enforcement remain deferred."
+    },
+    {
+      "id": "I17",
+      "invariant": "Every sensitive browser mutation needs session verification and CSRF token.",
+      "status": "Verified",
+      "assessment": "Mapped through the corresponding feature/control/threat tests; existing architecture preserves this invariant."
+    },
+    {
+      "id": "I18",
+      "invariant": "If files are added, only authenticated/authorized validated inert content is released by safe ID.",
+      "status": "Verified",
+      "assessment": "Mapped through the corresponding feature/control/threat tests; existing architecture preserves this invariant."
+    }
+  ],
+  "release_gates": [
+    {
+      "id": "G1",
+      "status": "Equivalent",
+      "assessment": "run.py is the one-command Windows equivalent; Docker remains deferred."
+    },
+    {
+      "id": "G2",
+      "status": "Verified",
+      "assessment": "Covered by the full functional/adversarial suite and accompanying reports."
+    },
+    {
+      "id": "G3",
+      "status": "Verified",
+      "assessment": "Covered by the full functional/adversarial suite and accompanying reports."
+    },
+    {
+      "id": "G4",
+      "status": "Verified",
+      "assessment": "Covered by the full functional/adversarial suite and accompanying reports."
+    },
+    {
+      "id": "G5",
+      "status": "Verified",
+      "assessment": "Covered by the full functional/adversarial suite and accompanying reports."
+    },
+    {
+      "id": "G6",
+      "status": "Verified",
+      "assessment": "20 simultaneous contenders for stock, final coupon use and same-key replay on SQLite and TLS PostgreSQL; throttled same-key overflow returns 429 without extra charge."
+    },
+    {
+      "id": "G7",
+      "status": "Verified",
+      "assessment": "Covered by the full functional/adversarial suite and accompanying reports."
+    },
+    {
+      "id": "G8",
+      "status": "Partial",
+      "assessment": "Correlated structured signed events are present; shared host identity and external checkpoint remain limitations."
+    },
+    {
+      "id": "G9",
+      "status": "Verified",
+      "assessment": "Routes/errors and real browser/staff flows tested. The four-member roster and equal 25% contribution allocation were updated on 29 November 2026 in both reports."
+    },
+    {
+      "id": "G10",
+      "status": "Verified",
+      "assessment": "All 108 threat rows, all 28 controls, 32 feature rows and 18 invariants are reconciled here, with explicit partial/open scope."
+    }
+  ],
+  "threats": [
+    {
+      "id": "T001",
+      "priority": "H",
+      "stride": "S",
+      "planner_flow": "F01/F03",
+      "scenario": "Bot guesses passwords or stuffs reused credentials to take over Buyer/Seller accounts",
+      "planner_controls": "C03,C14,C18",
+      "status": "Verified",
+      "assessment": "Guarded by current server policy/validation, transaction or safe output handling; mapped positive/negative tests assert status and relevant state.",
+      "tests": [
+        "test_accounts.py::test_credential_guessing_limits_shared_across_clients_and_spoofed_ips",
+        "test_accounts.py::test_registration_allowlist_and_duplicate_generic",
+        "test_accounts.py::test_auth_payload_parsing_limits"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T002",
+      "priority": "H",
+      "stride": "S",
+      "planner_flow": "F01/F03",
+      "scenario": "Attacker exploits default seeded Admin login before credentials are rotated to gain Admin privileges",
+      "planner_controls": "C02,C03,C21",
+      "status": "Verified",
+      "assessment": "Guarded by current server policy/validation, transaction or safe output handling; mapped positive/negative tests assert status and relevant state.",
+      "tests": [
+        "test_accounts.py::test_bootstrap_gate_role_separation_and_suspension",
+        "test_accounts.py::test_password_reauth_changes_only_self_and_revokes_sessions"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T003",
+      "priority": "H",
+      "stride": "S",
+      "planner_flow": "F01/F04",
+      "scenario": "Stolen session cookie is replayed to impersonate a legitimate user",
+      "planner_controls": "C02,C03,C04",
+      "status": "Partial",
+      "assessment": "Stolen live bearer cookies remain usable until expiry/revocation. Fixation/forgery/logout/suspension replay are blocked; the design does not claim device binding.",
+      "tests": [
+        "test_accounts.py::test_auth_cookie_fixation_expiry_logout_and_forgery"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T004",
+      "priority": "H",
+      "stride": "S",
+      "planner_flow": "F04/D03",
+      "scenario": "Session fixation allows attacker to keep a known session after the victim logs in",
+      "planner_controls": "C02,C03",
+      "status": "Verified",
+      "assessment": "Guarded by current server policy/validation, transaction or safe output handling; mapped positive/negative tests assert status and relevant state.",
+      "tests": [
+        "test_accounts.py::test_auth_cookie_fixation_expiry_logout_and_forgery"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T005",
+      "priority": "H",
+      "stride": "E",
+      "planner_flow": "F04/D03",
+      "scenario": "Suspended user keeps using a previously issued session to act after account suspension",
+      "planner_controls": "C02,C01",
+      "status": "Verified",
+      "assessment": "Guarded by current server policy/validation, transaction or safe output handling; mapped positive/negative tests assert status and relevant state.",
+      "tests": [
+        "test_accounts.py::test_bootstrap_gate_role_separation_and_suspension",
+        "test_accounts.py::test_password_reauth_changes_only_self_and_revokes_sessions"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T006",
+      "priority": "H",
+      "stride": "E",
+      "planner_flow": "F05/F06",
+      "scenario": "Client edits role or verification flag in request/cookie to become Finance/Admin/Verified Seller",
+      "planner_controls": "C01,C06",
+      "status": "Verified",
+      "assessment": "Guarded by current server policy/validation, transaction or safe output handling; mapped positive/negative tests assert status and relevant state.",
+      "tests": [
+        "test_slide_access.py::test_slide_force_browse_and_role_escalation_matrix",
+        "test_slide_access.py::test_slide_role_cookie_jwt_forgery_and_weak_secret_attempts",
+        "test_surface.py::test_malformed_role_configuration_fails_closed",
+        "test_slide_access.py::test_slide_method_override_cannot_reach_mutation"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T007",
+      "priority": "H",
+      "stride": "S",
+      "planner_flow": "P02",
+      "scenario": "Weak password hashing allows offline guesses following a database breach",
+      "planner_controls": "C03,C17",
+      "status": "Verified",
+      "assessment": "Guarded by current server policy/validation, transaction or safe output handling; mapped positive/negative tests assert status and relevant state.",
+      "tests": [
+        "test_accounts.py::test_credential_guessing_limits_shared_across_clients_and_spoofed_ips",
+        "test_accounts.py::test_registration_allowlist_and_duplicate_generic",
+        "test_accounts.py::test_auth_payload_parsing_limits"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T008",
+      "priority": "M",
+      "stride": "R",
+      "planner_flow": "F01/F20",
+      "scenario": "User disputes login or security-sensitive change because events omit actor and request context",
+      "planner_controls": "C18",
+      "status": "Verified",
+      "assessment": "Authorization logs now include opaque object IDs for object decisions; login, admin, payment and transition events retain actor/policy/request correlation without private values.",
+      "tests": [
+        "test_planner_contract.py::test_policy_target_and_committed_coupon_audit",
+        "test_operational_security.py::test_signed_audit_detects_edits_tail_truncation_and_restarts",
+        "test_slide_flows.py::test_slide_log_injection_and_secret_disclosure",
+        "test_audit_delivery.py::test_committed_event_survives_delivery_outage_and_replays_with_stable_id"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T009",
+      "priority": "M",
+      "stride": "D",
+      "planner_flow": "F01",
+      "scenario": "Attacker floods login/registration endpoint to exhaust workers or fill user tables",
+      "planner_controls": "C14,C15",
+      "status": "Partial",
+      "assessment": "IP throttles and size/worker limits bound local bursts. A global durable account-growth quota and distributed anti-bot protection are not implemented (D17/D20).",
+      "tests": [
+        "test_accounts.py::test_credential_guessing_limits_shared_across_clients_and_spoofed_ips",
+        "test_accounts.py::test_registration_allowlist_and_duplicate_generic",
+        "test_accounts.py::test_auth_payload_parsing_limits"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T010",
+      "priority": "M",
+      "stride": "I",
+      "planner_flow": "F01/F20",
+      "scenario": "Verbose login errors disclose account existence or secrets to credential attackers",
+      "planner_controls": "C03,C20",
+      "status": "Verified",
+      "assessment": "Guarded by current server policy/validation, transaction or safe output handling; mapped positive/negative tests assert status and relevant state.",
+      "tests": [
+        "test_accounts.py::test_credential_guessing_limits_shared_across_clients_and_spoofed_ips",
+        "test_accounts.py::test_registration_allowlist_and_duplicate_generic",
+        "test_accounts.py::test_auth_payload_parsing_limits"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T011",
+      "priority": "H",
+      "stride": "E",
+      "planner_flow": "P10",
+      "scenario": "Admin attempts self-assigning another role or converting Finance account into Buyer, defeating separation of duties",
+      "planner_controls": "C01,C19",
+      "status": "Verified",
+      "assessment": "Guarded by current server policy/validation, transaction or safe output handling; mapped positive/negative tests assert status and relevant state.",
+      "tests": [
+        "test_accounts.py::test_bootstrap_gate_role_separation_and_suspension",
+        "test_accounts.py::test_password_reauth_changes_only_self_and_revokes_sessions"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T012",
+      "priority": "M",
+      "stride": "S",
+      "planner_flow": "P02",
+      "scenario": "Password-reset token is guessed, replayed or leaked to seize an account (only if reset feature added)",
+      "planner_controls": "C03,C14,C28",
+      "status": "Not applicable",
+      "assessment": "No public password-reset or verification-email route exists. Offline trusted-operator recovery is implemented and tested separately.",
+      "tests": [
+        "test_slide_access.py::test_slide_absent_feature_attack_boundary"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T013",
+      "priority": "H",
+      "stride": "E",
+      "planner_flow": "F05/F17",
+      "scenario": "Buyer directly invokes hidden Finance coupon API or Admin suspension API",
+      "planner_controls": "C01",
+      "status": "Verified",
+      "assessment": "Guarded by current server policy/validation, transaction or safe output handling; mapped positive/negative tests assert status and relevant state.",
+      "tests": [
+        "test_slide_access.py::test_slide_force_browse_and_role_escalation_matrix",
+        "test_slide_access.py::test_slide_role_cookie_jwt_forgery_and_weak_secret_attempts",
+        "test_surface.py::test_malformed_role_configuration_fails_closed",
+        "test_slide_access.py::test_slide_method_override_cannot_reach_mutation"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T014",
+      "priority": "H",
+      "stride": "I",
+      "planner_flow": "F06/F16",
+      "scenario": "Buyer changes order ID to read another buyer's order and shipping address (BOLA/IDOR)",
+      "planner_controls": "C01,C26",
+      "status": "Verified",
+      "assessment": "Guarded by current server policy/validation, transaction or safe output handling; mapped positive/negative tests assert status and relevant state.",
+      "tests": [
+        "test_checkout.py::test_order_state_machine_and_all_order_views_are_scoped",
+        "test_planner_contract.py::test_contextual_error_contract_and_normal_actions",
+        "test_planner_contention.py::test_twenty_simultaneous_order_transitions_have_one_winner"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T015",
+      "priority": "H",
+      "stride": "T",
+      "planner_flow": "F07/F08",
+      "scenario": "Seller changes a product ID to edit rival seller's price or inventory",
+      "planner_controls": "C01,C19",
+      "status": "Verified",
+      "assessment": "Guarded by current server policy/validation, transaction or safe output handling; mapped positive/negative tests assert status and relevant state.",
+      "tests": [
+        "test_catalog.py::test_p1_and_p2_draft_ownership_and_publish_fail_closed",
+        "test_planner_contract.py::test_contextual_error_contract_and_normal_actions"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T016",
+      "priority": "H",
+      "stride": "I",
+      "planner_flow": "F07/F08",
+      "scenario": "Anonymous user accesses a Draft product by guessing its URL or using search filters",
+      "planner_controls": "C01,C26",
+      "status": "Verified",
+      "assessment": "Guarded by current server policy/validation, transaction or safe output handling; mapped positive/negative tests assert status and relevant state.",
+      "tests": [
+        "test_catalog.py::test_p1_and_p2_draft_ownership_and_publish_fail_closed",
+        "test_planner_contract.py::test_contextual_error_contract_and_normal_actions"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T017",
+      "priority": "H",
+      "stride": "E",
+      "planner_flow": "F07/F08",
+      "scenario": "Unverified seller bypasses publish button and calls publish endpoint directly",
+      "planner_controls": "C01,C19",
+      "status": "Verified",
+      "assessment": "Guarded by current server policy/validation, transaction or safe output handling; mapped positive/negative tests assert status and relevant state.",
+      "tests": [
+        "test_catalog.py::test_p1_and_p2_draft_ownership_and_publish_fail_closed",
+        "test_planner_contract.py::test_contextual_error_contract_and_normal_actions"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T018",
+      "priority": "H",
+      "stride": "T",
+      "planner_flow": "F09/F11",
+      "scenario": "Dual-role Buyer+Seller purchases their own products because one of two role permissions wins",
+      "planner_controls": "C01,C08",
+      "status": "Verified",
+      "assessment": "Guarded by current server policy/validation, transaction or safe output handling; mapped positive/negative tests assert status and relevant state.",
+      "tests": [
+        "test_checkout.py::test_checkout_p3_mixed_sellers_draft_and_suspension"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T019",
+      "priority": "H",
+      "stride": "E",
+      "planner_flow": "F05/P03",
+      "scenario": "Malformed attributes trigger policy exception and fallback allow instead of deny",
+      "planner_controls": "C01,C20",
+      "status": "Verified",
+      "assessment": "Guarded by current server policy/validation, transaction or safe output handling; mapped positive/negative tests assert status and relevant state.",
+      "tests": [
+        "test_slide_access.py::test_slide_force_browse_and_role_escalation_matrix",
+        "test_slide_access.py::test_slide_role_cookie_jwt_forgery_and_weak_secret_attempts",
+        "test_surface.py::test_malformed_role_configuration_fails_closed",
+        "test_slide_access.py::test_slide_method_override_cannot_reach_mutation"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T020",
+      "priority": "H",
+      "stride": "E",
+      "planner_flow": "F05/P03",
+      "scenario": "HTTP method variation or alternate route bypasses central policy on a sensitive action",
+      "planner_controls": "C01,C26",
+      "status": "Verified",
+      "assessment": "Guarded by current server policy/validation, transaction or safe output handling; mapped positive/negative tests assert status and relevant state.",
+      "tests": [
+        "test_slide_access.py::test_slide_force_browse_and_role_escalation_matrix",
+        "test_slide_access.py::test_slide_role_cookie_jwt_forgery_and_weak_secret_attempts",
+        "test_surface.py::test_malformed_role_configuration_fails_closed",
+        "test_slide_access.py::test_slide_method_override_cannot_reach_mutation"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T021",
+      "priority": "H",
+      "stride": "I",
+      "planner_flow": "F17/F18",
+      "scenario": "Seller/Buyer invokes Finance all-payments list and sees platform-wide financial records",
+      "planner_controls": "C01,C26",
+      "status": "Verified",
+      "assessment": "Guarded by current server policy/validation, transaction or safe output handling; mapped positive/negative tests assert status and relevant state.",
+      "tests": [
+        "test_slide_access.py::test_slide_force_browse_and_role_escalation_matrix",
+        "test_slide_access.py::test_slide_role_cookie_jwt_forgery_and_weak_secret_attempts",
+        "test_surface.py::test_malformed_role_configuration_fails_closed",
+        "test_slide_access.py::test_slide_method_override_cannot_reach_mutation"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T022",
+      "priority": "H",
+      "stride": "T",
+      "planner_flow": "F15/F16",
+      "scenario": "Buyer or other seller marks an unrelated order Shipped or Delivered",
+      "planner_controls": "C01,C12",
+      "status": "Verified",
+      "assessment": "Guarded by current server policy/validation, transaction or safe output handling; mapped positive/negative tests assert status and relevant state.",
+      "tests": [
+        "test_checkout.py::test_order_state_machine_and_all_order_views_are_scoped",
+        "test_planner_contract.py::test_contextual_error_contract_and_normal_actions",
+        "test_planner_contention.py::test_twenty_simultaneous_order_transitions_have_one_winner"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T023",
+      "priority": "H",
+      "stride": "I",
+      "planner_flow": "F03/P02",
+      "scenario": "API mass assignment exposes password hash, internal flags or full user object in a response",
+      "planner_controls": "C06,C26",
+      "status": "Verified",
+      "assessment": "Guarded by current server policy/validation, transaction or safe output handling; mapped positive/negative tests assert status and relevant state.",
+      "tests": [
+        "test_checkout.py::test_finance_and_admin_matrix_and_coupon_bounds",
+        "test_accounts.py::test_at_rest_keys_are_separate_and_material_is_not_plaintext"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T024",
+      "priority": "H",
+      "stride": "T",
+      "planner_flow": "F03/P10",
+      "scenario": "Mass assignment permits client to submit is_admin, verified, paid or seller_id fields",
+      "planner_controls": "C06,C01",
+      "status": "Verified",
+      "assessment": "Guarded by current server policy/validation, transaction or safe output handling; mapped positive/negative tests assert status and relevant state.",
+      "tests": [
+        "test_slide_access.py::test_slide_force_browse_and_role_escalation_matrix",
+        "test_slide_access.py::test_slide_role_cookie_jwt_forgery_and_weak_secret_attempts",
+        "test_surface.py::test_malformed_role_configuration_fails_closed",
+        "test_slide_access.py::test_slide_method_override_cannot_reach_mutation"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T025",
+      "priority": "H",
+      "stride": "E",
+      "planner_flow": "P03",
+      "scenario": "Authorization uses Referer or hidden UI rather than actual session/record ownership",
+      "planner_controls": "C01",
+      "status": "Verified",
+      "assessment": "Guarded by current server policy/validation, transaction or safe output handling; mapped positive/negative tests assert status and relevant state.",
+      "tests": [
+        "test_slide_access.py::test_slide_force_browse_and_role_escalation_matrix",
+        "test_slide_access.py::test_slide_role_cookie_jwt_forgery_and_weak_secret_attempts",
+        "test_surface.py::test_malformed_role_configuration_fails_closed",
+        "test_slide_access.py::test_slide_method_override_cannot_reach_mutation"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T026",
+      "priority": "H",
+      "stride": "T",
+      "planner_flow": "F07/F08",
+      "scenario": "Attacker supplies a negative price, stock count or invalid product state during product creation",
+      "planner_controls": "C06,C19",
+      "status": "Verified",
+      "assessment": "Guarded by current server policy/validation, transaction or safe output handling; mapped positive/negative tests assert status and relevant state.",
+      "tests": [
+        "test_catalog.py::test_catalog_rejects_mass_assignment_and_invalid_values"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T027",
+      "priority": "M",
+      "stride": "I",
+      "planner_flow": "F01/F08",
+      "scenario": "Search response or product detail leaks private seller identity/address fields or Draft products",
+      "planner_controls": "C01,C26",
+      "status": "Verified",
+      "assessment": "Guarded by current server policy/validation, transaction or safe output handling; mapped positive/negative tests assert status and relevant state.",
+      "tests": [
+        "test_checkout.py::test_finance_and_admin_matrix_and_coupon_bounds",
+        "test_accounts.py::test_at_rest_keys_are_separate_and_material_is_not_plaintext"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T028",
+      "priority": "M",
+      "stride": "D",
+      "planner_flow": "F01/F07",
+      "scenario": "Attacker submits unbounded search/pagination inputs to exhaust DB CPU or memory",
+      "planner_controls": "C14,C15,C20",
+      "status": "Verified",
+      "assessment": "Added shared catalog list/detail budget: 180 requests/IP/60 seconds plus Nginx request throttles. Bounded filters and pagination still work; denied attempts count and windows recover.",
+      "tests": [
+        "test_planner_contract.py::test_catalog_read_budget_resists_forwarding_spoof_and_recovers",
+        "test_catalog.py::test_catalog_pagination_literal_search_and_second_order_injection",
+        "test_planner_edge.py::test_edge_request_budget_returns_json_and_normal_routes_recover"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T029",
+      "priority": "H",
+      "stride": "T",
+      "planner_flow": "F07/F08",
+      "scenario": "Seller changes product price after checkout preview to exploit stale client subtotal",
+      "planner_controls": "C08,C09",
+      "status": "Verified",
+      "assessment": "Guarded by current server policy/validation, transaction or safe output handling; mapped positive/negative tests assert status and relevant state.",
+      "tests": [
+        "test_checkout.py::test_checkout_server_reprices_after_quote_and_preserves_snapshot"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T030",
+      "priority": "H",
+      "stride": "T",
+      "planner_flow": "F09/F11",
+      "scenario": "Buyer submits fabricated unit prices, subtotals or total in JSON to pay less",
+      "planner_controls": "C06,C08",
+      "status": "Verified",
+      "assessment": "Guarded by current server policy/validation, transaction or safe output handling; mapped positive/negative tests assert status and relevant state.",
+      "tests": [
+        "test_checkout.py::test_checkout_attack_payloads_never_charge",
+        "test_planner_contract.py::test_contextual_error_contract_and_normal_actions"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T031",
+      "priority": "H",
+      "stride": "T",
+      "planner_flow": "F09/F11",
+      "scenario": "Buyer supplies zero, negative, decimal or huge quantity to gain credit, bypass stock or overflow",
+      "planner_controls": "C06,C08,C19",
+      "status": "Verified",
+      "assessment": "Guarded by current server policy/validation, transaction or safe output handling; mapped positive/negative tests assert status and relevant state.",
+      "tests": [
+        "test_checkout.py::test_checkout_attack_payloads_never_charge",
+        "test_planner_contract.py::test_contextual_error_contract_and_normal_actions"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T032",
+      "priority": "H",
+      "stride": "T",
+      "planner_flow": "F09/F11",
+      "scenario": "Buyer constructs a cart containing products from different sellers to violate one-seller rule",
+      "planner_controls": "C08,C19",
+      "status": "Verified",
+      "assessment": "Guarded by current server policy/validation, transaction or safe output handling; mapped positive/negative tests assert status and relevant state.",
+      "tests": [
+        "test_checkout.py::test_checkout_p3_mixed_sellers_draft_and_suspension"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T033",
+      "priority": "H",
+      "stride": "T",
+      "planner_flow": "F09/F11",
+      "scenario": "Buyer requests unpublished, deleted or unavailable product by known ID",
+      "planner_controls": "C01,C08",
+      "status": "Verified",
+      "assessment": "Guarded by current server policy/validation, transaction or safe output handling; mapped positive/negative tests assert status and relevant state.",
+      "tests": [
+        "test_checkout.py::test_checkout_p3_mixed_sellers_draft_and_suspension"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T034",
+      "priority": "H",
+      "stride": "T",
+      "planner_flow": "F09/F11",
+      "scenario": "Attacker makes two concurrent purchases of the final item, selling stock below zero",
+      "planner_controls": "C09,C19",
+      "status": "Verified",
+      "assessment": "Guarded by current server policy/validation, transaction or safe output handling; mapped positive/negative tests assert status and relevant state.",
+      "tests": [
+        "test_planner_contention.py::test_twenty_concurrent_stock_coupon_and_retry_contenders",
+        "test_checkout.py::test_parallel_checkout_serializes_stock_coupon_and_idempotency"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T035",
+      "priority": "H",
+      "stride": "T",
+      "planner_flow": "F09/F11",
+      "scenario": "A declined payment consumes inventory or a coupon because mutations happen before approval",
+      "planner_controls": "C09,C20",
+      "status": "Verified",
+      "assessment": "Guarded by current server policy/validation, transaction or safe output handling; mapped positive/negative tests assert status and relevant state.",
+      "tests": [
+        "test_checkout.py::test_decline_does_not_consume_then_signed_approval_and_no_reuse",
+        "test_checkout.py::test_coupon_scope_expiry_once_per_buyer_and_cap",
+        "test_planner_contract.py::test_contextual_error_contract_and_normal_actions"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T036",
+      "priority": "H",
+      "stride": "T",
+      "planner_flow": "F09/F11",
+      "scenario": "Buyer replays checkout with same idempotency key and changes items or quantities to get inconsistent results",
+      "planner_controls": "C10,C19",
+      "status": "Verified",
+      "assessment": "Guarded by current server policy/validation, transaction or safe output handling; mapped positive/negative tests assert status and relevant state.",
+      "tests": [
+        "test_gateway.py::test_gateway_idempotency_concurrent_replay_and_payload_binding",
+        "test_planner_contention.py::test_twenty_concurrent_stock_coupon_and_retry_contenders"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T037",
+      "priority": "H",
+      "stride": "T",
+      "planner_flow": "F09/F13",
+      "scenario": "Double click or concurrent retries with distinct/duplicate keys produce duplicate charges or orders",
+      "planner_controls": "C10,C11,C19",
+      "status": "Verified",
+      "assessment": "Same buyer/key yields one order/charge; changed body conflicts. Distinct fresh keys are intentionally separate purchase intents, subject to stock/coupon limits; they cannot be deduplicated merely by matching cart text.",
+      "tests": [
+        "test_gateway.py::test_gateway_idempotency_concurrent_replay_and_payload_binding",
+        "test_planner_contention.py::test_twenty_concurrent_stock_coupon_and_retry_contenders"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T038",
+      "priority": "M",
+      "stride": "T",
+      "planner_flow": "F09/F11",
+      "scenario": "Attacker exploits floating-point rounding to shave cents from discounts or totals",
+      "planner_controls": "C08",
+      "status": "Verified",
+      "assessment": "Guarded by current server policy/validation, transaction or safe output handling; mapped positive/negative tests assert status and relevant state.",
+      "tests": [
+        "test_checkout.py::test_decline_does_not_consume_then_signed_approval_and_no_reuse",
+        "test_checkout.py::test_coupon_scope_expiry_once_per_buyer_and_cap",
+        "test_planner_contract.py::test_contextual_error_contract_and_normal_actions"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T039",
+      "priority": "H",
+      "stride": "T",
+      "planner_flow": "F09/F11",
+      "scenario": "Buyer submits coupon preview total as authoritative discounted price rather than recomputing at purchase",
+      "planner_controls": "C06,C08",
+      "status": "Verified",
+      "assessment": "Guarded by current server policy/validation, transaction or safe output handling; mapped positive/negative tests assert status and relevant state.",
+      "tests": [
+        "test_checkout.py::test_checkout_server_reprices_after_quote_and_preserves_snapshot"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T040",
+      "priority": "H",
+      "stride": "E",
+      "planner_flow": "F09/F11",
+      "scenario": "Client directly calls order creation/status API to set Paid without gateway approval",
+      "planner_controls": "C11,C12,C01",
+      "status": "Verified",
+      "assessment": "Guarded by current server policy/validation, transaction or safe output handling; mapped positive/negative tests assert status and relevant state.",
+      "tests": [
+        "test_checkout.py::test_checkout_attack_payloads_never_charge",
+        "test_planner_contract.py::test_contextual_error_contract_and_normal_actions"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T041",
+      "priority": "H",
+      "stride": "T",
+      "planner_flow": "F09/F11",
+      "scenario": "Parallel checkout requests race on coupon limit and inventory within separate non-atomic updates",
+      "planner_controls": "C09,C13,C19",
+      "status": "Verified",
+      "assessment": "Guarded by current server policy/validation, transaction or safe output handling; mapped positive/negative tests assert status and relevant state.",
+      "tests": [
+        "test_planner_contention.py::test_twenty_concurrent_stock_coupon_and_retry_contenders",
+        "test_checkout.py::test_parallel_checkout_serializes_stock_coupon_and_idempotency"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T042",
+      "priority": "M",
+      "stride": "D",
+      "planner_flow": "F01/F09",
+      "scenario": "Automated buyer drains catalog stock using repeated permitted paid checkouts or excessive requests",
+      "planner_controls": "C14,C08",
+      "status": "Partial",
+      "assessment": "Per-account/IP checkout limits and stock integrity work. Paid purchases spread across distinct identities are not globally prevented; lifetime/identity fairness remains D18/D19.",
+      "tests": [
+        "test_checkout.py::test_coupon_and_checkout_rate_limits_are_per_account",
+        "test_slide_flows.py::test_slide_automated_checkout_burst_respects_account_limit"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T043",
+      "priority": "H",
+      "stride": "T",
+      "planner_flow": "F09/F11",
+      "scenario": "Cart item appears twice and double-count logic results in stock deduction/charge mismatch",
+      "planner_controls": "C08,C19",
+      "status": "Verified",
+      "assessment": "Guarded by current server policy/validation, transaction or safe output handling; mapped positive/negative tests assert status and relevant state.",
+      "tests": [
+        "test_checkout.py::test_checkout_attack_payloads_never_charge",
+        "test_planner_contract.py::test_contextual_error_contract_and_normal_actions"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T044",
+      "priority": "H",
+      "stride": "T",
+      "planner_flow": "F09/F11",
+      "scenario": "Unexpected DB exception leaves stock reserved, coupon used or order Paid with no verified charge",
+      "planner_controls": "C09,C20,C10",
+      "status": "Partial",
+      "assessment": "Local rollback, stock/coupon invariants and a matching valid retry are tested. D34 still lacks durable changed-cart/abandoned-charge reconciliation across independent databases.",
+      "tests": [
+        "test_slide_flows.py::test_slide_interrupted_commit_rolls_back_then_replays_same_charge",
+        "test_checkout.py::test_marketplace_rolls_back_unsigned_mismatched_and_reused_charge",
+        "test_planner_contract.py::test_contextual_error_contract_and_normal_actions"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T045",
+      "priority": "H",
+      "stride": "S",
+      "planner_flow": "F13",
+      "scenario": "Attacker impersonates the gateway and returns Approved to mint an unpaid Paid order",
+      "planner_controls": "C11,C16",
+      "status": "Verified",
+      "assessment": "Guarded by current server policy/validation, transaction or safe output handling; mapped positive/negative tests assert status and relevant state.",
+      "tests": [
+        "test_gateway.py::test_gateway_rejects_unsigned_forged_wrong_purpose_and_stale",
+        "test_gateway.py::test_gateway_reply_bound_to_amount_currency_key_request_and_decision",
+        "test_checkout.py::test_marketplace_rolls_back_unsigned_mismatched_and_reused_charge"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T046",
+      "priority": "H",
+      "stride": "T",
+      "planner_flow": "F13",
+      "scenario": "Man-in-the-middle modifies response Approved/Declined, amount or currency in transit",
+      "planner_controls": "C11,C15",
+      "status": "Verified",
+      "assessment": "Guarded by current server policy/validation, transaction or safe output handling; mapped positive/negative tests assert status and relevant state.",
+      "tests": [
+        "test_gateway.py::test_gateway_rejects_unsigned_forged_wrong_purpose_and_stale",
+        "test_gateway.py::test_gateway_reply_bound_to_amount_currency_key_request_and_decision",
+        "test_checkout.py::test_marketplace_rolls_back_unsigned_mismatched_and_reused_charge"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T047",
+      "priority": "H",
+      "stride": "T",
+      "planner_flow": "F13",
+      "scenario": "Valid signed response for one checkout is replayed on a different order or idempotency key",
+      "planner_controls": "C10,C11,C19",
+      "status": "Verified",
+      "assessment": "Guarded by current server policy/validation, transaction or safe output handling; mapped positive/negative tests assert status and relevant state.",
+      "tests": [
+        "test_gateway.py::test_gateway_rejects_unsigned_forged_wrong_purpose_and_stale",
+        "test_gateway.py::test_gateway_reply_bound_to_amount_currency_key_request_and_decision",
+        "test_checkout.py::test_marketplace_rolls_back_unsigned_mismatched_and_reused_charge"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T048",
+      "priority": "H",
+      "stride": "T",
+      "planner_flow": "F13",
+      "scenario": "Gateway responds with mismatched amount or currency yet marketplace marks the order Paid",
+      "planner_controls": "C08,C11",
+      "status": "Verified",
+      "assessment": "Guarded by current server policy/validation, transaction or safe output handling; mapped positive/negative tests assert status and relevant state.",
+      "tests": [
+        "test_gateway.py::test_gateway_rejects_unsigned_forged_wrong_purpose_and_stale",
+        "test_gateway.py::test_gateway_reply_bound_to_amount_currency_key_request_and_decision",
+        "test_checkout.py::test_marketplace_rolls_back_unsigned_mismatched_and_reused_charge"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T049",
+      "priority": "H",
+      "stride": "T",
+      "planner_flow": "F13/F14",
+      "scenario": "Single gateway charge ID is attached to more than one order",
+      "planner_controls": "C10,C19",
+      "status": "Verified",
+      "assessment": "Guarded by current server policy/validation, transaction or safe output handling; mapped positive/negative tests assert status and relevant state.",
+      "tests": [
+        "test_gateway.py::test_gateway_rejects_unsigned_forged_wrong_purpose_and_stale",
+        "test_gateway.py::test_gateway_reply_bound_to_amount_currency_key_request_and_decision",
+        "test_checkout.py::test_marketplace_rolls_back_unsigned_mismatched_and_reused_charge"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T050",
+      "priority": "H",
+      "stride": "S",
+      "planner_flow": "F13",
+      "scenario": "Outsider directly invokes gateway Charge endpoint with fake card label or bypasses marketplace policy",
+      "planner_controls": "C11,C16",
+      "status": "Verified",
+      "assessment": "Guarded by current server policy/validation, transaction or safe output handling; mapped positive/negative tests assert status and relevant state.",
+      "tests": [
+        "test_gateway.py::test_gateway_rejects_unsigned_forged_wrong_purpose_and_stale",
+        "test_gateway.py::test_gateway_reply_bound_to_amount_currency_key_request_and_decision",
+        "test_checkout.py::test_marketplace_rolls_back_unsigned_mismatched_and_reused_charge"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T051",
+      "priority": "M",
+      "stride": "R",
+      "planner_flow": "F13/F20",
+      "scenario": "No immutable payment decision trail lets buyer or operator deny a charge or invent a payment",
+      "planner_controls": "C18,C19",
+      "status": "Verified",
+      "assessment": "Guarded by current server policy/validation, transaction or safe output handling; mapped positive/negative tests assert status and relevant state.",
+      "tests": [
+        "test_planner_contract.py::test_policy_target_and_committed_coupon_audit",
+        "test_operational_security.py::test_signed_audit_detects_edits_tail_truncation_and_restarts",
+        "test_slide_flows.py::test_slide_log_injection_and_secret_disclosure",
+        "test_audit_delivery.py::test_committed_event_survives_delivery_outage_and_replays_with_stable_id"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T052",
+      "priority": "M",
+      "stride": "I",
+      "planner_flow": "F13/F20",
+      "scenario": "Card labels, secret signing key or sensitive order data leak into HTTP/access logs",
+      "planner_controls": "C17,C18",
+      "status": "Verified",
+      "assessment": "Audit/access projections omit test-card labels, signatures, passwords and raw addresses. The simulator receives only the minimum signed test-payment fields.",
+      "tests": [
+        "test_slide_flows.py::test_slide_log_injection_and_secret_disclosure",
+        "test_accounts.py::test_at_rest_keys_are_separate_and_material_is_not_plaintext"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T053",
+      "priority": "H",
+      "stride": "T",
+      "planner_flow": "P08/P09",
+      "scenario": "Weak signature construction omits idempotency key or amount and allows field substitution",
+      "planner_controls": "C11",
+      "status": "Verified",
+      "assessment": "Guarded by current server policy/validation, transaction or safe output handling; mapped positive/negative tests assert status and relevant state.",
+      "tests": [
+        "test_gateway.py::test_gateway_rejects_unsigned_forged_wrong_purpose_and_stale",
+        "test_gateway.py::test_gateway_reply_bound_to_amount_currency_key_request_and_decision",
+        "test_checkout.py::test_marketplace_rolls_back_unsigned_mismatched_and_reused_charge"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T054",
+      "priority": "H",
+      "stride": "T",
+      "planner_flow": "F13/F14",
+      "scenario": "Gateway does not bind same idempotency key to the original payload and double charges changed requests",
+      "planner_controls": "C10,C11,C19",
+      "status": "Verified",
+      "assessment": "Guarded by current server policy/validation, transaction or safe output handling; mapped positive/negative tests assert status and relevant state.",
+      "tests": [
+        "test_gateway.py::test_gateway_idempotency_concurrent_replay_and_payload_binding",
+        "test_planner_contention.py::test_twenty_concurrent_stock_coupon_and_retry_contenders"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T055",
+      "priority": "H",
+      "stride": "E",
+      "planner_flow": "F13/P09",
+      "scenario": "Caller alters gateway URL from client input to send privileged signed request to other target",
+      "planner_controls": "C22,C16",
+      "status": "Verified",
+      "assessment": "Gateway IP/method/path are fixed and TLS-verified; caller-supplied target fields are rejected. There is no arbitrary URL fetch.",
+      "tests": [
+        "test_slide_inputs.py::test_slide_ssrf_payload_cannot_trigger_dns_or_egress",
+        "test_slide_inputs.py::test_slide_xxe_and_client_selected_destination_are_rejected"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T056",
+      "priority": "M",
+      "stride": "D",
+      "planner_flow": "P09",
+      "scenario": "Unbounded Charge requests saturate gateway simulator or its ledger",
+      "planner_controls": "C11,C14",
+      "status": "Partial",
+      "assessment": "Private signed gateway calls, bounded bytes/workers/timeouts and marketplace checkout budgets constrain normal callers. No separate durable per-principal gateway request budget or host egress isolation is claimed.",
+      "tests": [
+        "test_nginx.py::test_nginx_tls_versions_and_slow_request_timeout",
+        "test_planner_edge.py::test_edge_request_budget_returns_json_and_normal_routes_recover",
+        "test_gateway.py::test_gateway_validates_signed_request"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T057",
+      "priority": "H",
+      "stride": "T",
+      "planner_flow": "F10/F11",
+      "scenario": "Buyer redeems the same coupon twice across orders in violation of one-use-per-buyer",
+      "planner_controls": "C09,C13,C19",
+      "status": "Verified",
+      "assessment": "Guarded by current server policy/validation, transaction or safe output handling; mapped positive/negative tests assert status and relevant state.",
+      "tests": [
+        "test_checkout.py::test_decline_does_not_consume_then_signed_approval_and_no_reuse",
+        "test_checkout.py::test_coupon_scope_expiry_once_per_buyer_and_cap",
+        "test_planner_contract.py::test_contextual_error_contract_and_normal_actions"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T058",
+      "priority": "H",
+      "stride": "T",
+      "planner_flow": "F10/F11",
+      "scenario": "Two buyers simultaneously consume the final globally available coupon use",
+      "planner_controls": "C09,C13,C19",
+      "status": "Verified",
+      "assessment": "Guarded by current server policy/validation, transaction or safe output handling; mapped positive/negative tests assert status and relevant state.",
+      "tests": [
+        "test_planner_contention.py::test_twenty_concurrent_stock_coupon_and_retry_contenders",
+        "test_checkout.py::test_parallel_checkout_serializes_stock_coupon_and_idempotency"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T059",
+      "priority": "H",
+      "stride": "T",
+      "planner_flow": "F10/F11",
+      "scenario": "Expired or not-yet-valid coupon is accepted at actual checkout",
+      "planner_controls": "C13",
+      "status": "Verified",
+      "assessment": "Guarded by current server policy/validation, transaction or safe output handling; mapped positive/negative tests assert status and relevant state.",
+      "tests": [
+        "test_checkout.py::test_decline_does_not_consume_then_signed_approval_and_no_reuse",
+        "test_checkout.py::test_coupon_scope_expiry_once_per_buyer_and_cap",
+        "test_planner_contract.py::test_contextual_error_contract_and_normal_actions"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T060",
+      "priority": "H",
+      "stride": "T",
+      "planner_flow": "F10/F11",
+      "scenario": "Buyer stacks multiple coupons or splits coupon fields to receive excessive discount",
+      "planner_controls": "C06,C13",
+      "status": "Verified",
+      "assessment": "Guarded by current server policy/validation, transaction or safe output handling; mapped positive/negative tests assert status and relevant state.",
+      "tests": [
+        "test_checkout.py::test_decline_does_not_consume_then_signed_approval_and_no_reuse",
+        "test_checkout.py::test_coupon_scope_expiry_once_per_buyer_and_cap",
+        "test_planner_contract.py::test_contextual_error_contract_and_normal_actions"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T061",
+      "priority": "H",
+      "stride": "T",
+      "planner_flow": "F10/F11",
+      "scenario": "Fixed discount exceeds subtotal or percentage exceeds 100 and makes total negative",
+      "planner_controls": "C08,C13,C19",
+      "status": "Verified",
+      "assessment": "Guarded by current server policy/validation, transaction or safe output handling; mapped positive/negative tests assert status and relevant state.",
+      "tests": [
+        "test_checkout.py::test_decline_does_not_consume_then_signed_approval_and_no_reuse",
+        "test_checkout.py::test_coupon_scope_expiry_once_per_buyer_and_cap",
+        "test_planner_contract.py::test_contextual_error_contract_and_normal_actions"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T062",
+      "priority": "M",
+      "stride": "I",
+      "planner_flow": "F01/F10",
+      "scenario": "Coupon validation oracle enables attackers to enumerate private campaign codes",
+      "planner_controls": "C14,C20",
+      "status": "Verified",
+      "assessment": "Guarded by current server policy/validation, transaction or safe output handling; mapped positive/negative tests assert status and relevant state.",
+      "tests": [
+        "test_checkout.py::test_coupon_and_checkout_rate_limits_are_per_account",
+        "test_slide_flows.py::test_slide_automated_checkout_burst_respects_account_limit"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T063",
+      "priority": "H",
+      "stride": "T",
+      "planner_flow": "F17/F18",
+      "scenario": "Buyer impersonates Finance Officer to create unlimited 100% discount coupons",
+      "planner_controls": "C01,C06",
+      "status": "Verified",
+      "assessment": "Guarded by current server policy/validation, transaction or safe output handling; mapped positive/negative tests assert status and relevant state.",
+      "tests": [
+        "test_slide_access.py::test_slide_force_browse_and_role_escalation_matrix",
+        "test_slide_access.py::test_slide_role_cookie_jwt_forgery_and_weak_secret_attempts",
+        "test_surface.py::test_malformed_role_configuration_fails_closed",
+        "test_slide_access.py::test_slide_method_override_cannot_reach_mutation"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T064",
+      "priority": "M",
+      "stride": "T",
+      "planner_flow": "F10/F11",
+      "scenario": "Preview operation unexpectedly increments coupon usage or invalidates single-use code",
+      "planner_controls": "C09,C13",
+      "status": "Verified",
+      "assessment": "Guarded by current server policy/validation, transaction or safe output handling; mapped positive/negative tests assert status and relevant state.",
+      "tests": [
+        "test_checkout.py::test_decline_does_not_consume_then_signed_approval_and_no_reuse",
+        "test_checkout.py::test_coupon_scope_expiry_once_per_buyer_and_cap",
+        "test_planner_contract.py::test_contextual_error_contract_and_normal_actions"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T065",
+      "priority": "M",
+      "stride": "R",
+      "planner_flow": "F10/F20",
+      "scenario": "Missing redemption audit lets dishonest actors dispute who consumed quota",
+      "planner_controls": "C18,C13",
+      "status": "Verified",
+      "assessment": "Added committed coupon_redemption audit event with subject/order correlation, excluding campaign codes. Preview does not spend or log a successful redemption.",
+      "tests": [
+        "test_planner_contract.py::test_policy_target_and_committed_coupon_audit",
+        "test_operational_security.py::test_signed_audit_detects_edits_tail_truncation_and_restarts",
+        "test_slide_flows.py::test_slide_log_injection_and_secret_disclosure",
+        "test_audit_delivery.py::test_committed_event_survives_delivery_outage_and_replays_with_stable_id"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T066",
+      "priority": "H",
+      "stride": "T",
+      "planner_flow": "F10/F11",
+      "scenario": "Coupon validity is checked before checkout but not revalidated atomically at commit",
+      "planner_controls": "C09,C13",
+      "status": "Verified",
+      "assessment": "Guarded by current server policy/validation, transaction or safe output handling; mapped positive/negative tests assert status and relevant state.",
+      "tests": [
+        "test_planner_contention.py::test_twenty_concurrent_stock_coupon_and_retry_contenders",
+        "test_checkout.py::test_parallel_checkout_serializes_stock_coupon_and_idempotency"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T067",
+      "priority": "H",
+      "stride": "T",
+      "planner_flow": "F15/F16",
+      "scenario": "Seller ships a Failed or already Shipped order by skipping workflow steps",
+      "planner_controls": "C01,C12",
+      "status": "Verified",
+      "assessment": "Guarded by current server policy/validation, transaction or safe output handling; mapped positive/negative tests assert status and relevant state.",
+      "tests": [
+        "test_checkout.py::test_order_state_machine_and_all_order_views_are_scoped",
+        "test_planner_contract.py::test_contextual_error_contract_and_normal_actions",
+        "test_planner_contention.py::test_twenty_simultaneous_order_transitions_have_one_winner"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T068",
+      "priority": "H",
+      "stride": "T",
+      "planner_flow": "F15/F16",
+      "scenario": "Buyer confirms delivery of Paid but not Shipped order",
+      "planner_controls": "C01,C12",
+      "status": "Verified",
+      "assessment": "Guarded by current server policy/validation, transaction or safe output handling; mapped positive/negative tests assert status and relevant state.",
+      "tests": [
+        "test_checkout.py::test_order_state_machine_and_all_order_views_are_scoped",
+        "test_planner_contract.py::test_contextual_error_contract_and_normal_actions",
+        "test_planner_contention.py::test_twenty_simultaneous_order_transitions_have_one_winner"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T069",
+      "priority": "M",
+      "stride": "T",
+      "planner_flow": "F15/F16",
+      "scenario": "Tracking number is missing, malformed or used to change financial data on an existing order",
+      "planner_controls": "C06,C12",
+      "status": "Verified",
+      "assessment": "Guarded by current server policy/validation, transaction or safe output handling; mapped positive/negative tests assert status and relevant state.",
+      "tests": [
+        "test_checkout.py::test_order_state_machine_and_all_order_views_are_scoped",
+        "test_planner_contract.py::test_contextual_error_contract_and_normal_actions",
+        "test_planner_contention.py::test_twenty_simultaneous_order_transitions_have_one_winner"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T070",
+      "priority": "M",
+      "stride": "R",
+      "planner_flow": "F15/F20",
+      "scenario": "Seller denies shipping or buyer denies confirming delivery when transitions lack actor identity",
+      "planner_controls": "C18,C12",
+      "status": "Verified",
+      "assessment": "Guarded by current server policy/validation, transaction or safe output handling; mapped positive/negative tests assert status and relevant state.",
+      "tests": [
+        "test_planner_contract.py::test_policy_target_and_committed_coupon_audit",
+        "test_operational_security.py::test_signed_audit_detects_edits_tail_truncation_and_restarts",
+        "test_slide_flows.py::test_slide_log_injection_and_secret_disclosure",
+        "test_audit_delivery.py::test_committed_event_survives_delivery_outage_and_replays_with_stable_id"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T071",
+      "priority": "H",
+      "stride": "I",
+      "planner_flow": "F15/F16",
+      "scenario": "Order export or nested serialization exposes a seller's unrelated buyers or hidden payment fields",
+      "planner_controls": "C01,C26",
+      "status": "Verified",
+      "assessment": "Guarded by current server policy/validation, transaction or safe output handling; mapped positive/negative tests assert status and relevant state.",
+      "tests": [
+        "test_checkout.py::test_order_state_machine_and_all_order_views_are_scoped",
+        "test_planner_contract.py::test_contextual_error_contract_and_normal_actions",
+        "test_planner_contention.py::test_twenty_simultaneous_order_transitions_have_one_winner"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T072",
+      "priority": "M",
+      "stride": "T",
+      "planner_flow": "F15/F16",
+      "scenario": "Attacker repeats ship/deliver action concurrently to create duplicate state transitions",
+      "planner_controls": "C12,C19",
+      "status": "Verified",
+      "assessment": "Ownership/state checks run in serialized writes; retries cannot repeat the same state transition. Existing replay/state tests cover this separately from payment retry.",
+      "tests": [
+        "test_checkout.py::test_order_state_machine_and_all_order_views_are_scoped",
+        "test_planner_contract.py::test_contextual_error_contract_and_normal_actions",
+        "test_planner_contention.py::test_twenty_simultaneous_order_transitions_have_one_winner"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T073",
+      "priority": "H",
+      "stride": "T",
+      "planner_flow": "F01/F03",
+      "scenario": "Cross-site form submission makes authenticated staff verify seller or suspend account without intent",
+      "planner_controls": "C04,C03",
+      "status": "Verified",
+      "assessment": "Guarded by current server policy/validation, transaction or safe output handling; mapped positive/negative tests assert status and relevant state.",
+      "tests": [
+        "test_slide_access.py::test_slide_csrf_cross_site_form_and_sibling_origin",
+        "test_surface.py::test_xml_multipart_cross_site_and_unauthorized_verbs_are_rejected"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T074",
+      "priority": "H",
+      "stride": "T",
+      "planner_flow": "F01/F03",
+      "scenario": "CSRF checkout silently purchases items using buyer's authenticated session",
+      "planner_controls": "C04,C03",
+      "status": "Verified",
+      "assessment": "Guarded by current server policy/validation, transaction or safe output handling; mapped positive/negative tests assert status and relevant state.",
+      "tests": [
+        "test_slide_access.py::test_slide_csrf_cross_site_form_and_sibling_origin",
+        "test_surface.py::test_xml_multipart_cross_site_and_unauthorized_verbs_are_rejected"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T075",
+      "priority": "H",
+      "stride": "I",
+      "planner_flow": "F07/F01",
+      "scenario": "Stored script in product description executes when buyer views catalog and steals data/actions",
+      "planner_controls": "C05,C26",
+      "status": "Verified",
+      "assessment": "Dynamic fields use safe textContent/DOM operations with restrictive CSP; Chrome additionally checks literal rendering and an execution marker. Jinja is not used for user-generated markup.",
+      "tests": [
+        "test_slide_inputs.py::test_slide_xss_payloads_are_stored_as_text",
+        "test_surface.py::test_xss_remains_json_text_and_client_has_safe_dom_sinks"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T076",
+      "priority": "H",
+      "stride": "I",
+      "planner_flow": "F01/F07",
+      "scenario": "Reflected XSS via search query executes in victim browser",
+      "planner_controls": "C05",
+      "status": "Verified",
+      "assessment": "Guarded by current server policy/validation, transaction or safe output handling; mapped positive/negative tests assert status and relevant state.",
+      "tests": [
+        "test_slide_inputs.py::test_slide_xss_payloads_are_stored_as_text",
+        "test_surface.py::test_xss_remains_json_text_and_client_has_safe_dom_sinks"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T077",
+      "priority": "H",
+      "stride": "E",
+      "planner_flow": "F01",
+      "scenario": "DOM-based XSS through unsafe client-side innerHTML calls privileged APIs as signed-in victim",
+      "planner_controls": "C05,C04",
+      "status": "Verified",
+      "assessment": "No dynamic innerHTML sink is used. Both source-surface checks and rendered Chrome probes cover the frontend.",
+      "tests": [
+        "test_slide_inputs.py::test_slide_xss_payloads_are_stored_as_text",
+        "test_surface.py::test_xss_remains_json_text_and_client_has_safe_dom_sinks"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T078",
+      "priority": "H",
+      "stride": "I",
+      "planner_flow": "F01/F03",
+      "scenario": "Over-permissive CORS exposes credentialed private API responses to attacker origin",
+      "planner_controls": "C04,C15",
+      "status": "Verified",
+      "assessment": "Guarded by current server policy/validation, transaction or safe output handling; mapped positive/negative tests assert status and relevant state.",
+      "tests": [
+        "test_slide_access.py::test_slide_csrf_cross_site_form_and_sibling_origin",
+        "test_surface.py::test_xml_multipart_cross_site_and_unauthorized_verbs_are_rejected"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T079",
+      "priority": "H",
+      "stride": "S",
+      "planner_flow": "F01/F03",
+      "scenario": "HTTP or incorrectly configured proxy leaks session over network or lets attacker hijack it",
+      "planner_controls": "C03,C15",
+      "status": "Verified",
+      "assessment": "Guarded by current server policy/validation, transaction or safe output handling; mapped positive/negative tests assert status and relevant state.",
+      "tests": [
+        "test_nginx.py::test_nginx_private_backends_reject_bypass_and_spoofed_proxy_headers",
+        "test_nginx.py::test_nginx_rejects_untrusted_upstream_certificate",
+        "test_nginx.py::test_nginx_http_redirect_has_fixed_https_destination"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T080",
+      "priority": "M",
+      "stride": "E",
+      "planner_flow": "F01/F03",
+      "scenario": "Spoofed X-Forwarded-For/Host bypasses rate limits or generates malicious absolute links",
+      "planner_controls": "C15,C14",
+      "status": "Verified",
+      "assessment": "Guarded by current server policy/validation, transaction or safe output handling; mapped positive/negative tests assert status and relevant state.",
+      "tests": [
+        "test_nginx.py::test_nginx_private_backends_reject_bypass_and_spoofed_proxy_headers",
+        "test_nginx.py::test_nginx_rejects_untrusted_upstream_certificate",
+        "test_nginx.py::test_nginx_http_redirect_has_fixed_https_destination"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T081",
+      "priority": "H",
+      "stride": "I",
+      "planner_flow": "F01/F08",
+      "scenario": "SQL injection in product search returns private Draft rows or credentials",
+      "planner_controls": "C07",
+      "status": "Verified",
+      "assessment": "Guarded by current server policy/validation, transaction or safe output handling; mapped positive/negative tests assert status and relevant state.",
+      "tests": [
+        "test_slide_inputs.py::test_slide_sql_payload_remains_search_text",
+        "test_slide_inputs.py::test_slide_sql_stored_payload_stays_literal_on_reuse",
+        "test_accounts.py::test_login_rejects_sql_authentication_bypass",
+        "test_checkout.py::test_finance_and_admin_matrix_and_coupon_bounds"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T082",
+      "priority": "H",
+      "stride": "T",
+      "planner_flow": "F03/F11",
+      "scenario": "SQL injection in coupon/order ID edits orders, stock or redemptions",
+      "planner_controls": "C07,C19",
+      "status": "Verified",
+      "assessment": "IDs/coupon codes are validated before bound SQL. Malformed path IDs are hidden with 404; invalid coupon text gets 400; no write is interpolated.",
+      "tests": [
+        "test_slide_inputs.py::test_slide_sql_payload_remains_search_text",
+        "test_slide_inputs.py::test_slide_sql_stored_payload_stays_literal_on_reuse",
+        "test_accounts.py::test_login_rejects_sql_authentication_bypass",
+        "test_checkout.py::test_finance_and_admin_matrix_and_coupon_bounds"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T083",
+      "priority": "H",
+      "stride": "T",
+      "planner_flow": "F03/F08",
+      "scenario": "Stored second-order SQL input later interpolated in reporting or a filtering query",
+      "planner_controls": "C07",
+      "status": "Verified",
+      "assessment": "Guarded by current server policy/validation, transaction or safe output handling; mapped positive/negative tests assert status and relevant state.",
+      "tests": [
+        "test_slide_inputs.py::test_slide_sql_payload_remains_search_text",
+        "test_slide_inputs.py::test_slide_sql_stored_payload_stays_literal_on_reuse",
+        "test_accounts.py::test_login_rejects_sql_authentication_bypass",
+        "test_checkout.py::test_finance_and_admin_matrix_and_coupon_bounds"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T084",
+      "priority": "H",
+      "stride": "E",
+      "planner_flow": "P04/P12",
+      "scenario": "Unsafely constructed shell command to resize image executes attacker-provided OS commands (optional)",
+      "planner_controls": "C23,C24",
+      "status": "Verified",
+      "assessment": "Image decoding uses fixed-argument Python processes and bounded pipes; user text/filenames never reach a shell. Tests intercept shell/network effects.",
+      "tests": [
+        "test_slide_inputs.py::test_slide_command_payload_cannot_spawn_process",
+        "test_photos.py::test_slide_upload_payloads_against_real_photo_endpoint"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T085",
+      "priority": "H",
+      "stride": "I",
+      "planner_flow": "P08",
+      "scenario": "Gateway adapter fetches attacker-supplied remote image/URL and accesses internal metadata (feature only if added)",
+      "planner_controls": "C22",
+      "status": "Not applicable",
+      "assessment": "Remote image import/webhooks are absent. SSRF-shaped strings and extra URL fields are rejected or stay literal without DNS/network effects.",
+      "tests": [
+        "test_slide_inputs.py::test_slide_ssrf_payload_cannot_trigger_dns_or_egress",
+        "test_slide_inputs.py::test_slide_xxe_and_client_selected_destination_are_rejected"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T086",
+      "priority": "H",
+      "stride": "I",
+      "planner_flow": "F21/F22",
+      "scenario": "Path traversal in file download accesses private keys, config or other users' uploads (optional)",
+      "planner_controls": "C24,C25",
+      "status": "Verified",
+      "assessment": "Guarded by current server policy/validation, transaction or safe output handling; mapped positive/negative tests assert status and relevant state.",
+      "tests": [
+        "test_slide_inputs.py::test_slide_file_traversal_and_disclosure_probes",
+        "test_surface.py::test_static_allowlist_denies_traversal_device_names_and_unintended_inventory",
+        "test_photos.py::test_slide_upload_payloads_against_real_photo_endpoint"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T087",
+      "priority": "M",
+      "stride": "I",
+      "planner_flow": "F19/F20",
+      "scenario": "Audit logs containing passwords, full addresses or signature secrets expose confidential data",
+      "planner_controls": "C18,C17",
+      "status": "Verified",
+      "assessment": "Guarded by current server policy/validation, transaction or safe output handling; mapped positive/negative tests assert status and relevant state.",
+      "tests": [
+        "test_planner_contract.py::test_policy_target_and_committed_coupon_audit",
+        "test_operational_security.py::test_signed_audit_detects_edits_tail_truncation_and_restarts",
+        "test_slide_flows.py::test_slide_log_injection_and_secret_disclosure",
+        "test_audit_delivery.py::test_committed_event_survives_delivery_outage_and_replays_with_stable_id"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T088",
+      "priority": "H",
+      "stride": "R",
+      "planner_flow": "F19/F20",
+      "scenario": "Compromised app DB credential deletes/modifies authorization/payment history to cover fraud",
+      "planner_controls": "C18,C16",
+      "status": "Partial",
+      "assessment": "Collector signatures/chaining and durable event delivery detect edits and tail damage; DB credentials do not write the audit interface. Shared operator identity and whole-history rollback still require native separation/external checkpoints.",
+      "tests": [
+        "test_planner_contract.py::test_policy_target_and_committed_coupon_audit",
+        "test_operational_security.py::test_signed_audit_detects_edits_tail_truncation_and_restarts",
+        "test_slide_flows.py::test_slide_log_injection_and_secret_disclosure",
+        "test_audit_delivery.py::test_committed_event_survives_delivery_outage_and_replays_with_stable_id"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T089",
+      "priority": "M",
+      "stride": "D",
+      "planner_flow": "F01/P01",
+      "scenario": "Oversized bodies, burst requests or poorly configured Gunicorn workers exhaust resources",
+      "planner_controls": "C14,C15,C20",
+      "status": "Verified",
+      "assessment": "Added real Nginx request throttles alongside connection/byte/time/worker bounds; edge 429 JSON and normal request recovery are tested.",
+      "tests": [
+        "test_nginx.py::test_nginx_tls_versions_and_slow_request_timeout",
+        "test_planner_edge.py::test_edge_request_budget_returns_json_and_normal_routes_recover",
+        "test_gateway.py::test_gateway_validates_signed_request"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T090",
+      "priority": "H",
+      "stride": "E",
+      "planner_flow": "P01/P02",
+      "scenario": "Publicly exposed Gunicorn debugger or Flask development mode bypasses Nginx and leaks secrets",
+      "planner_controls": "C16,C21",
+      "status": "Equivalent",
+      "assessment": "Windows uses bounded Cheroot rather than Linux Gunicorn. Both services bind loopback, debug is off, and the app requires the Nginx launch credential. Native account separation is still deferred.",
+      "tests": [
+        "test_nginx.py::test_nginx_private_backends_reject_bypass_and_spoofed_proxy_headers",
+        "test_nginx.py::test_nginx_rejects_untrusted_upstream_certificate",
+        "test_nginx.py::test_nginx_http_redirect_has_fixed_https_destination"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T091",
+      "priority": "H",
+      "stride": "I",
+      "planner_flow": "D01/D02",
+      "scenario": "Database ports open to Internet permit direct attacks and exfiltration",
+      "planner_controls": "C16,C17",
+      "status": "Equivalent",
+      "assessment": "Default SQLite databases expose no network port. Optional PostgreSQL is loopback TLS and restricted-role tested; it is not silently activated or Internet-published.",
+      "tests": [
+        "test_postgres_live.py::test_pg_runtime_roles_cannot_manage_schema_read_server_files_or_other_data",
+        "test_postgres_live.py::test_pg_api_binding_duplicate_registration_and_read_only_catalog",
+        "test_accounts.py::test_at_rest_keys_are_separate_and_material_is_not_plaintext"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T092",
+      "priority": "H",
+      "stride": "S",
+      "planner_flow": "P01",
+      "scenario": "Incorrect TLS certificate validation or weak protocols enable network impersonation",
+      "planner_controls": "C15",
+      "status": "Partial",
+      "assessment": "TLS downgrade/wrong-peer verification tests pass. Browser trust for a generated local CA still needs the operator import/confirmation; public-domain ACME is not deployed.",
+      "tests": [
+        "test_nginx.py::test_nginx_private_backends_reject_bypass_and_spoofed_proxy_headers",
+        "test_nginx.py::test_nginx_rejects_untrusted_upstream_certificate",
+        "test_nginx.py::test_nginx_http_redirect_has_fixed_https_destination"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T093",
+      "priority": "H",
+      "stride": "E",
+      "planner_flow": "D01/D02",
+      "scenario": "Marketplace DB credential also accesses gateway ledger, enabling charge forgery",
+      "planner_controls": "C16,C19",
+      "status": "Partial",
+      "assessment": "Separate databases and optional PostgreSQL runtime grants are tested. Default SQLite files and normal processes still share the operator Windows identity; no claim of effective host-level cross-service isolation.",
+      "tests": [
+        "test_postgres_live.py::test_pg_runtime_roles_cannot_manage_schema_read_server_files_or_other_data",
+        "test_postgres_live.py::test_pg_api_binding_duplicate_registration_and_read_only_catalog",
+        "test_accounts.py::test_at_rest_keys_are_separate_and_material_is_not_plaintext"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T094",
+      "priority": "H",
+      "stride": "E",
+      "planner_flow": "P02/P09",
+      "scenario": "Compromised dependency or unsafe image supply chain executes untrusted code in containers",
+      "planner_controls": "C21",
+      "status": "Partial",
+      "assessment": "Hash-locked packages, verified tool artifacts, SBOM and dated advisory/pattern scans are supplied. Docker/read-only container enforcement is deferred; these checks cannot rule out all malicious dependencies.",
+      "tests": [
+        "test_surface.py::test_complete_openapi_inventory_and_policy_bindings"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T095",
+      "priority": "H",
+      "stride": "I",
+      "planner_flow": "P02/P09",
+      "scenario": "Hard-coded HMAC key or secret checked into repo exposes gateway authentication",
+      "planner_controls": "C17,C21",
+      "status": "Verified",
+      "assessment": "Guarded by current server policy/validation, transaction or safe output handling; mapped positive/negative tests assert status and relevant state.",
+      "tests": [
+        "test_slide_flows.py::test_slide_log_injection_and_secret_disclosure",
+        "test_accounts.py::test_at_rest_keys_are_separate_and_material_is_not_plaintext"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T096",
+      "priority": "H",
+      "stride": "D",
+      "planner_flow": "P02/P09",
+      "scenario": "Unhandled exception returns 500 stack trace and leaves inconsistent marketplace state",
+      "planner_controls": "C20,C09",
+      "status": "Verified",
+      "assessment": "Guarded by current server policy/validation, transaction or safe output handling; mapped positive/negative tests assert status and relevant state.",
+      "tests": [
+        "test_slide_flows.py::test_slide_interrupted_commit_rolls_back_then_replays_same_charge",
+        "test_checkout.py::test_marketplace_rolls_back_unsigned_mismatched_and_reused_charge",
+        "test_planner_contract.py::test_contextual_error_contract_and_normal_actions"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T097",
+      "priority": "H",
+      "stride": "E",
+      "planner_flow": "P02/P03",
+      "scenario": "Stale role cache remains authorized after admin suspends or removes permission",
+      "planner_controls": "C01,C02",
+      "status": "Verified",
+      "assessment": "Guarded by current server policy/validation, transaction or safe output handling; mapped positive/negative tests assert status and relevant state.",
+      "tests": [
+        "test_accounts.py::test_bootstrap_gate_role_separation_and_suspension",
+        "test_accounts.py::test_password_reauth_changes_only_self_and_revokes_sessions"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T098",
+      "priority": "M",
+      "stride": "T",
+      "planner_flow": "P11/D04",
+      "scenario": "Logs accept attacker-controlled newlines, forged event IDs or misleading actors",
+      "planner_controls": "C18",
+      "status": "Verified",
+      "assessment": "Guarded by current server policy/validation, transaction or safe output handling; mapped positive/negative tests assert status and relevant state.",
+      "tests": [
+        "test_planner_contract.py::test_policy_target_and_committed_coupon_audit",
+        "test_operational_security.py::test_signed_audit_detects_edits_tail_truncation_and_restarts",
+        "test_slide_flows.py::test_slide_log_injection_and_secret_disclosure",
+        "test_audit_delivery.py::test_committed_event_survives_delivery_outage_and_replays_with_stable_id"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T099",
+      "priority": "H",
+      "stride": "E",
+      "planner_flow": "F21/F22",
+      "scenario": "Attacker uploads executable PHP/server script, then accesses it as runnable content",
+      "planner_controls": "C24,C25,C15",
+      "status": "Verified",
+      "assessment": "Guarded by current server policy/validation, transaction or safe output handling; mapped positive/negative tests assert status and relevant state.",
+      "tests": [
+        "test_photos.py::test_slide_upload_payloads_against_real_photo_endpoint",
+        "test_photos.py::test_photo_rejects_unsafe_files_and_keeps_previous_photo",
+        "test_secure_stack.py::test_full_upload_scan_media_and_staff_mfa_through_https"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T100",
+      "priority": "H",
+      "stride": "I",
+      "planner_flow": "F21/F22",
+      "scenario": "Attacker uploads active SVG/HTML posing as image and runs same-origin JavaScript",
+      "planner_controls": "C24,C25",
+      "status": "Verified",
+      "assessment": "Guarded by current server policy/validation, transaction or safe output handling; mapped positive/negative tests assert status and relevant state.",
+      "tests": [
+        "test_photos.py::test_slide_upload_payloads_against_real_photo_endpoint",
+        "test_photos.py::test_photo_rejects_unsafe_files_and_keeps_previous_photo",
+        "test_secure_stack.py::test_full_upload_scan_media_and_staff_mfa_through_https"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T101",
+      "priority": "M",
+      "stride": "T",
+      "planner_flow": "F21/F22",
+      "scenario": "Malformed huge image causes decompression bomb or disk exhaustion",
+      "planner_controls": "C24,C15",
+      "status": "Partial",
+      "assessment": "Byte/pixel/parser-job/concurrency/photo-storage limits are enforced. Dedicated hard temp/audit volumes and general database-growth quotas remain unactivated/unselected.",
+      "tests": [
+        "test_photos.py::test_photo_decompression_bomb_and_animation_are_rejected",
+        "test_operational_security.py::test_windows_job_enforces_limits_before_untrusted_work",
+        "test_photos.py::test_photo_quota_and_suspended_seller_visibility"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T102",
+      "priority": "H",
+      "stride": "I",
+      "planner_flow": "F21/F22",
+      "scenario": "Guessable attachment ID bypasses authorization for a competitor's private product file",
+      "planner_controls": "C01,C25",
+      "status": "Verified",
+      "assessment": "Draft media links require an active owning session bound in a short-lived signed token. Public published photos are intentionally available anonymously; file IDs alone grant no private preview.",
+      "tests": [
+        "test_media.py::test_signed_media_expiry_publication_owner_and_session_binding",
+        "test_media.py::test_media_rejects_signature_encoding_aliases_and_changed_signature"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T103",
+      "priority": "H",
+      "stride": "T",
+      "planner_flow": "F21/F22",
+      "scenario": "Original filename containing ../ overwrites another file or escapes upload storage",
+      "planner_controls": "C24,C25",
+      "status": "Verified",
+      "assessment": "No upload filename is used as a storage path. Raw JPEG/PNG bytes are reconstructed and stored in DB BLOBs, avoiding filename overwrite and path-alias handling.",
+      "tests": [
+        "test_slide_inputs.py::test_slide_file_traversal_and_disclosure_probes",
+        "test_surface.py::test_static_allowlist_denies_traversal_device_names_and_unintended_inventory",
+        "test_photos.py::test_slide_upload_payloads_against_real_photo_endpoint"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T104",
+      "priority": "H",
+      "stride": "T",
+      "planner_flow": "F21/F22",
+      "scenario": "Quarantine skipped so unvalidated file becomes accessible during scanning",
+      "planner_controls": "C24",
+      "status": "Verified",
+      "assessment": "Guarded by current server policy/validation, transaction or safe output handling; mapped positive/negative tests assert status and relevant state.",
+      "tests": [
+        "test_photos.py::test_slide_upload_payloads_against_real_photo_endpoint",
+        "test_photos.py::test_photo_rejects_unsafe_files_and_keeps_previous_photo",
+        "test_secure_stack.py::test_full_upload_scan_media_and_staff_mfa_through_https"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T105",
+      "priority": "H",
+      "stride": "E",
+      "planner_flow": "F21/F22",
+      "scenario": "Image content-type mismatch or polyglot bypasses extension-only checks",
+      "planner_controls": "C24",
+      "status": "Verified",
+      "assessment": "Guarded by current server policy/validation, transaction or safe output handling; mapped positive/negative tests assert status and relevant state.",
+      "tests": [
+        "test_photos.py::test_slide_upload_payloads_against_real_photo_endpoint",
+        "test_photos.py::test_photo_rejects_unsafe_files_and_keeps_previous_photo",
+        "test_secure_stack.py::test_full_upload_scan_media_and_staff_mfa_through_https"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T106",
+      "priority": "H",
+      "stride": "I",
+      "planner_flow": "F21/F22",
+      "scenario": "Direct file download serves inline malicious content from the app origin",
+      "planner_controls": "C25",
+      "status": "Equivalent",
+      "assessment": "No general original-document downloads are offered. Rebuilt raster media is served through signed, cookie-free localhost origin with sandbox/nosniff; no filesystem alias/X-Accel-Redirect is needed.",
+      "tests": [
+        "test_photos.py::test_slide_upload_payloads_against_real_photo_endpoint",
+        "test_photos.py::test_photo_rejects_unsafe_files_and_keeps_previous_photo",
+        "test_secure_stack.py::test_full_upload_scan_media_and_staff_mfa_through_https"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T107",
+      "priority": "H",
+      "stride": "I",
+      "planner_flow": "F16/D01",
+      "scenario": "An insider queries all shipping addresses with an over-privileged DB account",
+      "planner_controls": "C16,C26,C18",
+      "status": "Partial",
+      "assessment": "Customer addresses are encrypted and API projections are scoped. Optional PostgreSQL grants reduce table/DDL access, but a compromised trusted app/operator with both keys and DB remains a residual risk.",
+      "tests": [
+        "test_postgres_live.py::test_pg_runtime_roles_cannot_manage_schema_read_server_files_or_other_data",
+        "test_postgres_live.py::test_pg_api_binding_duplicate_registration_and_read_only_catalog",
+        "test_accounts.py::test_at_rest_keys_are_separate_and_material_is_not_plaintext"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    },
+    {
+      "id": "T108",
+      "priority": "M",
+      "stride": "I",
+      "planner_flow": "D01/D04",
+      "scenario": "Logs and backups retain PII indefinitely with no documented retention/deletion policy",
+      "planner_controls": "C18,C26",
+      "status": "Open",
+      "assessment": "No complete customer-data retention/deletion schedule or privacy-notice workflow is implemented (D31). Bounded active audit history and encryption do not substitute for that policy.",
+      "tests": [
+        "test_accounts.py::test_at_rest_keys_are_separate_and_material_is_not_plaintext",
+        "test_operational_security.py::test_audit_rejects_secret_fields_and_enforces_capacity"
+      ],
+      "evidence_scope": "Named tests validate the described boundary; a partial/open item is not converted into a passing full-threat claim.",
+      "mapped_tests_passed": true
+    }
+  ],
+  "threat_status_counts": {
+    "Verified": 91,
+    "Partial": 11,
+    "Not applicable": 2,
+    "Equivalent": 3,
+    "Open": 1
+  },
+  "pytest": {
+    "cases": 372,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0
+  },
+  "docker_update": {
+    "date": "2026-11-25",
+    "verification": "docker-verification.json",
+    "threats": "docker-threat-model.json",
+    "note": "Prior records retain their dated native baseline. Docker private-service isolation and one-command Compose are now tested; native OS activation, D31 and full D34 retain their limits."
+  }
+}

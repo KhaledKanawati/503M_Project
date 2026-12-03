@@ -1,0 +1,226 @@
+{
+  "date": "2026-11-24",
+  "timezone": "Asia/Beirut",
+  "pytest": {
+    "passed": 372,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "seconds": 191.42,
+    "warnings": "Two expected TLS 1.1 deprecation warnings from deliberate downgrade rejection.",
+    "command": "python -m pytest -q --tb=short -p no:cacheprovider --junitxml=evidence/pytest-planner.xml"
+  },
+  "browser": {
+    "result": "passed",
+    "detail": "Browser QA passed: loaded photos, upload, removal, replacement, product details, cart, account panels, purchase, fulfillment, XSS, staff MFA and cookie-free media.",
+    "engine": "Installed Chrome driven by Playwright",
+    "certificate_scope": "Only isolated browser test contexts accept the local test certificate; Python live clients verify certificates."
+  },
+  "planner": {
+    "features": 32,
+    "controls": 28,
+    "invariants": 18,
+    "threats": 108,
+    "release_gates": 10,
+    "threat_status_counts": {
+      "Verified": 91,
+      "Partial": 11,
+      "Not applicable": 2,
+      "Equivalent": 3,
+      "Open": 1
+    }
+  },
+  "maintenance": {
+    "scanner": "Official signed definitions updated with setup-clamav.ps1 -UpdateOnly; live clean/EICAR and outage cases passed.",
+    "prior_run": "368 passed and two startup failures with stale definitions. That fail-closed result is preserved in pytest-planner-stale-definitions.xml."
+  },
+  "advisories": {
+    "requirements.lock": {
+      "packages": 23,
+      "known_advisories": 0
+    },
+    "requirements-test.lock": {
+      "packages": 28,
+      "known_advisories": 0
+    },
+    "requirements-security.lock": {
+      "packages": 54,
+      "known_advisories": 0
+    }
+  },
+  "dependency_consistency": "pip check passed",
+  "observed_contracts_and_races": [
+    {
+      "case": "test_twenty_concurrent_stock_coupon_and_retry_contenders[sqlite-stock]",
+      "kind": "contention",
+      "result": "SQLite: stock; 20 simultaneous requests; statuses [409, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409, 201, 409, 409, 409, 409, 409]; exactly one order/payment and one allocation"
+    },
+    {
+      "case": "test_twenty_concurrent_stock_coupon_and_retry_contenders[sqlite-coupon]",
+      "kind": "contention",
+      "result": "SQLite: coupon; 20 simultaneous requests; statuses [409, 409, 409, 409, 409, 409, 201, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409]; exactly one order/payment and one allocation"
+    },
+    {
+      "case": "test_twenty_concurrent_stock_coupon_and_retry_contenders[sqlite-same_key]",
+      "kind": "contention",
+      "result": "SQLite: same_key; 20 simultaneous requests; statuses [429, 429, 200, 429, 429, 429, 429, 429, 429, 200, 200, 200, 429, 429, 200, 200, 429, 429, 200, 201]; exactly one order/payment and one allocation"
+    },
+    {
+      "case": "test_twenty_concurrent_stock_coupon_and_retry_contenders[postgres-stock]",
+      "kind": "contention",
+      "result": "PostgreSQL: stock; 20 simultaneous requests; statuses [409, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409, 201]; exactly one order/payment and one allocation"
+    },
+    {
+      "case": "test_twenty_concurrent_stock_coupon_and_retry_contenders[postgres-coupon]",
+      "kind": "contention",
+      "result": "PostgreSQL: coupon; 20 simultaneous requests; statuses [201, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409]; exactly one order/payment and one allocation"
+    },
+    {
+      "case": "test_twenty_concurrent_stock_coupon_and_retry_contenders[postgres-same_key]",
+      "kind": "contention",
+      "result": "PostgreSQL: same_key; 20 simultaneous requests; statuses [201, 429, 200, 200, 200, 200, 200, 200, 200, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429]; exactly one order/payment and one allocation"
+    },
+    {
+      "case": "test_twenty_simultaneous_order_transitions_have_one_winner[ship]",
+      "kind": "transition_race",
+      "result": "ship: one 200 and nineteen 409 conflicts; no repeated transition"
+    },
+    {
+      "case": "test_twenty_simultaneous_order_transitions_have_one_winner[deliver]",
+      "kind": "transition_race",
+      "result": "deliver: one 200 and nineteen 409 conflicts; no repeated transition"
+    },
+    {
+      "case": "test_contextual_error_contract_and_normal_actions[guest_private-401]",
+      "kind": "observed_contract",
+      "result": "{\"scenario\": \"guest_private\", \"status\": 401, \"error\": \"access_denied\"}"
+    },
+    {
+      "case": "test_contextual_error_contract_and_normal_actions[bad_login-401]",
+      "kind": "observed_contract",
+      "result": "{\"scenario\": \"bad_login\", \"status\": 401, \"error\": \"invalid_credentials\"}"
+    },
+    {
+      "case": "test_contextual_error_contract_and_normal_actions[wrong_role-403]",
+      "kind": "observed_contract",
+      "result": "{\"scenario\": \"wrong_role\", \"status\": 403, \"error\": \"access_denied\"}"
+    },
+    {
+      "case": "test_contextual_error_contract_and_normal_actions[wrong_role_unknown_id-403]",
+      "kind": "observed_contract",
+      "result": "{\"scenario\": \"wrong_role_unknown_id\", \"status\": 403, \"error\": \"access_denied\"}"
+    },
+    {
+      "case": "test_contextual_error_contract_and_normal_actions[foreign_product-404]",
+      "kind": "observed_contract",
+      "result": "{\"scenario\": \"foreign_product\", \"status\": 404, \"error\": \"not_found\"}"
+    },
+    {
+      "case": "test_contextual_error_contract_and_normal_actions[draft_hidden-404]",
+      "kind": "observed_contract",
+      "result": "{\"scenario\": \"draft_hidden\", \"status\": 404, \"error\": \"not_found\"}"
+    },
+    {
+      "case": "test_contextual_error_contract_and_normal_actions[invalid_path_id-404]",
+      "kind": "observed_contract",
+      "result": "{\"scenario\": \"invalid_path_id\", \"status\": 404, \"error\": \"not_found\"}"
+    },
+    {
+      "case": "test_contextual_error_contract_and_normal_actions[unknown_route-404]",
+      "kind": "observed_contract",
+      "result": "{\"scenario\": \"unknown_route\", \"status\": 404, \"error\": \"http_404\"}"
+    },
+    {
+      "case": "test_contextual_error_contract_and_normal_actions[bad_quantity-400]",
+      "kind": "observed_contract",
+      "result": "{\"scenario\": \"bad_quantity\", \"status\": 400, \"error\": \"validation_error\"}"
+    },
+    {
+      "case": "test_contextual_error_contract_and_normal_actions[extra_price-400]",
+      "kind": "observed_contract",
+      "result": "{\"scenario\": \"extra_price\", \"status\": 400, \"error\": \"validation_error\"}"
+    },
+    {
+      "case": "test_contextual_error_contract_and_normal_actions[malformed_json-400]",
+      "kind": "observed_contract",
+      "result": "{\"scenario\": \"malformed_json\", \"status\": 400, \"error\": \"validation_error\"}"
+    },
+    {
+      "case": "test_contextual_error_contract_and_normal_actions[duplicate_json-400]",
+      "kind": "observed_contract",
+      "result": "{\"scenario\": \"duplicate_json\", \"status\": 400, \"error\": \"validation_error\"}"
+    },
+    {
+      "case": "test_contextual_error_contract_and_normal_actions[wrong_type-415]",
+      "kind": "observed_contract",
+      "result": "{\"scenario\": \"wrong_type\", \"status\": 415, \"error\": \"unsupported_media_type\"}"
+    },
+    {
+      "case": "test_contextual_error_contract_and_normal_actions[oversized-413]",
+      "kind": "observed_contract",
+      "result": "{\"scenario\": \"oversized\", \"status\": 413, \"error\": \"http_413\"}"
+    },
+    {
+      "case": "test_contextual_error_contract_and_normal_actions[wrong_method-405]",
+      "kind": "observed_contract",
+      "result": "{\"scenario\": \"wrong_method\", \"status\": 405, \"error\": \"http_405\"}"
+    },
+    {
+      "case": "test_contextual_error_contract_and_normal_actions[csrf-403]",
+      "kind": "observed_contract",
+      "result": "{\"scenario\": \"csrf\", \"status\": 403, \"error\": \"csrf_rejected\"}"
+    },
+    {
+      "case": "test_contextual_error_contract_and_normal_actions[self_buy-403]",
+      "kind": "observed_contract",
+      "result": "{\"scenario\": \"self_buy\", \"status\": 403, \"error\": \"self_dealing\"}"
+    },
+    {
+      "case": "test_contextual_error_contract_and_normal_actions[early_delivery-409]",
+      "kind": "observed_contract",
+      "result": "{\"scenario\": \"early_delivery\", \"status\": 409, \"error\": \"invalid_transition\"}"
+    },
+    {
+      "case": "test_contextual_error_contract_and_normal_actions[missing_coupon-409]",
+      "kind": "observed_contract",
+      "result": "{\"scenario\": \"missing_coupon\", \"status\": 409, \"error\": \"coupon_unavailable\"}"
+    },
+    {
+      "case": "test_contextual_error_contract_and_normal_actions[idempotency_conflict-409]",
+      "kind": "observed_contract",
+      "result": "{\"scenario\": \"idempotency_conflict\", \"status\": 409, \"error\": \"idempotency_conflict\"}"
+    },
+    {
+      "case": "test_contextual_error_contract_and_normal_actions[upstream_tamper-502]",
+      "kind": "observed_contract",
+      "result": "{\"scenario\": \"upstream_tamper\", \"status\": 502, \"error\": \"payment_unverified\"}"
+    },
+    {
+      "case": "test_contextual_error_contract_and_normal_actions[literal_search-200]",
+      "kind": "observed_contract",
+      "result": "{\"scenario\": \"literal_search\", \"status\": 200, \"error\": null}"
+    },
+    {
+      "case": "test_contextual_error_contract_and_normal_actions[normal_decline-201]",
+      "kind": "observed_contract",
+      "result": "{\"scenario\": \"normal_decline\", \"status\": 201, \"error\": null}"
+    },
+    {
+      "case": "test_contextual_error_contract_and_normal_actions[normal_lifecycle-200]",
+      "kind": "observed_contract",
+      "result": "{\"scenario\": \"normal_lifecycle\", \"status\": 200, \"error\": null}"
+    },
+    {
+      "case": "test_edge_request_budget_returns_json_and_normal_routes_recover",
+      "kind": "edge_budget",
+      "result": "23 rejected requests with 429 JSON; unaffected CSRF and resumed catalog reads succeed"
+    }
+  ],
+  "remaining": [
+    "Shared Windows operator identity/native service egress and volume activation deferred.",
+    "Full D34 cross-database crash reconciliation not implemented.",
+    "D31 retention/deletion/privacy policy remains open.",
+    "Bearer cookie theft, distributed paid-stock hoarding and compromised trusted operator retain documented limits.",
+    "Docker, BitLocker and live PostgreSQL migration remain as previously documented."
+  ]
+}

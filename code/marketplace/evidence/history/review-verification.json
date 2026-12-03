@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-27",
+  "windows_distinct_tests_passed": 434,
+  "first_run": {
+    "passed": 431,
+    "failed": 3,
+    "reason": "Native scanner signatures needed refresh"
+  },
+  "rerun": {
+    "passed": 3,
+    "failed": 0
+  },
+  "linux_passed": 322,
+  "linux_overlaps_windows": true,
+  "native_browser": "passed",
+  "docker_external_requests": 557,
+  "docker_private_probes": 38,
+  "documented_operations_covered": 60,
+  "concurrent_stock_coupon_retry": "passed",
+  "evidence": "live-journey.json"
+}

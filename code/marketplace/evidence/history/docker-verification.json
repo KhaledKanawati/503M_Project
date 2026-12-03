@@ -1,0 +1,63 @@
+{
+  "date": "2026-11-25",
+  "native_windows": {
+    "passed": 433,
+    "failures": 0,
+    "skipped": 0,
+    "expected_tls_warnings": 2
+  },
+  "linux": {
+    "passed": 322,
+    "native_live_test_deselected": 1,
+    "overlaps_windows_suite": true
+  },
+  "docker_live": "passed",
+  "docker_browser": "passed",
+  "native_browser": "passed",
+  "api_cases": 55,
+  "runtime_roles_checked": 8,
+  "private_python_service_probes": 5,
+  "login_contenders": 24,
+  "maintenance": "docker-maintenance.json",
+  "image_scans": {
+    "app": {
+      "image_id": "sha256:b98b22c4f8113e968b06bf7d2ea6376d2a7c0f11d55da5a3bbeb391aa5957da5",
+      "scanned_config_id": "sha256:b6fae31752123e948fdb020877dd2255be0a49099630256b88d821468eee4b85",
+      "digest_chain_verified": true,
+      "known_vulnerabilities": 0,
+      "os": {
+        "Family": "alpine",
+        "Name": "3.24.4"
+      }
+    },
+    "edge": {
+      "image_id": "sha256:e6afd309711e41da13f87b7e5bf6d404982164ca2f61ca446462fc2e1f4399f1",
+      "scanned_config_id": "sha256:86f9dd6cf04ac371e132f3822837af279b6c0b0587a61a0abaa5f7516ad24a18",
+      "digest_chain_verified": true,
+      "known_vulnerabilities": 0,
+      "os": {
+        "Family": "alpine",
+        "Name": "3.24.4"
+      }
+    },
+    "scanner": {
+      "image_id": "sha256:a079210a404cc098658670bbfbe7b14d7e0cffca341b7f4b0f9b3da1b4e0a2c0",
+      "scanned_config_id": "sha256:4d4f197d9b95c308d1ce7226eb7d55ea57e7fec6bd6524f42e2173bd5d57a6d2",
+      "digest_chain_verified": true,
+      "known_vulnerabilities": 0,
+      "os": {
+        "Family": "alpine",
+        "Name": "3.24.4"
+      }
+    }
+  },
+  "scanner": "Trivy v0.76.2",
+  "vulnerability_database": {
+    "Version": 2,
+    "NextUpdate": "2026-11-26T13:07:24.554567247Z",
+    "UpdatedAt": "2026-11-25T13:07:24.554567818Z",
+    "DownloadedAt": "2026-11-25T14:21:19.4132208Z"
+  },
+  "scan_mode": "Local image archives, cached public database, offline scan; no image/SBOM upload.",
+  "scope": "Tests verify the exercised cases. Trusted host/daemon, persistent-volume quotas, external audit checkpoints, D31 and full D34 remain explicit limits."
+}

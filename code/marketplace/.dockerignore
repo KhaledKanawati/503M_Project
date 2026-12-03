@@ -1,0 +1,26 @@
+# Allowlist the build context: no keys, databases, binaries, reports or workstation files.
+**
+!market/
+!market/**
+!seed.py
+!run.py
+!manage.py
+!demo-photos/
+!demo-photos/**
+!nginx/
+!nginx/*.template
+!deploy/
+!deploy/__init__.py
+!deploy/docker/
+!deploy/docker/**
+!tests/
+!tests/**
+!pytest.ini
+!openapi.json
+!docker.py
+!compose.yaml
+!.dockerignore
+!evidence/
+!evidence/docker-provenance.json
+**/__pycache__/
+**/*.pyc
